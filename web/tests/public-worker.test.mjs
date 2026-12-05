@@ -4,6 +4,36 @@ import test from "node:test";
 const worker = (await import("../dist/server/index.js")).default;
 const call = (path, init) => worker.fetch(new Request(`https://aip.test${path}`, init));
 
+test("Goofspiel carries consecutive ties and leaves the tied final pot unclaimed", async () => {
+  const originalRandom = Math.random;
+  const post = (path, body) => call(path, {method: "POST", body: JSON.stringify(body)});
+  try {
+    Math.random = () => 0; // Always sample the lowest remaining AI card.
+    const created = await post("/api/sessions", {gameId: "goofspiel"});
+    assert.equal(created.status, 201);
+    const {sessionId, state: initial} = await created.json();
+    let stake = initial.pointsAtStake;
+    for (let card = 1; card <= 13; card += 1) {
+      const response = await post(`/api/sessions/${sessionId}/actions`, {action: "bid", payload: {card}});
+      assert.equal(response.status, 200);
+      const {state} = await response.json();
+      assert.equal(state.lastRound.outcome, "tie");
+      assert.equal(state.lastRound.pointsAtStake, stake);
+      if (card < 13) {
+        assert.equal(state.carriedPoints, stake);
+        stake += state.currentPrize;
+        assert.equal(state.pointsAtStake, stake);
+      } else {
+        assert.equal(state.unclaimedPoints, 91);
+        assert.equal(state.carriedPoints, 0);
+        assert.equal(state.winner, "tie");
+      }
+    }
+  } finally {
+    Math.random = originalRandom;
+  }
+});
+
 test("full Love Letter refuses uncertified epsilon-GTO and labels heuristic scope", async () => {
   const create = (options) => call("/api/sessions", {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({gameId:"love-letter",options})});
   const rejected = await create({mode:"epsilon-gto"});
@@ -17,7 +47,7 @@ test("full Love Letter refuses uncertified epsilon-GTO and labels heuristic scop
 
 test("serves the bilingual lobby and all playable descriptors", async () => {
   const health = await call("/api/health");
-  assert.equal((await health.json()).apiVersion, 4);
+  assert.equal((await health.json()).apiVersion, 5);
   const page = await call("/");
   assert.equal(page.status, 200);
   assert.match(page.headers.get("content-security-policy"), /frame-ancestors 'none'/);
@@ -352,30 +382,36 @@ test("single-player games survive complete decision loops", async () => {
   assert.ok(investment.state.winner || !investment.state.rankings.find((item) => item.id === "player").alive);
   assert.ok(investment.state.rankings.some((item) => !item.alive));
 
-  const goofspiel = await create("goofspiel");
-  assert.equal(goofspiel.state.mode, "basic");
-  assert.equal(goofspiel.state.strategyEvidence, "strong_heuristic");
-  assert.equal(goofspiel.state.aiExploitability, 2);
-  assert.equal(goofspiel.state.informationSet.aiCurrentBidHidden, true);
-  const firstGoofPrize = goofspiel.state.currentPrize;
-  await act(goofspiel, "bid", {card:goofspiel.state.recommendedBid});
-  assert.equal(goofspiel.state.lastRound.aiBid, firstGoofPrize);
-  assert.equal(goofspiel.state.lastRound.aiPolicy, "basic");
-  while (goofspiel.state.phase === "bidding") {
-    const totalProbability = goofspiel.state.advisorDistribution.reduce((sum, item) => sum + item.probability, 0);
-    assert.ok(Math.abs(totalProbability - 1) < 1e-9);
-    await act(goofspiel, "bid", {card:goofspiel.state.recommendedBid});
+  for (const mode of ["basic", "advanced"]) {
+    const goofspiel = await create("goofspiel", {mode});
+    assert.equal(goofspiel.state.roundsTotal, 13);
+    assert.equal(goofspiel.state.playerCards.length, 13);
+    assert.equal(goofspiel.state.mode, mode);
+    assert.equal(goofspiel.state.strategyEvidence, "heuristic");
+    assert.equal(goofspiel.state.informationSet.aiCurrentBidHidden, true);
+    assert.equal(goofspiel.state.lastRound, null);
+    for (const key of ["recommendedBid", "advisorDistribution", "aiExploitability", "prizeOrder", "pendingAiBid"]) {
+      assert.equal(Object.hasOwn(goofspiel.state, key), false);
+    }
+    for (let card = 1; card <= 13; card += 1) {
+      const previous = goofspiel.state;
+      await act(goofspiel, "bid", {card});
+      const state = goofspiel.state;
+      assert.equal(state.lastRound.pointsAtStake, previous.pointsAtStake);
+      assert.ok(previous.aiCards.includes(state.lastRound.aiBid));
+      assert.ok(!state.aiCards.includes(state.lastRound.aiBid));
+      assert.ok(!state.playerCards.includes(card));
+      assert.equal(state.playerScore + state.aiScore + state.carriedPoints + state.unclaimedPoints,
+        state.history.reduce((sum, round) => sum + round.prize, 0));
+    }
+    assert.equal(goofspiel.state.phase, "finished");
+    assert.equal(goofspiel.state.history.length, 13);
+    assert.equal(new Set(goofspiel.state.history.map((round) => round.prize)).size, 13);
+    assert.equal(goofspiel.state.informationSet.aiCurrentBidHidden, false);
+    await act(goofspiel, "new_match");
+    assert.equal(goofspiel.state.playerCards.length, 13);
+    assert.equal(goofspiel.state.history.length, 0);
   }
-  assert.equal(goofspiel.state.history.length, 4);
-  assert.equal(goofspiel.state.playerCards.length, 0);
-  assert.ok(["player", "ai", "tie"].includes(goofspiel.state.winner));
-  assert.equal(goofspiel.state.postMatchReview.equilibriumSupportedRounds, 4);
-
-  const advancedGoofspiel = await create("goofspiel", {mode:"advanced"});
-  assert.equal(advancedGoofspiel.state.mode, "advanced");
-  assert.equal(advancedGoofspiel.state.strategyEvidence, "equilibrium_backed");
-  assert.equal(advancedGoofspiel.state.aiExploitability, 0);
-  assert.equal(advancedGoofspiel.state.strategyScope, "exact_four_card_shuffled_prize_zero_sum_equilibrium");
 
   const expanded = await create("battleship");
   await act(expanded, "set_board_size", {boardSize:12});

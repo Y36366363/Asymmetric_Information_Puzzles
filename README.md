@@ -33,6 +33,12 @@ AIP separates three related goals:
 - Evidence-aware metrics that distinguish exact optimality, bounded approximation, heuristic agreement, and exploratory observations.
 - Post-round audit interfaces that reveal strategic evidence without leaking private information during play.
 
+The playable Secret Bidding game uses 13 bid cards per player and carries tied
+prize points to the next round. Both AI modes use randomized heuristics and the
+match view shows only public inventories, the current pot and settled bids. The
+separate four-card research benchmark retains its original rules and exact
+dynamic solver.
+
 ## Evaluation Framework
 
 | Dimension | What is evaluated | Example evidence |

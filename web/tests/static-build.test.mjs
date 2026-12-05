@@ -77,9 +77,10 @@ test("static lobby boots the browser engine before the UI", async () => {
   assert.match(app, /function renderGuessWho\(\)/);
   assert.match(app, /function renderGoofspiel\(\)/);
   assert.match(html, /id="goofspielView"/);
-  assert.match(app, /精确均衡建议/);
-  assert.match(app, /不能每次固定选择它/);
-  assert.match(app, /In the equilibrium reference/);
+  assert.doesNotMatch(html, /id="goof(?:Advice|Distribution|PostMatch)"/);
+  const goofRenderer = app.slice(app.indexOf("function renderGoofspiel()"), app.indexOf("function renderGuessWho()"));
+  assert.doesNotMatch(goofRenderer, /recommendedBid|advisorDistribution|exact.equilibrium/);
+  assert.match(goofRenderer, /pointsAtStake/);
   assert.match(app, /function renderFirstTurnGuide/);
   assert.match(app, /第一次布阵和开火/);
   assert.match(app, /aip-guided-mode/);
@@ -88,15 +89,15 @@ test("static lobby boots the browser engine before the UI", async () => {
   const guideBlock = app.slice(app.indexOf("const guides ="), app.indexOf("const [title, steps]"));
   assert.equal((guideBlock.match(/^    (?:"[^"]+"|[a-z-]+): \["/gm) || []).filter((line) => [
     "cases", "worm", "pirates", "kuhn-poker", "e-card", "restricted-rps", "liars-dice", "blackjack",
-    "mastermind", "guess-who", "hidden-pursuit", "love-letter", "investment", "goofspiel", "battleship",
-  ].some((gameId) => line.startsWith(`    ${gameId}:`) || line.startsWith(`    "${gameId}":`))).length, 30);
+    "mastermind", "guess-who", "hidden-pursuit", "love-letter", "investment", "battleship",
+  ].some((gameId) => line.startsWith(`    ${gameId}:`) || line.startsWith(`    "${gameId}":`))).length, 28);
+  assert.doesNotMatch(guideBlock, /^    goofspiel:/m);
   assert.match(app, /Post-match strategy review/);
   assert.match(html, /id="rpsPostMatch"/);
   assert.match(html, /id="ecardTimingForecast"/);
   assert.match(html, /id="ecardTimingRecord"/);
   assert.match(app, /aiTimingForecast/);
   assert.match(app, /precommitted its special card/);
-  assert.match(html, /id="goofPostMatch"/);
   assert.match(app, /aiTarget\.disabled = state\.protected\.ai/);
   assert.match(app, /loveTarget\.value = "player"/);
   assert.match(app, /A wrong guess costs one turn/);
@@ -186,7 +187,10 @@ test("browser engine intercepts API calls without a backend", async () => {
     const goofspiel = await (await fetch("/api/sessions", { method: "POST", body: JSON.stringify({ gameId: "goofspiel" }) })).json();
     assert.equal(goofspiel.state.gameId, "goofspiel");
     assert.equal(goofspiel.state.informationSet.aiCurrentBidHidden, true);
-    assert.equal(goofspiel.state.advisorDistribution.reduce((sum, item) => sum + item.probability, 0), 1);
+    assert.equal(goofspiel.state.roundsTotal, 13);
+    assert.equal(goofspiel.state.playerCards.length, 13);
+    assert.equal(Object.hasOwn(goofspiel.state, "recommendedBid"), false);
+    assert.equal(Object.hasOwn(goofspiel.state, "advisorDistribution"), false);
     const guessWho = await (await fetch("/api/sessions", { method: "POST", body: JSON.stringify({ gameId: "guess-who" }) })).json();
     assert.equal(guessWho.state.gameId, "guess-who");
     assert.equal(guessWho.state.informationSet.possibleCount, 24);

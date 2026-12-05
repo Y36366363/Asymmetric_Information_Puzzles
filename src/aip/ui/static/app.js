@@ -62,7 +62,7 @@ const copy = {
     potSize: "底池", aiScore: "AI 净筹码", strategyAi: "策略型 AI", you: "你",
     yourInformationSet: "你的信息集", quickRules: "快速规则",
     pokerModeTitle: "选择 AI 难度", pokerBasicMode: "基础模式", pokerAdvancedMode: "高级 GTO",
-    goofModeTitle: "选择 AI 难度", goofBasicMode: "基础模式", goofAdvancedMode: "高级均衡",
+    goofModeTitle: "选择 AI 难度", goofBasicMode: "基础模式", goofAdvancedMode: "进阶模式",
     pokerRules: "双方各投入 1 枚底注，K > Q > J。AI 固定先手，你固定后手；后手的均衡长期价值为每局 +1/18，但单局并不保证获胜。基础 AI 可被利用，高级 AI 使用精确 GTO。",
     eCardEyebrow: "CASE 08 · 非对称收益与混合策略 · 中等", eCardTitle: "E-Card 皇帝牌",
     currentDuel: "本轮对决", emperor: "皇帝", citizen: "市民", slave: "奴隶",
@@ -105,7 +105,7 @@ const copy = {
     investmentEyebrow: "CASE 11 · 增长率与淘汰压力 · 较难", investmentTitle: "Kelly 生存投资赛",
     investmentCapital: "虚拟资金", investmentRank: "当前排名", investmentNextCut: "下次淘汰", investmentStake: "仓位比例", investmentConfirm: "确认本轮决策", investmentLeaderboard: "生存榜", investmentAnalysis: "赔率分析师面板",
     goofspielEyebrow: "CASE 14 · 同时行动与秘密竞价 · 较难", goofspielTitle: "秘密竞价 · Goofspiel",
-    goofYourScore: "你的奖牌分", goofPrizeLabel: "当前奖牌", goofAiScore: "AI 奖牌分", goofAiInventory: "AI 剩余竞价牌（公开）", goofRevealedPrize: "本轮已揭晓奖牌", goofYourInventory: "你的剩余竞价牌", goofAdvisor: "精确均衡建议",
+    goofYourScore: "你的奖牌分", goofPrizeLabel: "当前奖池", goofAiScore: "AI 奖牌分", goofAiInventory: "AI 剩余竞价牌（公开）", goofRevealedPrize: "本轮可赢分数", goofYourInventory: "你的剩余竞价牌",
     yourFleet: "你的舰队", enemyWaters: "敌方海域", randomizeFleet: "重新随机布阵", startBattle: "确认布阵，开始战斗",
     shipsRemaining: "剩余舰船", candidateWorlds: "候选部署", advisorShot: "概率建议", battleHistory: "交火记录",
     rulesEyebrow: "玩法说明", rulesTitle: "规则与操作", closeRules: "关闭", rulesStart: "明白了，开始游戏",
@@ -139,7 +139,7 @@ const copy = {
     potSize: "Pot", aiScore: "AI net chips", strategyAi: "Strategy AI", you: "You",
     yourInformationSet: "Your information set", quickRules: "Quick rules",
     pokerModeTitle: "Choose AI difficulty", pokerBasicMode: "Basic mode", pokerAdvancedMode: "Advanced GTO",
-    goofModeTitle: "Choose AI difficulty", goofBasicMode: "Basic mode", goofAdvancedMode: "Advanced equilibrium",
+    goofModeTitle: "Choose AI difficulty", goofBasicMode: "Basic mode", goofAdvancedMode: "Advanced mode",
     pokerRules: "Both players ante 1; K > Q > J. The AI always acts first and you always act second. The second seat is worth +1/18 chip per hand in equilibrium over the long run, not a guaranteed win. Basic AI is exploitable; Advanced uses exact GTO.",
     eCardEyebrow: "CASE 08 · ASYMMETRIC PAYOFFS & MIXED STRATEGY · MEDIUM", eCardTitle: "E-Card",
     currentDuel: "Duel", emperor: "Emperor", citizen: "Citizen", slave: "Slave",
@@ -182,7 +182,7 @@ const copy = {
     investmentEyebrow: "CASE 11 · GROWTH & ELIMINATION PRESSURE · HARD", investmentTitle: "Kelly Survival Tournament",
     investmentCapital: "Virtual capital", investmentRank: "Current rank", investmentNextCut: "Next elimination", investmentStake: "Stake fraction", investmentConfirm: "Lock this decision", investmentLeaderboard: "Survival table", investmentAnalysis: "Odds analyst panel",
     goofspielEyebrow: "CASE 14 · SIMULTANEOUS SECRET BIDDING · HARD", goofspielTitle: "Secret Bidding · Goofspiel",
-    goofYourScore: "Your prize points", goofPrizeLabel: "Current prize", goofAiScore: "AI prize points", goofAiInventory: "AI bid cards left (public)", goofRevealedPrize: "Revealed prize this round", goofYourInventory: "Your bid cards left", goofAdvisor: "Exact-equilibrium guide",
+    goofYourScore: "Your prize points", goofPrizeLabel: "Current pot", goofAiScore: "AI prize points", goofAiInventory: "AI bid cards left (public)", goofRevealedPrize: "Points at stake", goofYourInventory: "Your bid cards left",
     yourFleet: "Your fleet", enemyWaters: "Enemy waters", randomizeFleet: "Randomize fleet", startBattle: "Lock fleet and start",
     shipsRemaining: "Ships remaining", candidateWorlds: "Candidate placements", advisorShot: "Probability hint", battleHistory: "Battle log",
     rulesEyebrow: "HOW TO PLAY", rulesTitle: "Rules & controls", closeRules: "Close", rulesStart: "Got it — start playing",
@@ -221,7 +221,7 @@ const gamesCopy = {
     battleship: ["海战棋", "部署舰队，在未知海域中逐格搜索敌舰，对抗概率热力图 AI。", "单人 · 隐藏部署与概率搜索"],
     "love-letter": ["情书决斗", "读取公开弃牌与隐藏手牌，在保护、换牌、试探和点杀之间先赢得四轮。", "单人 · 手牌推断与风险控制"],
     investment: ["Kelly 生存投资赛", "比较赔率、胜率和仓位，在周期淘汰制下兼顾资金增长与存活。", "单人 · 增长率、风险与相对排名"],
-    goofspiel: ["秘密竞价", "奖牌逐轮揭晓，双方同时秘密竞价；在直觉型与精确均衡 AI 之间切换挑战。", "单人 · 同时行动与秘密竞价"],
+    goofspiel: ["秘密竞价", "用 13 张牌秘密竞价，同价时奖分滚入下一轮。", "单人 · 同时行动与秘密竞价"],
     auction: ["百元全支付拍卖", "用公开价格争夺主导权，并观察联盟与背叛。", "本地多人 · 即将开放"],
   },
   en: {
@@ -239,7 +239,7 @@ const gamesCopy = {
     battleship: ["Battleship", "Deploy a fleet, search unknown waters cell by cell, and face a probability-density AI.", "Solo · Hidden deployment & search"],
     "love-letter": ["Love Letter Duel", "Read public discards and a hidden hand while balancing protection, trades, probes, and elimination.", "Solo · Hand inference & risk control"],
     investment: ["Kelly Survival Tournament", "Trade odds, probability, and position size while periodic eliminations reward both growth and survival.", "Solo · Growth, risk & relative rank"],
-    goofspiel: ["Secret Bidding", "Reveal prizes, commit simultaneous hidden bids, and switch between intuitive and exact-equilibrium AI.", "Solo · Simultaneous hidden bidding"],
+    goofspiel: ["Secret Bidding", "Bid with 13 cards in secret. Tied bids carry the prize points forward.", "Solo · Simultaneous hidden bidding"],
     auction: ["100-Unit All-Pay Auction", "Fight for leadership through public prices, alliances, and defection.", "Local multiplayer · Coming soon"],
   },
 };
@@ -265,7 +265,7 @@ const rulesCopy = {
     battleship: ["目标：在概率 AI 击沉你的全部舰船之前，先找到并击沉它的舰队。", "布阵阶段先选择 10×10、12×12 或 15×15 海域；地图越大，双方舰船也越多。", "不同颜色表示不同舰船。点击舰船卡可旋转 90°，也可点击“重新随机布阵”；直线舰船翻转 180°占据的格子不变。", "满意后点击“确认布阵，开始战斗”。战斗阶段点击敌方未知格；淡点表示落空，红色表示命中，深红色表示击沉。", "10×10 与 12×12 中双方每次各开一炮；15×15 使用对称双炮齐射，你连续打完两炮后 AI 才还击两炮。已经射击过的格子不能重复选择。", "候选部署表示目前仍符合反馈的舰船位置数量；概率建议给出高密度目标，AI 面板还会公开搜索/追击模式与覆盖强度。"],
     "love-letter": ["目标：比 AI 更早获得 4 枚胜利标记。每轮只有 16 张牌，你必须从公开弃牌推测 AI 留在手里的角色。", "开局双方各持一张牌；轮到你时再摸一张，然后点击两张手牌中的一张打出。牌面效果会立即执行。", "卫兵需要在右侧选择一个 2–8 的角色进行猜测；王子需要选择让 AI 或自己弃掉手牌。其他牌的目标由规则自动决定。", "侍女会保护你直到下次行动；男爵比较双方手牌；国王交换手牌；若同时持有伯爵夫人与国王或王子，必须打出伯爵夫人。", "打出公主或因卫兵、男爵、王子效果被淘汰会立刻输掉本轮；牌堆用完则比较手牌点数。点击“执行 AI 建议”可查看并采用信念策略。"],
     investment: ["目标：用 1,000 单位虚拟资金完成 12 轮并最终排名第一；第 4、7、10 轮资金最低者会被淘汰。", "每轮比较三张机会卡。1:1 表示投入 100、成功净赚 100；3:1 表示成功净赚 300，失败都损失投入的 100。", "成功率×净赔率−失败率得到期望回报。正值只表示大量重复后的平均优势，不保证本轮获利。", "选择机会，再选 0%、10%、25%、50% 或 75% 仓位。0% 能保本，但可能被增长型对手超过。", "Kelly 最大化长期对数增长，不保证淘汰赛夺冠；AI 分别使用全 Kelly、半 Kelly、追赶、长赔率和保本技能。所有金额均为虚拟数值。"],
-    goofspiel: ["目标：四轮结束后赢得比 AI 更多的奖牌分数。", "你和 AI 各有数值 1–4 的四张竞价牌；奖牌 1–4 随机排序，每轮只揭晓当前奖牌。", "点击一张尚未使用的竞价牌后，你和 AI 同时揭晓选择。出牌前看不到 AI 本轮选了什么。", "较大的竞价牌赢得当前奖牌对应的分数；相同则奖牌作废。双方使用过的竞价牌都会永久移除并公开。", "基础 AI 会直觉性地打出最接近奖牌值的剩余牌，容易理解但可被利用；高级 AI 从当前状态的精确零和均衡中随机出牌。切换难度会开始一场新比赛。", "四张牌全部用完后比较总分。赛后复盘会检查每轮选择在当时均衡中的概率，而不是仅凭最终输赢评价策略。"],
+    goofspiel: ["目标：13 轮结束后赢得比 AI 更多的奖分。", "双方各有 A 到 K 共 13 张竞价牌。A 最小，J、Q、K 分别为 11、12、13。奖牌洗混后每轮翻开一张。", "点击一张剩余牌提交竞价，双方本轮出牌一起揭晓。两张竞价牌都会消耗。", "出价较高者拿走当前奖池。同价时，整个奖池滚入下一轮；最后一轮同价则剩余奖分无人获得。", "基础与进阶 AI 都会随机竞价。更换难度会开始新比赛。"],
   },
   en: {
     cases: ["Goal: maximize your payout from 26 cases.", "Click one case to keep; never open it afterward.", "Open the required cases; the latest revealed values remain visible while you assess the offer.", "Every banker offer is below the remaining arithmetic mean. Deal, continue, or spend your one counter-offer; rejection automatically continues play.", "Reject every offer and the kept case is revealed with a clear final payout."],
@@ -282,7 +282,7 @@ const rulesCopy = {
     battleship: ["Goal: sink the enemy fleet before the probability AI sinks yours.", "Choose a 10×10, 12×12, or 15×15 sea during deployment; larger boards add ships to preserve action density.", "Each ship has its own color. Click a ship card to rotate it 90°, or randomize the fleet. A 180° flip of a straight ship occupies the same cells.", "Lock the layout, then click unknown enemy cells. A pale dot is a miss, red is a hit, and dark red is a sunk ship.", "The 10×10 and 12×12 boards alternate one shot each. On 15×15, you fire a two-shot salvo before the AI returns two shots. Fired cells cannot be selected again.", "Candidate placements count positions consistent with observations; the hint marks a dense target, while the AI panel reports hunt/target mode and coverage strength."],
     "love-letter": ["Goal: earn four tokens before the AI. Only 16 cards exist, so public discards let you infer the hidden opposing hand.", "Each side begins with one card. On your turn you draw a second card, then click one of the two cards to play it and resolve its effect.", "A Guard needs a 2–8 character guess; a Prince needs a target. Choose those controls before clicking the card. Other targets are automatic.", "Handmaid protects until your next turn; Baron compares hands; King trades hands. Countess must be played while held with King or Prince.", "Discarding Princess or losing to Guard, Baron, or Prince ends the round. An empty deck triggers a high-card showdown. Take AI advice uses public-card beliefs, not the hidden hand."],
     investment: ["Goal: finish first after 12 rounds with 1,000 units of virtual capital. The lowest bankroll leaves after rounds 4, 7, and 10.", "Compare three opportunities. Net odds 1:1 mean a 100 stake wins 100 profit; 3:1 wins 300, while failure loses the 100 stake.", "Expected return is probability × odds − failure probability. A positive value is a long-run average edge, never a guarantee this round.", "Choose an opportunity and a 0%, 10%, 25%, 50%, or 75% stake. Cash preserves capital but may lose relative rank.", "Kelly maximizes asymptotic log growth, not tournament title probability. Rivals use full-Kelly, half-Kelly, chasing, longshot, and capital-preserving skills. All capital is virtual."],
-    goofspiel: ["Goal: finish four rounds with more prize points than the AI.", "Both sides hold bid cards 1–4. Prize cards 1–4 are shuffled, and only the current prize is revealed each round.", "Click one unused bid card. Your bid and the AI's hidden choice are then revealed simultaneously.", "The higher bid wins the current prize value; equal bids discard it. Both used bid cards leave their public inventories permanently.", "Basic AI intuitively spends the remaining card closest to the prize; it is understandable but exploitable. Advanced AI samples the exact zero-sum equilibrium for the current state. Changing difficulty starts a fresh match.", "After four bids, the review checks every choice's probability in its exact public-state equilibrium instead of judging strategy from the final score alone."],
+    goofspiel: ["Finish 13 rounds with more prize points than the AI.", "Each player starts with A through K. Ace is low and J, Q and K rank 11, 12 and 13. Prizes are shuffled and revealed one per round.", "Click one remaining card to submit a secret bid. Both bids are revealed together and both cards are spent.", "The higher bid takes the pot. Tied bids carry the whole pot into the next round. A final tie leaves those points unclaimed.", "Both AI modes randomize their bids. Changing difficulty starts a new match."],
   },
 };
 
@@ -302,7 +302,7 @@ const ruleDetails = {
     battleship: { role: "你和 AI 在相互隔离的海域秘密部署舰队。标准、扩展和大型地图分别为 10×10、12×12、15×15；你只能看到自己的彩色舰船，敌舰通过命中反馈逐步暴露。", example: "例：你把蓝色长度 4 舰旋转为垂直方向，然后向敌方 B7 开火并命中。下一炮打 B8：若再次命中，可沿同一方向搜索；若落空，就要考虑舰船可能纵向延伸。15×15 中这两炮属于同一轮齐射，之后 AI 连续还击两炮。", finish: "一艘船的所有格子都被命中时即被击沉；任一方全部舰船沉没时比赛结束。结束后敌方完整彩色舰队会揭晓，便于复盘。", terms: "旋转 90°＝在水平与垂直之间切换；齐射＝一方连续完成本轮全部炮击后另一方行动；候选部署＝与命中、落空和击沉反馈相容的位置总数。" },
     "love-letter": { role: "你和 AI 都只有一张隐藏手牌。牌很少且弃牌完全公开，因此每次行动既会触发角色能力，也会改变对手对你手牌的判断。AI 只能使用它应当知道的信息。", example: "例：5 张卫兵已有 4 张公开离场，而 AI 没有保护。此时 AI 手牌是卫兵的概率很低；若你打出卫兵，应根据剩余牌数猜最可能的高价值角色，而不是平均随机。", finish: "任何一方被角色能力淘汰，该轮立即结束并让胜者得 1 分；牌堆耗尽则比较手牌，较高者获胜。先到 4 分赢得整场比赛。", terms: "公开移除＝双人开局额外翻开的三张牌；信念概率＝根据你的手牌、公开移除和双方弃牌估计的对手手牌分布；保护＝对手效果不能以你为目标，直到你下一回合开始。" },
     investment: { role: "你是赔率分析师，与五种风格的 AI 管理人参加虚拟资金淘汰赛。你能看到校准成功率，但对手本轮的选择在结算前保密。", example: "1:1、55% 成功率的期望回报是 +10%，Kelly 仓位为 10%。投入 25% 能更快抢排名，但失败也会损失 25%。", finish: "第 4、7、10 轮淘汰资金最低者；你出局即失败。活到第 12 轮后，资金第一才获胜。", terms: "净赔率＝成功时相对本金的净利润；期望回报＝平均收益率；Kelly＝最大化长期对数增长的理论仓位；存活率与夺冠率并非同一目标。" },
-    goofspiel: { role: "这是一个同时行动的有限手牌竞价游戏。奖牌价值公开，但双方本轮用哪张牌在提交前互相隐藏；高牌不一定应该立刻用在高奖牌上，因为剩余库存决定后续威胁。", example: "例：本轮奖牌为 3，你剩 1、3、4，AI 剩 1、2、4。出 4 几乎能确保 3 分，却会失去以后压制 AI 的最高牌；出 3 可能保留 4，但要承担 AI 也出 4 的风险。", finish: "每轮揭晓双方竞价牌并结算奖牌，平局奖牌作废。四轮后总分高者获胜，同分为和局。", terms: "当前奖牌＝本轮可争夺分数；竞价牌＝每张整场只能使用一次；混合策略＝按多个概率随机选择，使对手无法稳定利用你的规律；未来价值＝从当前状态开始、双方最优时你的预期分差。" },
+    goofspiel: { role: "你和 AI 争夺同一奖池。已揭晓的竞价牌和剩余库存公开，本轮出价在提交前保持隐藏。", example: "第 1 轮翻出 5 分奖牌，双方同价。第 2 轮翻出 8 分奖牌，这时出价较高的一方赢得 13 分。", finish: "13 轮后总分高者获胜，同分为和局。最后一轮同价时剩余奖池无人获得。", terms: "新奖牌是本轮翻开的牌。奖池是新奖牌加上此前累积的分数。竞价牌整场只能使用一次。" },
   },
   en: {
     cases: { role: "You are a TV-game contestant. Twenty-six cases hide prizes from tiny amounts to one million. You eliminate prizes and decide whether to accept the banker's cash offer.", example: "After a reveal, the offer window keeps the latest values, every remaining value, and their arithmetic mean visible. You may spend the game's only counter-offer now; rejection forces play to continue.", finish: "A deal or accepted counter settles immediately. Reject everything and the kept case is revealed with a clear final payout.", terms: "Expected remaining value is the arithmetic mean of unrevealed prizes. The risk-adjusted reference is floored at zero so the UI never presents a confusing negative currency amount." },
@@ -319,7 +319,7 @@ const ruleDetails = {
     battleship: { role: "You and the AI deploy private fleets on separate 10×10, 12×12, or 15×15 seas. You see your individually colored ships only; enemy ships emerge through hit feedback.", example: "Example: rotate the blue length-4 ship vertically, then hit B7. Firing at B8 tests an extension; on 15×15 those two shots form one salvo before the AI returns two shots.", finish: "A ship sinks when every cell is hit. The match ends when either fleet is gone, then the complete colored enemy fleet is revealed for review.", terms: "Rotate 90° switches horizontal and vertical. A salvo means one side completes every shot in its turn before the other responds. Candidate placements count legal positions consistent with feedback." },
     "love-letter": { role: "You and the AI each keep one hidden card. The tiny deck and public discards make every role effect both an action and a signal. The AI uses only information it is entitled to know.", example: "If four of five Guards are already public, the opposing hand is unlikely to be a Guard. Playing your Guard should target the most frequent remaining non-Guard role rather than guessing uniformly.", finish: "An effect that eliminates a player ends the round for one point. If the deck empties, the higher hand wins. The first player to four points wins the match.", terms: "Face-up removals are the three extra cards revealed in a two-player setup. Belief probability is estimated from your hand and all public cards. Protection prevents opposing effects until your next turn." },
     investment: { role: "You are the odds analyst facing five AI managers in a virtual-capital elimination tournament. You see calibrated probabilities; rival choices remain private until settlement.", example: "At 1:1 and 55% success, expected return is +10% and Kelly is 10%. Staking 25% gains rank faster but loses 25% on failure.", finish: "The lowest bankroll leaves after rounds 4, 7, and 10. Your elimination ends the game; after round 12, only first place wins.", terms: "Net odds are profit relative to stake. Expected return is average profit per staked unit. Kelly maximizes long-run log growth. Survival and title probability are different objectives." },
-    goofspiel: { role: "This is simultaneous bidding with a finite hand. The prize is public, but each current bid stays hidden until both commit. Spending the largest card now changes every threat available later.", example: "With prize 3, your 1/3/4 against the AI's 1/2/4 creates a tradeoff: bid 4 to strongly contest three points, or preserve it and risk losing the prize.", finish: "Each reveal awards the prize to the higher bid; a tie discards it. After four rounds, higher total prize points wins and equal scores draw.", terms: "Prize is the points at stake. A bid card is usable once. Mixed strategy randomizes across cards so a rival cannot exploit a fixed pattern. Future value is your optimal expected score difference from the public state." },
+    goofspiel: { role: "You and the AI bid for a shared pot. Revealed bids and remaining hands are public. The current bid stays hidden until you submit yours.", example: "The bids tie on a 5-point prize. If the next prize is worth 8, the higher bid in that round wins 13 points.", finish: "The higher total wins after 13 rounds. Equal totals draw. A tie in the final round leaves the remaining pot unclaimed.", terms: "The new prize is the card revealed this round. The pot includes carried points. Each bid card can be used once." },
   },
 };
 
@@ -776,7 +776,6 @@ function renderFirstTurnGuide() {
     "hidden-pursuit": state.gameId === "hidden-pursuit" && state.phase === "detective_turn" && state.history.length === 0,
     "love-letter": state.gameId === "love-letter" && state.roundNumber === 1 && state.phase === "player_turn" && state.history.length === 0,
     investment: state.gameId === "investment" && state.roundNumber === 1 && state.phase === "decision" && !state.lastRound,
-    goofspiel: state.gameId === "goofspiel" && state.phase === "bidding" && state.history.length === 0,
     battleship: state.gameId === "battleship" && state.phase === "placement",
   }[state.gameId];
   if (!visible) return;
@@ -794,7 +793,6 @@ function renderFirstTurnGuide() {
     "hidden-pursuit": ["第一轮怎么追踪", ["逃犯位置隐藏，你控制两名侦探，目标是在回合上限前让任一侦探与逃犯处于同一节点。", "按高亮线路移动当前侦探；逃犯随后秘密移动，但会公开交通类型，并在指定回合公开位置。", "根据交通信号和现身记录观察可能位置集合，让两名侦探从不同方向压缩范围。"]],
     "love-letter": ["第一回合怎么出牌", ["你每回合抽到两张牌，必须打出其中一张。", "若打卫兵，先选择要猜的牌；若打王子，先选择目标。", "右侧信念概率只依据公开信息，建议是启发式而非已证明的全局最优。"]],
     investment: ["第一轮怎么投资", ["先比较每个方案的成功率、赔率和期望回报。", "再选择投入比例；0% 可以保本，Kelly 比例偏向长期增长。", "每到淘汰轮资金最低者出局，所以生存压力可能改变最优仓位。"]],
-    goofspiel: ["第一轮怎么竞价", ["先看本轮奖牌分值，再从 1–4 中秘密打出一张牌。", "双方较高者拿走奖牌，同价则奖牌作废；出过的牌不能再用。", "黄色标记只是均衡中的最高频动作，真正的均衡需要按概率随机。"]],
     battleship: ["第一次布阵和开火", ["先选择棋盘规模；重新随机布阵或点击舰船旋转，确认后才进入交战。不同颜色区分你的舰船。", "开战后点击敌方未知格开火：红色是命中，暗色标记是落空；击中一艘船的全部格子才算击沉。", state.boardSize === 15 ? "15×15 使用双炮齐射：连续打两炮后 AI 才还击，界面会显示本轮剩余炮数。" : "10×10 与 12×12 每轮各打一炮；命中后可沿相邻方向继续搜索。"]],
   } : {
     cases: ["Opening your first case", ["Your goal is to maximize the final payout. First click any case to keep sealed until the end.", "Then open the number of other cases requested each round; crossed-out prizes can no longer be inside your kept case.", "At an offer, compare the bank's price with expected remaining value. Deal ends immediately; No Deal continues play."]],
@@ -810,7 +808,6 @@ function renderFirstTurnGuide() {
     "hidden-pursuit": ["Tracking the first move", ["The fugitive is hidden; you control two detectives and must share a node with the fugitive before the round limit.", "Move the highlighted detective along a legal route. The fugitive then moves secretly but reveals transport type and appears on scheduled rounds.", "Use transport and reveal history to watch the possible-node set, then close in from different directions."]],
     "love-letter": ["Your first turn", ["You hold two cards each turn and must play one.", "Choose a guess before Guard or a target before Prince.", "Belief probabilities use public information only; the advice is heuristic, not globally proven optimal."]],
     investment: ["Your first investment", ["Compare success probability, odds, and expected return.", "Then choose a stake; 0% preserves capital while Kelly targets long-run growth.", "The lowest bankroll is eliminated at checkpoints, so survival pressure can change the best stake."]],
-    goofspiel: ["Your opening bid", ["Read the revealed prize, then secretly spend one card from 1–4.", "The higher bid wins the prize; ties discard it, and spent cards never return.", "The gold card is only the most frequent equilibrium action—the exact policy randomizes."]],
     battleship: ["Placing ships and firing", ["Choose a board size, then randomize or click ships to rotate them. Lock the fleet before battle; colors distinguish your ships.", "Click an unknown enemy cell to fire. Red means hit, the dark marker means miss, and every segment must be hit to sink a ship.", state.boardSize === 15 ? "The 15×15 board uses two-shot salvos: fire twice before the AI replies; the UI shows shots remaining." : "The 10×10 and 12×12 boards use one shot per side; after a hit, search adjacent cells."]],
   };
   const [title, steps] = guides[state.gameId];
@@ -1403,67 +1400,53 @@ function renderGoofspiel() {
   $("#goofAdvancedMode").classList.toggle("active", advanced);
   $("#goofBasicMode").setAttribute("aria-pressed", String(!advanced));
   $("#goofAdvancedMode").setAttribute("aria-pressed", String(advanced));
-  $("#goofAiLabel").textContent = language === "zh"
-    ? `${advanced ? "精确均衡" : "直觉竞价"} AI · 剩余牌公开`
-    : `${advanced ? "Exact-equilibrium" : "Intuitive-bidding"} AI · public inventory`;
-  renderModeContract("#goofModeDescription", language === "zh"
+  const zh = language === "zh";
+  const rank = (card) => ({1: "A", 11: "J", 12: "Q", 13: "K"}[card] ?? card);
+  renderModeContract("#goofModeDescription", zh
     ? {
-      changes: advanced ? "AI 按当前公开状态的精确零和均衡随机竞价，可利用度为 0。" : "AI 总打出最接近当前奖牌值的剩余牌；最佳回应平均可赢 +2 分/场。",
-      applies: "选择后立即开始一场使用该 AI 的新比赛，从第一轮起生效。",
-      score: "当前奖牌分、竞价牌与行动记录全部重置；难度偏好在刷新后保留。",
+      changes: advanced ? "AI 根据公开库存、奖池和保留高牌的价值随机竞价。" : "AI 根据奖池大小加权随机出牌。",
+      applies: "切换难度会开始新比赛。",
+      score: "当前比分和竞价记录重置，难度偏好保留。",
     }
     : {
-      changes: advanced ? "The AI samples the exact zero-sum equilibrium for each public state, with zero exploitability." : "The AI spends the remaining card closest to the prize; an exact best response earns +2 points per match on average.",
-      applies: "Selecting it immediately starts a new match with that AI, effective from round one.",
-      score: "Prize scores, bid cards, and action history reset; the difficulty preference survives refresh.",
+      changes: advanced ? "The AI weighs both public hands, the pot and the value of saving high cards before sampling a bid." : "The AI samples a bid with weights based on the pot.",
+      applies: "Selecting it immediately starts a new match.",
+      score: "The score and bid history reset. Your difficulty preference is saved.",
     });
   $("#goofPlayerScore").textContent = state.playerScore;
   $("#goofAiScore").textContent = state.aiScore;
-  $("#goofScorePrize").textContent = active ? state.currentPrize : "—";
-  $("#goofPrize").textContent = active ? state.currentPrize : "✓";
+  $("#goofScorePrize").textContent = active ? state.pointsAtStake : "—";
+  $("#goofPrize").textContent = active ? state.pointsAtStake : "✓";
   $("#goofHiddenPrizes").textContent = active
-    ? (language === "zh" ? `之后还有 ${state.informationSet.unrevealedPrizeCount} 张奖牌尚未揭晓` : `${state.informationSet.unrevealedPrizeCount} later prize card(s) remain hidden`)
-    : winnerLabel;
-  $("#goofInstruction").textContent = active
-    ? (language === "zh" ? `为 ${state.currentPrize} 分奖牌选择一张秘密竞价牌` : `Choose one secret bid for the ${state.currentPrize}-point prize`)
-    : winnerLabel;
-  $("#goofAiCards").innerHTML = state.aiCards.map((card) => `<span class="goof-bid-card passive">${card}</span>`).join("") || `<small>${language === "zh" ? "已全部使用" : "All used"}</small>`;
-  $("#goofPlayerCards").innerHTML = state.playerCards.map((card) => `<button class="goof-bid-card ${card === state.recommendedBid ? "recommended" : ""}" data-goof-bid="${card}" ${active ? "" : "disabled"}><strong>${card}</strong>${card === state.recommendedBid ? `<small>${language === "zh" ? "最高频" : "Most likely"}</small>` : ""}</button>`).join("") || `<small>${language === "zh" ? "四张牌均已使用" : "All four cards used"}</small>`;
-  document.querySelectorAll("[data-goof-bid]").forEach((button) => button.addEventListener("click", () => act("bid", { card: Number(button.dataset.goofBid) })));
+    ? (zh
+      ? `新奖牌 ${state.currentPrize} 分 · 累积 ${state.carriedPoints} 分 · 未揭晓 ${state.informationSet.unrevealedPrizeCount} 张`
+      : `New prize: ${state.currentPrize} · Carried: ${state.carriedPoints} · Unrevealed: ${state.informationSet.unrevealedPrizeCount}`)
+    : state.unclaimedPoints
+      ? (zh ? `${state.unclaimedPoints} 分无人获得` : `${state.unclaimedPoints} points went unclaimed`)
+      : "";
+  $("#goofInstruction").textContent = active ? (zh ? "选择一张牌秘密竞价" : "Choose a card to bid in secret") : winnerLabel;
+  const allUsed = `<small>${zh ? "已全部使用" : "All cards used"}</small>`;
+  $("#goofAiCards").innerHTML = state.aiCards.map((card) =>
+    `<span class="goof-bid-card passive">${rank(card)}</span>`).join("") || allUsed;
+  $("#goofPlayerCards").innerHTML = state.playerCards.map((card) =>
+    `<button class="goof-bid-card" data-goof-bid="${card}" aria-label="${zh ? "出价" : "Bid"} ${card}">${rank(card)}</button>`).join("") || allUsed;
+  document.querySelectorAll("[data-goof-bid]").forEach((button) =>
+    button.addEventListener("click", () => act("bid", { card: Number(button.dataset.goofBid) })));
 
+  const describeOutcome = (item) => {
+    if (item.outcome === "player") return zh ? `你得 ${item.awardedPoints} 分` : `You score ${item.awardedPoints}`;
+    if (item.outcome === "ai") return zh ? `AI 得 ${item.awardedPoints} 分` : `AI scores ${item.awardedPoints}`;
+    if (item.carriedPoints) return zh ? `同价，${item.carriedPoints} 分滚入下一轮` : `Tie, ${item.carriedPoints} points carry over`;
+    return zh ? `同价，${item.unclaimedPoints} 分无人获得` : `Tie, ${item.unclaimedPoints} points unclaimed`;
+  };
   const last = state.lastRound;
   $("#goofLastRound").classList.toggle("hidden", !last);
   if (last) {
-    const outcome = last.playerBid > last.aiBid ? (language === "zh" ? "你赢得奖牌" : "You won the prize") : last.aiBid > last.playerBid ? (language === "zh" ? "AI 赢得奖牌" : "AI won the prize") : (language === "zh" ? "同价，奖牌作废" : "Tie — prize discarded");
-    $("#goofLastRound").innerHTML = `<span>${language === "zh" ? "上轮揭晓" : "Last reveal"}</span><strong>${last.playerBid} : ${last.aiBid}</strong><small>${last.prize} ${language === "zh" ? "分" : "pts"} · ${outcome}</small>`;
+    $("#goofLastRound").innerHTML = `<span>${zh ? "上轮揭晓" : "Last reveal"}</span><strong>${rank(last.playerBid)} : ${rank(last.aiBid)}</strong><small>${describeOutcome(last)}</small>`;
   }
-  const distribution = state.advisorDistribution || [];
-  $("#goofAdvice").textContent = active
-    ? (language === "zh" ? `均衡参考中，${state.recommendedBid} 是最高频出牌，但不能每次固定选择它；精确策略是按下方概率随机。双方都最优时，剩余回合带来的预期额外分差为 ${Number(state.futureValue).toFixed(2)}。` : `In the equilibrium reference, ${state.recommendedBid} has the highest frequency, but it should not be chosen every time; the exact policy randomizes by the probabilities below. Optimal play gives an expected additional score difference of ${Number(state.futureValue).toFixed(2)} over the remaining rounds.`)
-    : (language === "zh" ? `最终比分 ${state.playerScore} : ${state.aiScore}。本场 AI 使用${advanced ? "精确均衡随机策略" : "可被利用的匹配奖牌启发式"}。` : `Final score ${state.playerScore}:${state.aiScore}. This match used the ${advanced ? "exact equilibrium policy" : "exploitable match-prize heuristic"}.`);
-  $("#goofDistribution").innerHTML = distribution.map((item) => `<div><span>${language === "zh" ? "出牌" : "Bid"} ${item.card}</span><strong>${(item.probability * 100).toFixed(1)}%</strong><progress max="1" value="${item.probability}" aria-label="${language === "zh" ? "出牌" : "Bid"} ${item.card} ${(item.probability * 100).toFixed(1)}%"></progress></div>`).join("") || `<p>${language === "zh" ? "比赛结束后不再需要决策。" : "No decision remains after the match."}</p>`;
-  $("#goofHistory").innerHTML = state.history.length ? state.history.slice().reverse().map((item) => {
-    const outcome = item.playerBid > item.aiBid ? (language === "zh" ? "你得分" : "you score") : item.aiBid > item.playerBid ? (language === "zh" ? "AI 得分" : "AI scores") : (language === "zh" ? "奖牌作废" : "discarded");
-    return `<div><b>R${item.round}</b><span>${language === "zh" ? "奖牌" : "Prize"} ${item.prize}</span><strong>${item.playerBid} : ${item.aiBid}</strong><small>${outcome}</small></div>`;
-  }).join("") : `<p>${language === "zh" ? "提交第一张竞价牌后，公开揭晓会记录在这里。" : "The first simultaneous reveal will appear here after you submit a bid."}</p>`;
-  const review = state.postMatchReview;
-  $("#goofPostMatch").classList.toggle("hidden", !review);
-  if (review) {
-    $("#goofReviewTitle").textContent = language === "zh" ? "赛后策略复盘" : "Post-match strategy review";
-    $("#goofReviewMetrics").innerHTML = [
-      [language === "zh" ? "最终分差" : "Score difference", signed(review.scoreDifference)],
-      [language === "zh" ? "均衡支持内" : "In equilibrium support", `${review.equilibriumSupportedRounds} / ${state.roundsTotal}`],
-      [language === "zh" ? "所选竞价平均权重" : "Avg chosen weight", `${(review.averageChosenProbability * 100).toFixed(1)}%`],
-      [language === "zh" ? "支持集外决策" : "Off-support bids", review.offSupportRounds.length],
-    ].map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`).join("");
-    const exceptions = review.offSupportRounds.length
-      ? (language === "zh" ? `第 ${review.offSupportRounds.join("、")} 轮选择了均衡中概率为 0 的牌。` : `Rounds ${review.offSupportRounds.join(", ")} used a bid with zero equilibrium probability.`)
-      : (language === "zh" ? "四轮竞价都位于对应公开状态的均衡支持集内。" : "All four bids stayed inside the equilibrium support for their public states.");
-    const rare = review.lowFrequencyRounds.length
-      ? (language === "zh" ? `第 ${review.lowFrequencyRounds.join("、")} 轮虽然合法，但属于低于 10% 的低频分支。` : `Rounds ${review.lowFrequencyRounds.join(", ")} were valid but rare branches below 10%.`)
-      : "";
-    $("#goofReviewCopy").textContent = `${exceptions}${rare ? ` ${rare}` : ""} ${language === "zh" ? "分数结果仍包含AI随机抽样的波动，策略质量应结合概率轨迹而非只看输赢。" : "The score still contains variance from the AI's random draw, so judge strategy from the probability trail—not wins alone."}`;
-  }
+  $("#goofHistory").innerHTML = state.history.length ? state.history.slice().reverse().map((item) =>
+    `<div><b>R${item.round}</b><span>${zh ? "奖池" : "Pot"} ${item.pointsAtStake}</span><strong>${rank(item.playerBid)} : ${rank(item.aiBid)}</strong><small>${describeOutcome(item)}</small></div>`
+  ).join("") : `<p>${zh ? "首轮出牌揭晓后会显示在这里。" : "The first reveal will appear here."}</p>`;
 }
 
 function renderGuessWho() {

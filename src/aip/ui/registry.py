@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from importlib.resources import files
 from itertools import combinations
-from math import comb, isfinite
+from math import comb, exp, isfinite
 from pathlib import Path
 from typing import Callable, Protocol
 
@@ -29,7 +29,6 @@ from aip.puzzles.hidden_pursuit.solver import PursuitState
 from aip.puzzles.love_letter.solver import CARD_COUNTS, CARD_NAMES, LoveLetterGame
 from aip.puzzles.investment import InvestmentTournament
 from aip.puzzles.guess_who import DEFAULT_QUESTIONS, DEFAULT_ROSTER, GuessWhoSolver
-from aip.puzzles.goofspiel import GoofspielSolver
 from aip.puzzles.kuhn_poker import basic_policy, equilibrium_policy
 from aip.puzzles.liars_dice import (
     BIDS as ONE_DIE_LIAR_BIDS,
@@ -2770,18 +2769,12 @@ class InvestmentGameSession:
         }
 
 
-_GOOFSPIEL_SOLVER = GoofspielSolver(4)
-_GOOFSPIEL_BASIC_EXPLOITABILITY = float(
-    _GOOFSPIEL_SOLVER.best_response_value_against_match_prize(
-        _GOOFSPIEL_SOLVER.cards,
-        _GOOFSPIEL_SOLVER.cards,
-        _GOOFSPIEL_SOLVER.cards,
-    )
-)
+_GOOFSPIEL_RANKS = tuple(range(1, 14))
+_GOOFSPIEL_TOTAL_POINTS = sum(_GOOFSPIEL_RANKS)
 
 
 class GoofspielGameSession:
-    """Four-round secret bidding with audited heuristic and equilibrium modes."""
+    """Thirteen-card secret bidding with a carryover prize pool."""
 
     def __init__(self, options: dict[str, object]) -> None:
         self.mode = str(options.get("mode", "basic")).strip().lower()
@@ -2792,45 +2785,54 @@ class GoofspielGameSession:
         self._start()
 
     def _start(self) -> None:
-        self.prize_order = list(_GOOFSPIEL_SOLVER.cards)
-        self.rng.shuffle(self.prize_order)
-        self.player_cards = _GOOFSPIEL_SOLVER.cards
-        self.ai_cards = _GOOFSPIEL_SOLVER.cards
+        self._prize_order = list(_GOOFSPIEL_RANKS)
+        self.rng.shuffle(self._prize_order)
+        self.player_cards = _GOOFSPIEL_RANKS
+        self.ai_cards = _GOOFSPIEL_RANKS
         self.round_number = 1
         self.player_score = 0
         self.ai_score = 0
+        self.carried_points = 0
+        self.unclaimed_points = 0
         self.phase = "bidding"
         self.history: list[dict[str, object]] = []
+        self._pending_ai_bid: int | None = self._choose_ai_bid()
 
     @property
     def current_prize(self) -> int | None:
-        if self.phase == "finished":
-            return None
-        return self.prize_order[self.round_number - 1]
+        return self._prize_order[self.round_number - 1] if self.phase == "bidding" else None
 
     @property
-    def remaining_prizes(self) -> tuple[int, ...]:
-        return tuple(sorted(self.prize_order[self.round_number - 1:]))
+    def points_at_stake(self) -> int:
+        return self.carried_points + (self.current_prize or 0)
 
-    def _solution(self):
-        current = self.current_prize
-        if current is None:
-            return None
-        return _GOOFSPIEL_SOLVER.round_solution(
-            self.player_cards,
-            self.ai_cards,
-            self.remaining_prizes,
-            current,
-        )
+    def _choose_ai_bid(self) -> int:
+        # Both policies use only the prize pool, public inventories and settled rounds.
+        stake = self.points_at_stake
+        target_rank = min(stake, _GOOFSPIEL_RANKS[-1])
 
-    def _sample_ai_bid(self, probabilities: tuple[object, ...]) -> int:
-        target = self.rng.random()
-        cumulative = 0.0
-        for card, probability in zip(self.ai_cards, probabilities):
-            cumulative += float(probability)
-            if target < cumulative:
-                return card
-        return self.ai_cards[-1]
+        def rank_weight(card: int) -> float:
+            return 1 + 5 / (1 + abs(card - target_rank)) ** 2
+
+        weights = [rank_weight(card) for card in self.ai_cards]
+        if self.mode == "advanced":
+            opponent_weights = [rank_weight(card) for card in self.player_cards]
+            total_weight = sum(opponent_weights)
+            future_rounds = len(_GOOFSPIEL_RANKS) - self.round_number
+            future_points = _GOOFSPIEL_TOTAL_POINTS - sum(
+                int(item["prize"]) for item in self.history
+            ) - int(self.current_prize)
+            reserve = future_points / future_rounds if future_rounds else 0.0
+            temperature = max(1.0, stake / 5)
+            weights = []
+            for card in self.ai_cards:
+                margin = sum(
+                    weight * ((card > opponent) - (card < opponent))
+                    for opponent, weight in zip(self.player_cards, opponent_weights)
+                ) / total_weight
+                score = stake * margin - reserve * card / _GOOFSPIEL_RANKS[-1]
+                weights.append(exp(score / temperature))
+        return self.rng.choices(self.ai_cards, weights=weights, k=1)[0]
 
     def act(self, action: str, payload: dict[str, object]) -> dict[str, object]:
         if action == "new_match" and self.phase == "finished":
@@ -2838,137 +2840,87 @@ class GoofspielGameSession:
             return self.snapshot()
         if action != "bid" or self.phase != "bidding":
             raise ValueError(f"illegal Goofspiel action: {action}")
+        if isinstance(payload.get("card"), bool):
+            raise ValueError("bid card must be a whole number")
         player_bid = _whole_int(payload.get("card"), "bid card")
         if player_bid not in self.player_cards:
             raise ValueError("bid a card that remains in your hand")
-        current_prize = self.current_prize
-        solution = self._solution()
-        assert current_prize is not None and solution is not None
-        ai_bid = (
-            _GOOFSPIEL_SOLVER.match_prize_bid(self.ai_cards, current_prize)
-            if self.mode == "basic"
-            else self._sample_ai_bid(solution.column_strategy)
-        )
+
+        prize = self.current_prize
+        ai_bid = self._pending_ai_bid
+        assert prize is not None and ai_bid is not None
+        stake = self.points_at_stake
+        last = self.round_number == len(_GOOFSPIEL_RANKS)
+        outcome = "tie"
         if player_bid > ai_bid:
             outcome = "player"
-            self.player_score += current_prize
+            self.player_score += stake
         elif ai_bid > player_bid:
             outcome = "ai"
-            self.ai_score += current_prize
-        else:
-            outcome = "tie"
+            self.ai_score += stake
+
+        self.carried_points = stake if outcome == "tie" and not last else 0
+        self.unclaimed_points = stake if outcome == "tie" and last else 0
         self.history.append({
             "round": self.round_number,
-            "prize": current_prize,
+            "prize": prize,
+            "pointsAtStake": stake,
+            "awardedPoints": stake if outcome != "tie" else 0,
+            "carriedPoints": self.carried_points,
+            "unclaimedPoints": self.unclaimed_points,
             "playerBid": player_bid,
             "aiBid": ai_bid,
             "outcome": outcome,
             "playerScore": self.player_score,
             "aiScore": self.ai_score,
-            "equilibriumValue": float(solution.value),
-            "aiDistribution": [
-                {
-                    "card": card,
-                    "probability": (
-                        1.0
-                        if self.mode == "basic" and card == ai_bid
-                        else 0.0
-                        if self.mode == "basic"
-                        else float(probability)
-                    ),
-                }
-                for card, probability in zip(self.ai_cards, solution.column_strategy)
-            ],
-            "aiPolicy": self.mode,
-            "playerDistribution": [
-                {"card": card, "probability": float(probability)}
-                for card, probability in zip(self.player_cards, solution.row_strategy)
-            ],
-            "playerBidProbability": float(
-                solution.row_strategy[self.player_cards.index(player_bid)]
-            ),
         })
         self.player_cards = tuple(card for card in self.player_cards if card != player_bid)
         self.ai_cards = tuple(card for card in self.ai_cards if card != ai_bid)
-        if self.round_number == len(self.prize_order):
+        if last:
             self.phase = "finished"
+            self._pending_ai_bid = None
         else:
             self.round_number += 1
+            self._pending_ai_bid = self._choose_ai_bid()
         return self.snapshot()
 
     def snapshot(self) -> dict[str, object]:
-        solution = self._solution()
-        advisor = [] if solution is None else [
-            {"card": card, "probability": float(probability)}
-            for card, probability in zip(self.player_cards, solution.row_strategy)
-        ]
-        recommended = (
-            max(advisor, key=lambda item: (item["probability"], item["card"]))["card"]
-            if advisor else None
-        )
+        history = [dict(item) for item in self.history]
+        active = self.phase == "bidding"
         winner = None
-        if self.phase == "finished":
+        if not active:
             winner = "player" if self.player_score > self.ai_score else "ai" if self.ai_score > self.player_score else "tie"
-        post_match_review = None
-        if self.phase == "finished":
-            probabilities = [
-                float(entry["playerBidProbability"]) for entry in self.history
-            ]
-            post_match_review = {
-                "scoreDifference": self.player_score - self.ai_score,
-                "equilibriumSupportedRounds": sum(
-                    probability > 1e-9 for probability in probabilities
-                ),
-                "averageChosenProbability": sum(probabilities) / len(probabilities),
-                "offSupportRounds": [
-                    int(entry["round"])
-                    for entry in self.history
-                    if float(entry["playerBidProbability"]) <= 1e-9
-                ],
-                "lowFrequencyRounds": [
-                    int(entry["round"])
-                    for entry in self.history
-                    if 0 < float(entry["playerBidProbability"]) < 0.1
-                ],
-            }
         return {
             "gameId": "goofspiel",
             "mode": self.mode,
             "phase": self.phase,
             "roundNumber": self.round_number,
-            "roundsTotal": len(self.prize_order),
+            "roundsTotal": len(_GOOFSPIEL_RANKS),
             "currentPrize": self.current_prize,
+            "pointsAtStake": self.points_at_stake,
+            "carriedPoints": self.carried_points,
+            "unclaimedPoints": self.unclaimed_points,
             "playerCards": list(self.player_cards),
             "aiCards": list(self.ai_cards),
             "playerScore": self.player_score,
             "aiScore": self.ai_score,
-            "history": [dict(item) for item in self.history],
-            "lastRound": dict(self.history[-1]) if self.history else None,
+            "history": history,
+            "lastRound": history[-1] if history else None,
             "winner": winner,
-            "postMatchReview": post_match_review,
-            "advisorDistribution": advisor,
-            "recommendedBid": recommended,
-            "futureValue": float(solution.value) if solution is not None else 0.0,
-            "legalActions": ["bid"] if self.phase == "bidding" else ["new_match"],
+            "legalActions": ["bid"] if active else ["new_match"],
             "strategyScope": (
-                "deterministic_match_prize_heuristic_four_card"
+                "thirteen_card_carryover_randomized_rank_heuristic"
                 if self.mode == "basic"
-                else "exact_four_card_shuffled_prize_zero_sum_equilibrium"
+                else "thirteen_card_carryover_inventory_heuristic"
             ),
-            "strategyEvidence": (
-                "strong_heuristic" if self.mode == "basic" else "equilibrium_backed"
-            ),
-            "aiExploitability": (
-                _GOOFSPIEL_BASIC_EXPLOITABILITY if self.mode == "basic" else 0.0
-            ),
-            "equilibriumValue": 0.0,
+            "strategyEvidence": "heuristic",
             "informationSet": {
                 "currentPrize": self.current_prize,
                 "playerRemaining": list(self.player_cards),
                 "aiRemaining": list(self.ai_cards),
-                "aiCurrentBidHidden": self.phase == "bidding",
-                "unrevealedPrizeCount": len(self.remaining_prizes) - 1 if self.phase == "bidding" else 0,
-                "publicHistory": [dict(item) for item in self.history],
+                "aiCurrentBidHidden": active,
+                "unrevealedPrizeCount": len(_GOOFSPIEL_RANKS) - self.round_number,
+                "publicHistory": history,
             },
         }
 
@@ -3105,7 +3057,7 @@ def build_default_registry() -> GameRegistry:
         GameDescriptor(
             "goofspiel",
             "秘密竞价",
-            "奖牌逐轮揭晓，双方同时秘密竞价；在直觉型与精确均衡 AI 之间切换挑战。",
+            "用 13 张牌秘密竞价，同价时奖分滚入下一轮。",
             "单人 · 同时行动与秘密竞价",
         ),
         GoofspielGameSession,

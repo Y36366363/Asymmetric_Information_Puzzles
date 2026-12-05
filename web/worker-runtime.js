@@ -18,7 +18,7 @@ const GAMES = [
   ["investment", "Kelly 生存投资赛", "在赔率与胜率之间选择并管理虚拟仓位；资金最低者会在淘汰点离场。", "单人 · 增长率、风险与相对排名", true],
   ["kuhn-poker", "库恩扑克", "只用三张牌与策略型 AI 对决：读取下注信号，决定诈唬、跟注或弃牌。", "单人 · 隐藏手牌与诈唬", true],
   ["liars-dice", "骗子骰子", "隐藏手牌、公开叫价与质疑概率；判断何时加注，何时抓住 AI 的虚张声势。", "单人 · 隐藏骰子与公开信号", true],
-  ["goofspiel", "秘密竞价", "奖牌逐轮揭晓，双方同时秘密竞价；在直觉型与精确均衡 AI 之间切换挑战。", "单人 · 同时行动与秘密竞价", true],
+  ["goofspiel", "秘密竞价", "用 13 张牌秘密竞价，同价时奖分滚入下一轮。", "单人 · 同时行动与秘密竞价", true],
   ["worm", "移动虫穴", "虫子每次失手后必向相邻洞移动；找出能保证抓住它的检查节奏。", "单人 · 隐藏状态追踪", true],
   ["auction", "百元全支付拍卖", "用公开价格争夺主导权，并观察联盟与背叛。", "本地多人 · 即将开放", false],
 ].map(([id, title, summary, playerMode, available]) => ({ id, title, summary, playerMode, available }));
@@ -395,18 +395,131 @@ class InvestmentSession{
   snapshot(){const rankings=this.rankings(),player=this.contestants.find(item=>item.id==="player"),best=[...this.offers].sort((a,b)=>b.expectedReturn-a.expectedReturn||b.kellyFraction-a.kellyFraction)[0],winner=this.phase==="finished"&&this.round>=this.maxRounds?[...this.contestants].filter(item=>item.alive).sort((a,b)=>b.bankroll-a.bankroll)[0].id:null;return{gameId:"investment",phase:this.phase,roundNumber:this.round,maxRounds:this.maxRounds,eliminationRounds:this.eliminationRounds,playerRank:rankings.findIndex(item=>item.id==="player")+1,playerBankroll:player.bankroll,offers:this.phase==="decision"?this.offers:[],rankings,lastRound:this.history.at(-1)||null,winner,suggestion:this.phase==="decision"?{offerId:best.id,kellyFraction:best.kellyFraction,reason:"highest_expected_edge_then_log_growth"}:null,legalActions:this.phase==="decision"?["invest"]:["new_game"],strategyScope:"virtual bankroll; Kelly maximizes asymptotic log growth, not tournament survival or title probability",informationSet:{analystProbabilities:Object.fromEntries(this.offers.map(offer=>[offer.id,offer.probability])),opponentSkills:Object.fromEntries(this.contestants.filter(item=>item.id!=="player").map(item=>[item.id,item.skill])),privateOpponentChoices:true,publicHistory:this.history}};}
 }
 
+const GOOFSPIEL_RANKS = Array.from({length: 13}, (_, index) => index + 1);
+const GOOFSPIEL_TOTAL_POINTS = GOOFSPIEL_RANKS.reduce((sum, rank) => sum + rank, 0);
+
 class GoofspielSession {
-  constructor(options={}){this.mode=String(options.mode||"basic").trim().toLowerCase();if(!["basic","advanced"].includes(this.mode))throw new Error("Goofspiel mode must be basic or advanced");this.start();}
-  start(){this.prizeOrder=shuffle([1,2,3,4]);this.playerCards=[1,2,3,4];this.aiCards=[1,2,3,4];this.round=1;this.playerScore=0;this.aiScore=0;this.phase="bidding";this.history=[];}
-  currentPrize(){return this.phase==="bidding"?this.prizeOrder[this.round-1]:null;}
-  prizes(){return this.phase==="bidding"?[...this.prizeOrder.slice(this.round-1)].sort((a,b)=>a-b):[];}
-  key(){return `${this.playerCards.join(",")}|${this.aiCards.join(",")}|${this.prizes().join(",")}|${this.currentPrize()}`;}
-  policy(){const entry=GOOFSPIEL_POLICY[this.key()];if(!entry)throw new Error("missing exact Goofspiel policy state");return entry;}
-  basicBid(prize){return[...this.aiCards].sort((a,b)=>Math.abs(a-prize)-Math.abs(b-prize)||a-b)[0];}
-  sampleCard(cards,probabilities){let target=Math.random();for(let index=0;index<cards.length;index+=1){target-=probabilities[index];if(target<=0)return cards[index];}return cards.at(-1);}
-  act(action,payload={}){if(action==="new_match"&&this.phase==="finished"){this.start();return;}if(action!=="bid"||this.phase!=="bidding")throw new Error("illegal Goofspiel action");const playerBid=Number(payload.card);if(!Number.isInteger(playerBid)||!this.playerCards.includes(playerBid))throw new Error("bid a card that remains in your hand");const prize=this.currentPrize(),policy=this.policy(),playerIndex=this.playerCards.indexOf(playerBid),aiBid=this.mode==="basic"?this.basicBid(prize):this.sampleCard(this.aiCards,policy.ai);let outcome="tie";if(playerBid>aiBid){outcome="player";this.playerScore+=prize;}else if(aiBid>playerBid){outcome="ai";this.aiScore+=prize;}this.history.push({round:this.round,prize,playerBid,aiBid,outcome,playerScore:this.playerScore,aiScore:this.aiScore,equilibriumValue:policy.value,aiDistribution:this.aiCards.map((card,index)=>({card,probability:this.mode==="basic"?Number(card===aiBid):policy.ai[index]})),aiPolicy:this.mode,playerDistribution:this.playerCards.map((card,index)=>({card,probability:policy.player[index]})),playerBidProbability:policy.player[playerIndex]});this.playerCards=this.playerCards.filter(card=>card!==playerBid);this.aiCards=this.aiCards.filter(card=>card!==aiBid);if(this.round===this.prizeOrder.length)this.phase="finished";else this.round+=1;}
-  review(){if(this.phase!=="finished")return null;const probabilities=this.history.map(item=>item.playerBidProbability);return{scoreDifference:this.playerScore-this.aiScore,equilibriumSupportedRounds:probabilities.filter(value=>value>1e-9).length,averageChosenProbability:probabilities.reduce((a,b)=>a+b,0)/probabilities.length,offSupportRounds:this.history.filter(item=>item.playerBidProbability<=1e-9).map(item=>item.round),lowFrequencyRounds:this.history.filter(item=>item.playerBidProbability>0&&item.playerBidProbability<.1).map(item=>item.round)};}
-  snapshot(){const policy=this.phase==="bidding"?this.policy():null,advisor=policy?this.playerCards.map((card,index)=>({card,probability:policy.player[index]})):[],recommended=advisor.length?[...advisor].sort((a,b)=>b.probability-a.probability||b.card-a.card)[0].card:null,winner=this.phase!=="finished"?null:this.playerScore>this.aiScore?"player":this.aiScore>this.playerScore?"ai":"tie";return{gameId:"goofspiel",mode:this.mode,phase:this.phase,roundNumber:this.round,roundsTotal:4,currentPrize:this.currentPrize(),playerCards:this.playerCards,aiCards:this.aiCards,playerScore:this.playerScore,aiScore:this.aiScore,history:this.history,lastRound:this.history.at(-1)||null,winner,postMatchReview:this.review(),advisorDistribution:advisor,recommendedBid:recommended,futureValue:policy?.value||0,legalActions:this.phase==="bidding"?["bid"]:["new_match"],strategyScope:this.mode==="basic"?"deterministic_match_prize_heuristic_four_card":"exact_four_card_shuffled_prize_zero_sum_equilibrium",strategyEvidence:this.mode==="basic"?"strong_heuristic":"equilibrium_backed",aiExploitability:this.mode==="basic"?2:0,equilibriumValue:0,informationSet:{currentPrize:this.currentPrize(),playerRemaining:this.playerCards,aiRemaining:this.aiCards,aiCurrentBidHidden:this.phase==="bidding",unrevealedPrizeCount:Math.max(0,this.prizes().length-1),publicHistory:this.history}};}
+  #prizeOrder;
+  #pendingAiBid;
+
+  constructor(options = {}) {
+    this.mode = String(options.mode ?? "basic").trim().toLowerCase();
+    if (!["basic", "advanced"].includes(this.mode)) throw new Error("Goofspiel mode must be basic or advanced");
+    this.start();
+  }
+
+  start() {
+    this.#prizeOrder = shuffle(GOOFSPIEL_RANKS);
+    this.playerCards = [...GOOFSPIEL_RANKS];
+    this.aiCards = [...GOOFSPIEL_RANKS];
+    this.round = 1;
+    this.playerScore = 0;
+    this.aiScore = 0;
+    this.carriedPoints = 0;
+    this.unclaimedPoints = 0;
+    this.phase = "bidding";
+    this.history = [];
+    this.#pendingAiBid = this.chooseAiBid();
+  }
+
+  currentPrize() {
+    return this.phase === "bidding" ? this.#prizeOrder[this.round - 1] : null;
+  }
+
+  pointsAtStake() {
+    return this.carriedPoints + (this.currentPrize() ?? 0);
+  }
+
+  chooseAiBid() {
+    const stake = this.pointsAtStake();
+    const maxRank = GOOFSPIEL_RANKS.at(-1);
+    const targetRank = Math.min(stake, maxRank);
+    const rankWeight = (card) => 1 + 5 / (1 + Math.abs(card - targetRank)) ** 2;
+    let weights = this.aiCards.map(rankWeight);
+    if (this.mode === "advanced") {
+      const opponentWeights = this.playerCards.map(rankWeight);
+      const totalWeight = opponentWeights.reduce((sum, weight) => sum + weight, 0);
+      const futureRounds = GOOFSPIEL_RANKS.length - this.round;
+      // Unrevealed points are determined by the revealed cards, irrespective of hidden order.
+      const futurePoints = GOOFSPIEL_TOTAL_POINTS - this.currentPrize()
+        - this.history.reduce((sum, item) => sum + item.prize, 0);
+      const reserve = futureRounds ? futurePoints / futureRounds : 0;
+      const temperature = Math.max(1, stake / 5);
+      weights = this.aiCards.map((card) => {
+        const margin = this.playerCards.reduce((sum, opponent, index) =>
+          sum + opponentWeights[index] * Math.sign(card - opponent), 0) / totalWeight;
+        const score = stake * margin - reserve * card / maxRank;
+        return Math.exp(score / temperature);
+      });
+    }
+    let target = Math.random() * weights.reduce((sum, weight) => sum + weight, 0);
+    for (let index = 0; index < weights.length; index += 1) {
+      target -= weights[index];
+      if (target < 0) return this.aiCards[index];
+    }
+    return this.aiCards.at(-1);
+  }
+
+  act(action, payload = {}) {
+    if (action === "new_match" && this.phase === "finished") {
+      this.start();
+      return;
+    }
+    if (action !== "bid" || this.phase !== "bidding") throw new Error("illegal Goofspiel action");
+    const card = payload.card;
+    const playerBid = typeof card === "number" || typeof card === "string" ? Number(card) : NaN;
+    if (!Number.isInteger(playerBid) || !this.playerCards.includes(playerBid)) {
+      throw new Error("bid a card that remains in your hand");
+    }
+    const prize = this.currentPrize();
+    const aiBid = this.#pendingAiBid;
+    const stake = this.pointsAtStake();
+    const last = this.round === GOOFSPIEL_RANKS.length;
+    const outcome = playerBid > aiBid ? "player" : aiBid > playerBid ? "ai" : "tie";
+    if (outcome === "player") this.playerScore += stake;
+    if (outcome === "ai") this.aiScore += stake;
+    this.carriedPoints = outcome === "tie" && !last ? stake : 0;
+    this.unclaimedPoints = outcome === "tie" && last ? stake : 0;
+    this.history.push({
+      round: this.round, prize, pointsAtStake: stake,
+      awardedPoints: outcome === "tie" ? 0 : stake,
+      carriedPoints: this.carriedPoints, unclaimedPoints: this.unclaimedPoints,
+      playerBid, aiBid, outcome, playerScore: this.playerScore, aiScore: this.aiScore,
+    });
+    this.playerCards = this.playerCards.filter((rank) => rank !== playerBid);
+    this.aiCards = this.aiCards.filter((rank) => rank !== aiBid);
+    if (last) {
+      this.phase = "finished";
+      this.#pendingAiBid = null;
+    } else {
+      this.round += 1;
+      this.#pendingAiBid = this.chooseAiBid();
+    }
+  }
+
+  snapshot() {
+    const active = this.phase === "bidding";
+    const winner = active ? null
+      : this.playerScore > this.aiScore ? "player" : this.aiScore > this.playerScore ? "ai" : "tie";
+    return {
+      gameId: "goofspiel", mode: this.mode, phase: this.phase, roundNumber: this.round,
+      roundsTotal: GOOFSPIEL_RANKS.length, currentPrize: this.currentPrize(),
+      pointsAtStake: this.pointsAtStake(), carriedPoints: this.carriedPoints,
+      unclaimedPoints: this.unclaimedPoints,
+      playerCards: this.playerCards, aiCards: this.aiCards,
+      playerScore: this.playerScore, aiScore: this.aiScore,
+      history: this.history, lastRound: this.history.at(-1) ?? null, winner,
+      legalActions: active ? ["bid"] : ["new_match"],
+      strategyScope: this.mode === "basic" ? "thirteen_card_carryover_randomized_rank_heuristic"
+        : "thirteen_card_carryover_inventory_heuristic",
+      strategyEvidence: "heuristic",
+      informationSet: {
+        currentPrize: this.currentPrize(), playerRemaining: this.playerCards, aiRemaining: this.aiCards,
+        aiCurrentBidHidden: active, unrevealedPrizeCount: GOOFSPIEL_RANKS.length - this.round,
+        publicHistory: this.history,
+      },
+    };
+  }
 }
 
 function createSession(gameId, options={}) {
@@ -429,7 +542,7 @@ function requireLegalAction(session, action) {
 }
 
 async function api(request, url) {
-  if (request.method === "GET" && url.pathname === "/api/health") return json({status:"ok",service:"aip-public",apiVersion:4});
+  if (request.method === "GET" && url.pathname === "/api/health") return json({status:"ok",service:"aip-public",apiVersion:5});
   if (request.method === "GET" && url.pathname === "/api/games") return json({games:GAMES});
   if (request.method === "POST" && url.pathname === "/api/sessions") {
     const {gameId,options} = await request.json(); const session=createSession(gameId,options); const sessionId=crypto.randomUUID(); const state=validateState(session.snapshot(),gameId); storeSession(sessionId,session); return json({sessionId,state},201);

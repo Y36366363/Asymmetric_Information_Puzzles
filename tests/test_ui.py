@@ -6,6 +6,7 @@ from importlib.resources import files
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 from aip.ui.registry import (
     BlackjackSession,
@@ -13,6 +14,7 @@ from aip.ui.registry import (
     ECardSession,
     GameDescriptor,
     GameRegistry,
+    GoofspielGameSession,
     LiarDiceSession,
     LocalGameService,
     RestrictedRPSSession,
@@ -548,54 +550,76 @@ class LocalGameUITests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.service.act(created["sessionId"], illegal)
 
-    def test_goofspiel_hides_current_bid_and_completes_four_rounds(self) -> None:
-        created = self.service.create_session("goofspiel", {"seed": 47})
-        state = created["state"]
-        self.assertEqual(state["mode"], "basic")
-        self.assertEqual(state["strategyEvidence"], "strong_heuristic")
-        self.assertEqual(state["aiExploitability"], 2.0)
-        self.assertTrue(state["informationSet"]["aiCurrentBidHidden"])
-        self.assertAlmostEqual(
-            sum(item["probability"] for item in state["advisorDistribution"]),
-            1.0,
-        )
-        first_prize = state["currentPrize"]
-        expected_basic_bid = min(
-            state["aiCards"], key=lambda card: (abs(card - first_prize), card)
-        )
-        state = self.service.act(
-            created["sessionId"],
-            "bid",
-            {"card": state["recommendedBid"]},
-        )
-        self.assertEqual(state["lastRound"]["aiBid"], expected_basic_bid)
-        self.assertEqual(state["lastRound"]["aiPolicy"], "basic")
-        while state["phase"] == "bidding":
-            state = self.service.act(
-                created["sessionId"],
-                "bid",
-                {"card": state["recommendedBid"]},
-            )
-        self.assertEqual(len(state["history"]), 4)
-        self.assertIn(state["winner"], {"player", "ai", "tie"})
-        self.assertEqual(state["playerCards"], [])
-        self.assertEqual(state["aiCards"], [])
-        self.assertEqual(state["postMatchReview"]["equilibriumSupportedRounds"], 4)
-        self.assertEqual(state["postMatchReview"]["offSupportRounds"], [])
-        self.assertTrue(all("playerBidProbability" in item for item in state["history"]))
+    def test_goofspiel_completes_thirteen_rounds_without_live_advice(self) -> None:
+        ranks = list(range(1, 14))
+        for mode in ("basic", "advanced"):
+            with self.subTest(mode=mode):
+                created = self.service.create_session("goofspiel", {"seed": 47, "mode": mode})
+                state = created["state"]
+                self.assertEqual(state["mode"], mode)
+                self.assertEqual(state["strategyEvidence"], "heuristic")
+                self.assertEqual(state["roundsTotal"], 13)
+                self.assertEqual(state["playerCards"], ranks)
+                self.assertEqual(state["aiCards"], ranks)
+                self.assertTrue(state["informationSet"]["aiCurrentBidHidden"])
+                self.assertNotIn("recommendedBid", state)
+                self.assertNotIn("advisorDistribution", state)
+                self.assertNotIn("aiExploitability", state)
+                self.assertNotIn("prizeOrder", state)
+                self.assertIsNone(state["lastRound"])
+                for card in ranks:
+                    previous = state
+                    state = self.service.act(created["sessionId"], "bid", {"card": card})
+                    last = state["lastRound"]
+                    self.assertEqual(last["pointsAtStake"], previous["pointsAtStake"])
+                    self.assertNotIn(card, state["playerCards"])
+                    self.assertIn(last["aiBid"], previous["aiCards"])
+                    self.assertNotIn(last["aiBid"], state["aiCards"])
+                    self.assertEqual(
+                        state["playerScore"] + state["aiScore"]
+                        + state["carriedPoints"] + state["unclaimedPoints"],
+                        sum(row["prize"] for row in state["history"]),
+                    )
+                    if state["phase"] == "bidding":
+                        self.assertEqual(state["pointsAtStake"], state["currentPrize"] + last["carriedPoints"])
+                self.assertEqual(state["phase"], "finished")
+                self.assertEqual(len(state["history"]), 13)
+                self.assertEqual(sorted(row["prize"] for row in state["history"]), ranks)
+                self.assertEqual(sorted(row["aiBid"] for row in state["history"]), ranks)
+                self.assertIn(state["winner"], {"player", "ai", "tie"})
+                self.assertFalse(state["informationSet"]["aiCurrentBidHidden"])
+                restarted = self.service.act(created["sessionId"], "new_match")
+                self.assertEqual(restarted["playerCards"], ranks)
+                self.assertEqual(restarted["history"], [])
+                self.assertEqual(restarted["unclaimedPoints"], 0)
 
-    def test_goofspiel_advanced_mode_uses_exact_zero_sum_equilibrium(self) -> None:
-        created = self.service.create_session(
-            "goofspiel", {"seed": 53, "mode": "advanced"}
-        )
-        state = created["state"]
-        self.assertEqual(state["mode"], "advanced")
-        self.assertEqual(state["strategyEvidence"], "equilibrium_backed")
-        self.assertEqual(
-            state["strategyScope"],
-            "exact_four_card_shuffled_prize_zero_sum_equilibrium",
-        )
-        self.assertEqual(state["aiExploitability"], 0)
+    def test_goofspiel_carries_ties_and_locks_the_bid_before_player_acts(self) -> None:
+        with patch.object(GoofspielGameSession, "_choose_ai_bid", lambda session: session.ai_cards[0]):
+            created = self.service.create_session("goofspiel", {"seed": 53})
+            session_id, initial = created["sessionId"], created["state"]
+            with self.assertRaises(ValueError):
+                self.service.act(session_id, "bid", {"card": 14})
+            state = self.service.act(session_id, "bid", {"card": 1})
+            self.assertEqual(state["lastRound"]["outcome"], "tie")
+            self.assertEqual(state["carriedPoints"], initial["currentPrize"])
+            self.assertEqual(state["pointsAtStake"], initial["currentPrize"] + state["currentPrize"])
+            with self.assertRaises(ValueError):
+                self.service.act(session_id, "bid", {"card": 1})
+            after_win = self.service.act(session_id, "bid", {"card": 3})
+            self.assertEqual(after_win["lastRound"]["aiBid"], 2)
+            self.assertEqual(after_win["playerScore"], state["pointsAtStake"])
+            self.assertEqual(after_win["carriedPoints"], 0)
+            for card in [2, *range(4, 14)]:
+                after_win = self.service.act(session_id, "bid", {"card": card})
+            self.assertEqual(after_win["lastRound"]["outcome"], "tie")
+            self.assertGreater(after_win["unclaimedPoints"], after_win["lastRound"]["prize"])
+            self.assertEqual(after_win["carriedPoints"], 0)
+
+        first = self.service.create_session("goofspiel", {"seed": 59, "mode": "advanced"})
+        second = self.service.create_session("goofspiel", {"seed": 59, "mode": "advanced"})
+        bid_a = self.service.act(first["sessionId"], "bid", {"card": 1})["lastRound"]["aiBid"]
+        bid_b = self.service.act(second["sessionId"], "bid", {"card": 13})["lastRound"]["aiBid"]
+        self.assertEqual(bid_a, bid_b)
 
     def test_goofspiel_rejects_unknown_mode(self) -> None:
         with self.assertRaises(ValueError):
