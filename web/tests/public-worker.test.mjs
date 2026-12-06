@@ -4,6 +4,46 @@ import test from "node:test";
 const worker = (await import("../dist/server/index.js")).default;
 const call = (path, init) => worker.fetch(new Request(`https://aip.test${path}`, init));
 
+test("seeded blackjack, Liar's Dice and Love Letter use the corrected public rules", async () => {
+  const originalRandom = Math.random;
+  const post = (path, body) => call(path, {method: "POST", body: JSON.stringify(body)});
+  const start = async (gameId, seed, options = {}) => {
+    Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32);
+    const response = await post("/api/sessions", {gameId, options});
+    assert.equal(response.status, 201);
+    const {sessionId} = await response.json();
+    return async (action, payload) => {
+      const played = await post(`/api/sessions/${sessionId}/actions`, {action, payload});
+      assert.equal(played.status, 200);
+      return (await played.json()).state;
+    };
+  };
+  try {
+    const blackjack = await start("blackjack", 2390);
+    const soft18 = await blackjack("hit");
+    assert.equal(soft18.playerTotal, 18);
+    assert.equal(soft18.playerSoft, true);
+    assert.deepEqual(soft18.dealerHand, ["4"]);
+    assert.equal(soft18.recommendation, "stand");
+    assert.equal((await blackjack("ai_play")).history[1].action, "stand");
+
+    const liar = await start("liars-dice", 6, {dice: 2});
+    const maximum = await liar("raise_bid", {quantity: 3, face: 6});
+    assert.deepEqual(maximum.currentBid, [4, 6]);
+    assert.deepEqual(maximum.legalActions, ["challenge"]);
+    assert.equal(maximum.minimumBid, null);
+
+    const love = await start("love-letter", 47);
+    const afterPriest = await love("play_card", {card: 2, target: "ai"});
+    assert.equal(afterPriest.history[0].effect, "priest_seen");
+    assert.equal(afterPriest.history[1].card, 4);
+    assert.equal(afterPriest.informationSet.knownOpponentCard, 5);
+    assert.equal(afterPriest.opponentHand, null);
+  } finally {
+    Math.random = originalRandom;
+  }
+});
+
 test("Goofspiel carries consecutive ties and leaves the tied final pot unclaimed", async () => {
   const originalRandom = Math.random;
   const post = (path, body) => call(path, {method: "POST", body: JSON.stringify(body)});
@@ -47,7 +87,7 @@ test("full Love Letter refuses uncertified epsilon-GTO and labels heuristic scop
 
 test("serves the bilingual lobby and all playable descriptors", async () => {
   const health = await call("/api/health");
-  assert.equal((await health.json()).apiVersion, 5);
+  assert.equal((await health.json()).apiVersion, 6);
   const page = await call("/");
   assert.equal(page.status, 200);
   assert.match(page.headers.get("content-security-policy"), /frame-ancestors 'none'/);
@@ -78,7 +118,7 @@ test("case game reaches a clear non-null final reveal", async () => {
       assert.ok(next, "opening phase must always expose a legal case");
       await act("open_case", {caseId:next.id});
     } else {
-      if (session.state.isFinalOffer) assert.equal(session.state.prizeBoard.filter((item) => item.remaining).length, 1);
+      assert.ok(session.state.prizeBoard.filter((item) => item.remaining).length > 1);
       await act("no_deal");
     }
   }

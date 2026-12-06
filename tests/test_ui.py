@@ -126,6 +126,8 @@ class LocalGameUITests(unittest.TestCase):
 
     def test_hidden_pursuit_exposes_only_public_information(self) -> None:
         created = self.service.create_session("hidden-pursuit", {"seed": 11})
+        with self.assertRaises(ValueError):
+            self.service.act(created["sessionId"], "new_game")
         state = created["state"]
         self.assertIsNone(state["fugitivePosition"])
         self.assertEqual(len(state["belief"]), 16)
@@ -198,9 +200,21 @@ class LocalGameUITests(unittest.TestCase):
                 {"card": 5, "target": "ai", "guess": None},
             )
 
+    def test_love_letter_remembers_the_priest_card_after_an_unrelated_play(self) -> None:
+        created = self.service.create_session("love-letter", {"seed": 3})
+        state = self.service.act(created["sessionId"], "play_card", {"card": 2, "target": "ai"})
+        self.assertEqual(state["history"][0]["effect"], "priest_seen")
+        self.assertEqual(state["history"][1]["card"], 1)
+        self.assertEqual(state["informationSet"]["knownOpponentCard"], 7)
+        self.assertIsNone(state["opponentHand"])
+
     def test_investment_tournament_exposes_tradeoffs_and_completes(self) -> None:
         created = self.service.create_session("investment", {"seed": 43})
         state = created["state"]
+        with self.assertRaises(ValueError):
+            self.service.act(created["sessionId"], "new_game")
+        with self.assertRaises(ValueError):
+            self.service.act(created["sessionId"], "invest", {"offerId": "A"})
         self.assertEqual(len(state["offers"]), 3)
         self.assertTrue(all("kellyFraction" in offer for offer in state["offers"]))
         while state["phase"] == "decision":
@@ -313,6 +327,10 @@ class LocalGameUITests(unittest.TestCase):
         session.player_hand = ["5", "6"]
         session.dealer_hand = ["6", "10"]
         self.assertEqual(session._recommendation(), "double")
+        session.player_hand = ["A", "7"]
+        self.assertEqual(session._recommendation(), "double")
+        session.player_hand = ["A", "2", "5"]
+        self.assertEqual(session._recommendation(), "stand")
 
     def test_blackjack_hides_dealer_hole_card_until_settlement(self) -> None:
         created = self.service.create_session("blackjack", {"seed": 6})
@@ -320,6 +338,7 @@ class LocalGameUITests(unittest.TestCase):
         self.assertTrue(state["dealerHoleHidden"])
         self.assertEqual(len(state["dealerHand"]), 1)
         self.assertEqual(state["strategyScope"], "six_deck_s17_no_split_no_surrender_no_counting")
+        self.assertIn("ai_play", state["legalActions"])
         state = self.service.act(created["sessionId"], "stand")
         self.assertFalse(state["dealerHoleHidden"])
         self.assertGreaterEqual(len(state["dealerHand"]), 2)
@@ -709,6 +728,7 @@ class LocalGameUITests(unittest.TestCase):
                 )
                 state = self.service.act(session_id, "open_case", {"caseId": case_id})
             else:
+                self.assertGreater(sum(prize["remaining"] for prize in state["prizeBoard"]), 1)
                 state = self.service.act(session_id, "no_deal")
         chosen = next(case for case in state["cases"] if case["id"] == 26)
         self.assertEqual(state["payout"], chosen["value"])
@@ -722,6 +742,17 @@ class LocalGameUITests(unittest.TestCase):
         created = self.service.create_session("cases", {"seed": 19})
         with self.assertRaises(ValueError):
             self.service.act(created["sessionId"], "deal")
+
+    def test_pirate_accepts_equivalent_optimum_but_does_not_credit_rejected_plan(self) -> None:
+        equivalent = self.service.create_session("pirates", {"pirates": 4, "gold": 1})
+        state = self.service.act(equivalent["sessionId"], "submit_proposal", {"allocation": [0, 0, 1, 0]})
+        self.assertTrue(state["passed"])
+        self.assertTrue(state["matchesOptimal"])
+        impossible = self.service.create_session("pirates", {"pirates": 3, "gold": 0})
+        state = self.service.act(impossible["sessionId"], "submit_proposal", {"allocation": [0, 0, 0]})
+        self.assertFalse(state["passed"])
+        self.assertFalse(state["matchesOptimal"])
+        self.assertIsNone(state["optimalAllocation"])
 
     def test_pirate_allocations_reject_fractional_coins(self) -> None:
         created = self.service.create_session("pirates", {"pirates": 5, "gold": 100})
@@ -754,6 +785,14 @@ class LocalGameUITests(unittest.TestCase):
         session.turn = "ai"
         session._ai_response()
         self.assertEqual(session.history[0]["action"], "challenge")
+
+    def test_liars_dice_maximum_bid_has_only_challenge(self) -> None:
+        session = LiarDiceSession({"seed": 4, "dice": 2})
+        state = session.act("raise_bid", {"quantity": 3, "face": 6})
+        self.assertEqual(state["currentBid"], [4, 6])
+        self.assertEqual(state["legalActions"], ["challenge"])
+        self.assertIsNone(state["minimumBid"])
+        self.assertEqual(session.act("challenge", {})["phase"], "finished")
 
     def test_one_die_liars_dice_activates_only_certified_cfr_policy(self) -> None:
         created = self.service.create_session(

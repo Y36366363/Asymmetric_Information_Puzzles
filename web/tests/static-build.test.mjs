@@ -126,9 +126,12 @@ test("static lobby boots the browser engine before the UI", async () => {
   assert.match(app, /rotate_ship/);
   assert.match(app, /ship-\$\{cell\.shipId\}/);
   assert.match(app, /Submit unlocks when this reaches zero/);
-  assert.match(app, /Math\.max\(minimumQuantity/);
-  assert.match(app, /liarQuantity"\)\.max = String\(state\.dicePerPlayer \* 2\)/);
-  assert.match(app, /liarQuantity"\)\.value = "1"/);
+  assert.match(app, /liarQuantity"\)\.disabled = !canRaise \|\| gto/);
+  assert.match(app, /liarQuantity"\)\.value = String\(state\.minimumBid\?\.quantity \?\? 1\)/);
+  for (const id of ["cases", "rps", "ecard", "liar", "guessWho", "battle", "mastermind", "love", "investment"]) {
+    assert.match(html, new RegExp(`id="${id}HintToggle" data-decision-hint aria-pressed="false"`));
+  }
+  assert.match(app, /investmentSubmit"\)\.disabled = !ready/);
   assert.match(html, /id="liarAiDiceLabel"/);
   assert.match(app, /data-liar-next/);
   assert.match(app, /act\("new_round"\)/);

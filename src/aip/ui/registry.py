@@ -267,6 +267,9 @@ class CaseGameSession:
         target = self.rules.cases_opened_per_round[self.round_index]
         if self.opened_this_round == target:
             remaining = self._remaining_values()
+            if len(remaining) == 1:
+                self._settle_kept_case(remaining[0])
+                return
             mean = sum(remaining) / len(remaining)
             raw_offer = self.analyzer.make_offer(
                 remaining, self.round_index, CLASSROOM_BANKER, self._rng
@@ -333,27 +336,17 @@ class CaseGameSession:
         self._continue_after_offer()
 
     def _continue_after_offer(self) -> None:
-        if len(self._remaining_values()) == 1:
-            self.payout = self._values[self.chosen_case]  # type: ignore[index]
-            self.phase = "finished"
-            self.result = {
-                "kind": "kept_case",
-                "payout": self.payout,
-                "chosenCase": self.chosen_case,
-            }
-            self.history.append(
-                {
-                    "kind": "case_payout",
-                    "caseId": self.chosen_case,
-                    "value": self.payout,
-                }
-            )
-            return
         self.round_index += 1
         self.opened_this_round = 0
         self.current_offer = None
         self._counter_ceiling = None
         self.phase = "opening"
+
+    def _settle_kept_case(self, value: float) -> None:
+        self.payout = value
+        self.phase = "finished"
+        self.result = {"kind": "kept_case", "payout": value, "chosenCase": self.chosen_case}
+        self.history.append({"kind": "case_payout", "caseId": self.chosen_case, "value": value})
 
     def _remaining_values(self) -> tuple[float, ...]:
         return tuple(
@@ -418,7 +411,6 @@ class CaseGameSession:
                 if metrics and self.current_offer is not None and not self.counter_offer_used
                 else None
             ),
-            "isFinalOffer": self.phase == "offer" and len(remaining_prizes) == 1,
             "metrics": metrics,
             "payout": self.payout,
             "result": dict(self.result) if self.result else None,
@@ -628,7 +620,8 @@ class PirateGameSession:
         self.phase = "finished"
 
     def snapshot(self) -> dict[str, object]:
-        optimal = self.solution.final_round.allocation
+        final_round = self.solution.final_round
+        optimal = final_round.allocation
         return {
             "gameId": "pirates",
             "phase": self.phase,
@@ -651,8 +644,11 @@ class PirateGameSession:
             "realizedAlive": (
                 list(self.realized_alive) if self.realized_alive is not None else None
             ),
-            "optimalAllocation": list(optimal) if self.phase == "finished" else None,
-            "matchesOptimal": self.proposal == optimal if self.proposal is not None else None,
+            "optimalAllocation": list(optimal) if self.phase == "finished" and final_round.passed else None,
+            "matchesOptimal": (
+                bool(self.passed and final_round.passed and self.proposal[0] == optimal[0])
+                if self.proposal is not None else None
+            ),
             "legalActions": ["submit_proposal"] if self.phase == "proposing" else [],
         }
 
@@ -1286,9 +1282,9 @@ class RestrictedRPSSession:
         cumulative = 0.0
         for move in self.MOVES:
             cumulative += float(probabilities.get(move, 0.0))
-            if target <= cumulative and self.ai_inventory[move] > 0:
+            if target < cumulative and self.ai_inventory[move] > 0:
                 return move
-        return next(move for move in reversed(self.MOVES) if self.ai_inventory[move] > 0)
+        return next(move for move in reversed(self.MOVES) if probabilities.get(move, 0.0) > 0)
 
     @classmethod
     def _payoff(cls, ai_move: str, player_move: str) -> int:
@@ -1535,7 +1531,7 @@ class BlackjackSession:
                 recommendation = "stand"
             elif total == 18:
                 if 3 <= dealer <= 6:
-                    recommendation = "double"
+                    recommendation = "double" if can_double else "stand"
                 elif dealer in {2, 7, 8}:
                     recommendation = "stand"
                 else:
@@ -1625,7 +1621,7 @@ class BlackjackSession:
             "losses": self.losses,
             "pushes": self.pushes,
             "legalActions": (
-                self._legal_actions()
+                [*self._legal_actions(), "ai_play"]
                 if self.phase == "player_turn"
                 else (["new_round"] if self.phase == "finished" else [])
             ),
@@ -1937,7 +1933,8 @@ class LiarDiceSession:
                     for item in self.history
                     if item["actor"] == "ai" and "confidence" in item
                 ]
-        minimum = None if self.current_bid is None else {
+        at_maximum = self.current_bid == (2 * self.dice_per_player, 6)
+        minimum = None if self.current_bid is None or at_maximum or self.phase != "bidding" else {
             "quantity": self.current_bid[0] if self.current_bid[1] < 6 else self.current_bid[0] + 1,
             "face": self.current_bid[1] + 1 if self.current_bid[1] < 6 else 1,
         }
@@ -1991,7 +1988,7 @@ class LiarDiceSession:
                 if self.mode == "epsilon-gto" else None
             ),
             "legalActions": (
-                (["challenge"] if self.mode == "epsilon-gto" and self.current_bid == ONE_DIE_LIAR_BIDS[-1] else ["raise_bid", "challenge"])
+                (["challenge"] if at_maximum else ["raise_bid", "challenge"])
                 if self.phase == "bidding" and self.turn == "player" and self.current_bid is not None
                 else ["raise_bid"]
                 if self.phase == "bidding" and self.turn == "player"
@@ -2582,6 +2579,8 @@ class HiddenPursuitGameSession:
 
     def act(self, action: str, payload: dict[str, object]) -> dict[str, object]:
         if action == "new_game":
+            if self.state.phase != "finished":
+                raise ValueError("finish the current pursuit first")
             self._start()
             return self.snapshot()
         if action != "move_detective":
@@ -2655,6 +2654,8 @@ class LoveLetterGameSession:
                 raise ValueError("the current round is not finished")
             self.game.start_round()
         elif action == "new_match":
+            if self.game.phase != "match_finished":
+                raise ValueError("finish the current Love Letter match first")
             self.game = LoveLetterGame(self.game.rng)
         else:
             raise ValueError(f"unknown Love Letter action: {action}")
@@ -2712,13 +2713,13 @@ class InvestmentGameSession:
 
     def act(self, action: str, payload: dict[str, object]) -> dict[str, object]:
         if action == "invest":
-            fraction = float(payload.get("fraction", 0))
-            if not fraction.is_integer() and fraction not in {0.1, 0.25, 0.5, 0.75}:
+            fraction = payload.get("fraction")
+            if type(fraction) not in {int, float} or fraction not in {0, 0.1, 0.25, 0.5, 0.75}:
                 raise ValueError("choose one of the displayed stake fractions")
-            if fraction not in {0.0, 0.1, 0.25, 0.5, 0.75}:
-                raise ValueError("choose one of the displayed stake fractions")
-            self.game.invest(str(payload.get("offerId", "")), fraction)
+            self.game.invest(str(payload.get("offerId", "")), float(fraction))
         elif action == "new_game":
+            if self.game.phase != "finished":
+                raise ValueError("finish the current tournament first")
             self.game = InvestmentTournament(self.rng)
         else:
             raise ValueError(f"unknown investment action: {action}")

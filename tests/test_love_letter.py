@@ -32,6 +32,15 @@ class LoveLetterTests(unittest.TestCase):
         self.assertEqual(game.choose_play("player"), game.choose_play("player"))
         self.assertEqual(game.rng.getstate(), before)
 
+    def test_king_assigns_both_views_and_prince_forgets_only_replaced_hand(self) -> None:
+        game = LoveLetterGame(random.Random(10))
+        game.hands = {"player": [6, 2], "ai": [4]}
+        game.deck = [1, 3, 5]
+        game.play("player", Play(6, "ai"))
+        self.assertEqual(game.known_hand, {"player": 2, "ai": 4})
+        game.play("ai", Play(5, "ai"))
+        self.assertEqual(game.known_hand, {"player": None, "ai": 4})
+
     def test_belief_policy_beats_random_over_seeded_matches(self) -> None:
         wins = 0
         matches = 300

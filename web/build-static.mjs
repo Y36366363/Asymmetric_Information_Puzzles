@@ -37,7 +37,7 @@ globalThis.fetch = async (input, init = {}) => {
   try {
     const method = String(init.method || (typeof input === "string" ? "GET" : input.method) || "GET").toUpperCase();
     if (method === "GET" && target.pathname === "/api/health") {
-      return json({ status: "ok", service: "aip-static-browser", apiVersion: 5 });
+      return json({ status: "ok", service: "aip-static-browser", apiVersion: 6 });
     }
     if (method === "GET" && target.pathname === "/api/games") return json({ games: GAMES });
     if (method === "POST" && target.pathname === "/api/sessions") {

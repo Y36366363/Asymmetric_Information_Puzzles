@@ -100,9 +100,8 @@ class LoveLetterGame:
         return plays
 
     def belief(self, observer: Actor) -> Counter[int]:
-        opponent = self.other(observer)
         known = self.known_hand[observer]
-        if known is not None and known in self.hands[opponent]:
+        if known is not None:
             return Counter({known: 1})
         counts = Counter(CARD_COUNTS)
         for card in self.face_up_removed + self.discards["player"] + self.discards["ai"] + self.hands[observer]:
@@ -162,6 +161,10 @@ class LoveLetterGame:
         self.hands[actor].remove(play.card)
         self.discards[actor].append(play.card)
         opponent = self.other(actor)
+        # A different play must have been the newly drawn card. A matching play
+        # leaves the observer unable to tell whether the original card remains.
+        if self.known_hand[opponent] == play.card:
+            self.known_hand[opponent] = None
         event: dict[str, object] = {
             "actor": actor,
             "card": play.card,
@@ -197,7 +200,7 @@ class LoveLetterGame:
                 self.discards[target].append(discarded)
                 event["effect"] = "prince_discard"
                 event["discarded"] = discarded
-                self.known_hand = {"player": None, "ai": None}
+                self.known_hand[self.other(target)] = None
                 if discarded == 8:
                     self._eliminate(target, self.other(target), "princess")
                 else:
@@ -214,7 +217,6 @@ class LoveLetterGame:
         self.history.append(event)
         if self.phase in {"round_finished", "match_finished"}:
             return
-        self.known_hand[opponent] = None
         if not self.deck:
             self._showdown()
             return
