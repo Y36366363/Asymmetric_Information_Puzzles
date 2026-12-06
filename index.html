@@ -7,7 +7,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
     <title>AIP · 非对称博弈实验室</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23d8aa4c'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-size='23' font-weight='900' fill='%2311110f'%3EAIP%3C/text%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="styles.css?v=90cdb5eeefcf" />
+    <link rel="stylesheet" href="styles.css?v=227c439a1a69" />
   </head>
   <body>
     <header class="topbar">
@@ -258,6 +258,7 @@
           <section class="panel information-set">
             <div class="panel-title"><span data-i18n="yourInformationSet">你的信息集</span><span>HIDDEN CHOICE</span></div>
             <p id="ecardInformation"></p>
+            <button type="button" class="secondary-button" id="ecardHintToggle" data-decision-hint aria-pressed="false">查看本步提示</button>
             <div class="ecard-timing-forecast" id="ecardTimingForecast"></div>
             <p class="ecard-timing-record" id="ecardTimingRecord"></p>
             <p class="payoff-note" data-i18n="eCardPayoff">皇帝获胜得 1 分，奴隶获胜得 5 分。双方市民相撞时只弃掉两张牌并继续本轮。</p>
@@ -300,6 +301,7 @@
           <section class="panel">
             <div class="panel-title"><span data-i18n="equilibriumGuide">不可利用的均衡建议</span><span>MINIMAX BASELINE</span></div>
             <p class="strategy-explainer" data-i18n="rpsEquilibriumCopy">系统从比赛终点逆向计算每一种剩余库存，求解当前零和矩阵的极小极大混合策略；后期建议可能从均匀随机转为确定性出牌。</p>
+            <button type="button" class="secondary-button" id="rpsHintToggle" data-decision-hint aria-pressed="false">查看本步提示</button>
             <div class="probability-bars" id="rpsRecommendation"></div>
           </section>
           <section class="panel">
@@ -353,6 +355,7 @@
           </div>
           <div class="liar-bid-banner">
             <span data-i18n="currentBid">当前公开叫价</span><strong id="liarCurrentBid">—</strong>
+            <button type="button" class="secondary-button" id="liarHintToggle" data-decision-hint aria-pressed="false">查看本步提示</button>
             <small id="liarProbability"></small>
           </div>
           <div class="liar-actions" id="liarActions">
@@ -445,7 +448,7 @@
         <div class="guess-who-score panel">
           <div><span data-i18n="guessWhoTurns">已用回合</span><strong id="guessWhoTurns">0 / 8</strong></div>
           <div><span data-i18n="guessWhoCandidates">剩余候选</span><strong id="guessWhoCandidates">24</strong></div>
-          <div><span data-i18n="guessWhoOptimal">最优预计总步数</span><strong id="guessWhoOptimal">5.667</strong></div>
+          <div><span data-i18n="guessWhoOptimal">最优预计总步数</span><strong id="guessWhoOptimal">—</strong></div>
           <div><span data-i18n="guessWhoBest">你的最佳成绩</span><strong id="guessWhoBest">—</strong></div>
         </div>
 
@@ -458,9 +461,8 @@
           <div class="guess-who-question-grid" id="guessWhoQuestions"></div>
           <aside class="guess-who-advisor">
             <span data-i18n="guessWhoAdvisor">精确策略建议</span>
-            <strong id="guessWhoSuggestion">是否戴眼镜？</strong>
-            <p id="guessWhoSuggestionDetail">这个问题把候选分成 12 / 12。</p>
-            <button class="deal-button" id="guessWhoUseSuggestion" data-i18n="guessWhoUseSuggestion">执行 AI 建议</button>
+            <button type="button" class="secondary-button" id="guessWhoHintToggle" data-decision-hint aria-pressed="false">查看本步提示</button>
+            <div id="guessWhoHintBody" class="hidden"><strong id="guessWhoSuggestion"></strong><p id="guessWhoSuggestionDetail"></p><button class="deal-button" id="guessWhoUseSuggestion" data-i18n="guessWhoUseSuggestion">执行 AI 建议</button></div>
           </aside>
           <div class="guess-who-result hidden" id="guessWhoResult"></div>
         </section>
@@ -544,7 +546,7 @@
           <div><span data-i18n="currentRound">当前轮次</span><strong id="battleTurn">0</strong></div>
           <div><span data-i18n="shipsRemaining">剩余舰船</span><strong id="battlePlayerShips">5</strong></div>
           <div><span data-i18n="candidateWorlds">候选部署</span><strong id="battleCandidates">—</strong></div>
-          <div><span data-i18n="advisorShot">概率建议</span><strong id="battleSuggestion">—</strong></div>
+          <div><button type="button" class="secondary-button" id="battleHintToggle" data-decision-hint aria-pressed="false">查看本步提示</button><strong id="battleSuggestion"></strong></div>
         </div>
 
         <section class="battle-deployment panel" id="battleDeployment">
@@ -595,10 +597,10 @@
 
       <section id="mastermindView" class="view mastermind-view hidden">
         <div class="game-heading"><div><button class="text-button back-to-lobby" data-i18n="backLobby">← 返回大厅</button><p class="eyebrow" data-i18n="mastermindEyebrow">CASE 04 · 候选集合与反馈学习 · 简单</p><h1 data-i18n="mastermindTitle">猜数字 · 密码破解</h1></div><button class="secondary-button" id="mastermindNew" data-i18n="restart">重新开始</button></div>
-        <div class="mastermind-score panel"><div><span data-i18n="mastermindAttempts">已用尝试</span><strong id="mastermindAttempts">0 / 10</strong></div><div><span data-i18n="mastermindCandidates">剩余候选</span><strong id="mastermindCandidates">5,040</strong></div><div><span data-i18n="mastermindSuggested">AI 建议</span><strong id="mastermindSuggestion">0 · 1 · 2 · 3</strong></div><div><span data-i18n="mastermindAverage">你的平均步数</span><strong id="mastermindAverage">—</strong></div></div>
+        <div class="mastermind-score panel"><div><span data-i18n="mastermindAttempts">已用尝试</span><strong id="mastermindAttempts">0 / 10</strong></div><div><span data-i18n="mastermindCandidates">剩余候选</span><strong id="mastermindCandidates">5,040</strong></div><div><span data-i18n="mastermindSuggested">AI 建议</span><strong id="mastermindSuggestion"></strong></div><div><span data-i18n="mastermindAverage">你的平均步数</span><strong id="mastermindAverage">—</strong></div></div>
         <section class="mastermind-board panel">
           <p id="mastermindInstruction" class="mastermind-instruction" data-i18n="mastermindInstruction">AI 已藏好一个由 0–9 组成、数字不重复的四位密码。输入猜测并利用两类反馈排除候选。</p>
-          <div class="mastermind-input-row"><input id="mastermindInput" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off" placeholder="0123" aria-label="Mastermind guess" /><button class="deal-button" id="mastermindSubmit" data-i18n="mastermindGuess">提交猜测</button><button class="secondary-button" id="mastermindUseSuggestion" data-i18n="mastermindUseSuggestion">采用 AI 建议</button></div>
+          <div class="mastermind-input-row"><input id="mastermindInput" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off" placeholder="0123" aria-label="Mastermind guess" /><button class="deal-button" id="mastermindSubmit" data-i18n="mastermindGuess">提交猜测</button><button type="button" class="secondary-button" id="mastermindHintToggle" data-decision-hint aria-pressed="false">查看本步提示</button><button class="secondary-button hidden" id="mastermindUseSuggestion" data-i18n="mastermindUseSuggestion">采用 AI 建议</button></div>
           <p class="mastermind-input-help" data-i18n="mastermindLeadingZero">这是密码而非整数，因此 0 可以放在第一位；四个数字不能重复。</p>
           <div class="mastermind-result hidden" id="mastermindResult"></div>
         </section>
@@ -632,7 +634,8 @@
               <label><span data-i18n="lovePrinceTarget">王子目标</span><select id="loveTarget"><option value="ai">AI</option><option value="player" data-i18n="loveSelf">自己</option></select></label>
               <label><span data-i18n="loveGuardGuess">卫兵猜测</span><select id="loveGuess"><option value="2">2 · Priest</option><option value="3">3 · Baron</option><option value="4">4 · Handmaid</option><option value="5">5 · Prince</option><option value="6">6 · King</option><option value="7">7 · Countess</option><option value="8">8 · Princess</option></select></label>
             </div>
-            <button class="secondary-button" id="loveUseSuggestion" data-i18n="loveUseSuggestion">执行 AI 建议</button>
+            <button type="button" class="secondary-button" id="loveHintToggle" data-decision-hint aria-pressed="false">查看本步提示</button>
+            <button class="secondary-button hidden" id="loveUseSuggestion" data-i18n="loveUseSuggestion">执行 AI 建议</button>
             <div class="love-result hidden" id="loveResult"></div>
           </div>
           <div class="love-player">
@@ -659,7 +662,7 @@
         </section>
         <div class="investment-lower">
           <section class="panel"><div class="panel-title"><span data-i18n="investmentLeaderboard">生存榜</span><span>LOWEST IS ELIMINATED</span></div><div class="investment-ranking" id="investmentRanking"></div></section>
-          <section class="panel information-set"><div class="panel-title"><span data-i18n="investmentAnalysis">赔率分析师面板</span><span>EXPECTED GROWTH</span></div><p id="investmentAdvice"></p><div class="investment-history" id="investmentHistory"></div></section>
+          <section class="panel information-set"><div class="panel-title"><span data-i18n="investmentAnalysis">赔率分析师面板</span><span>EXPECTED GROWTH</span></div><button type="button" class="secondary-button" id="investmentHintToggle" data-decision-hint aria-pressed="false">查看本步提示</button><p id="investmentAdvice"></p><div class="investment-history" id="investmentHistory"></div></section>
         </div>
       </section>
 
@@ -707,7 +710,9 @@
         <p id="offerContext"></p>
         <div class="offer-comparison" id="offerComparison"></div>
         <div class="offer-remaining"><span data-i18n="offerRemainingValues">仍可能留在保留箱中的金额</span><div id="offerRemainingValues"></div></div>
-        <div class="counter-offer" id="counterOfferPanel"><label for="counterOfferInput" data-i18n="counterOfferLabel">你的一次议价金额</label><div><input id="counterOfferInput" type="number" min="0" step="0.01" /><button id="counterOfferButton" data-i18n="counterOfferButton">讨价还价一次</button></div><small data-i18n="counterOfferHelp">银行家接受则立即成交；拒绝则自动继续开箱，且本局不能再次议价。</small></div>
+        <div class="counter-offer" id="counterOfferPanel"><label for="counterOfferInput" data-i18n="counterOfferLabel">你的一次议价金额</label><div><input id="counterOfferInput" type="number" min="0" step="0.01" required /><button id="counterOfferButton" data-i18n="counterOfferButton">讨价还价一次</button></div><small data-i18n="counterOfferHelp">银行家接受则立即成交；拒绝则自动继续开箱，且本局不能再次议价。</small></div>
+        <button type="button" class="secondary-button" id="casesHintToggle" data-decision-hint aria-pressed="false">查看本步提示</button>
+        <p id="casesAdvice" class="hidden"></p>
         <div class="offer-actions">
           <button class="deal-button" id="dealButton" data-i18n="acceptOffer">接受报价</button>
           <button class="no-deal-button" id="noDealButton" data-i18n="rejectOffer">拒绝，继续开箱</button>
@@ -721,6 +726,6 @@
 
     <div class="operation-status hidden" id="operationStatus" role="status" aria-live="polite"></div>
     <div class="toast hidden" id="toast" role="status"></div>
-    <script type="module" src="bootstrap.js?v=90cdb5eeefcf"></script>
+    <script type="module" src="bootstrap.js?v=227c439a1a69"></script>
   </body>
 </html>

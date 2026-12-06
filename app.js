@@ -19,7 +19,8 @@ let rulesReturnFocus = null;
 let offerModalOpen = false;
 let actionPending = false;
 let investmentOffer = null;
-let investmentFraction = 0.25;
+let investmentFraction = null;
+let decisionHintVisible = false;
 let activeOperation = null;
 let toastTimer = null;
 let routeReady = false;
@@ -28,6 +29,7 @@ let blackjackPracticeMode = readPreference("aip-blackjack-mode") === "practice";
 let pokerMode = readPreference("aip-kuhn-poker-mode") === "advanced" ? "advanced" : "basic";
 let goofspielMode = readPreference("aip-goofspiel-mode") === "advanced" ? "advanced" : "basic";
 let liarMode = readPreference("aip-liars-dice-mode") === "epsilon-gto" ? "epsilon-gto" : "heuristic";
+let lastLiarBiddingState = null;
 let guidedMode = readPreference("aip-guided-mode") !== "off";
 
 const gameViews = {
@@ -84,7 +86,7 @@ const copy = {
     opponentDice: "对手隐藏骰子", yourDice: "你的骰子", aiHiddenDice: "AI 的隐藏骰子",
     currentBid: "当前公开叫价", quantity: "数量", face: "点数", raiseBid: "加注", challengeBid: "质疑叫价",
     liarInstruction: "你只能看见自己的骰子。1 点是万能牌；判断公开叫价是否值得相信。",
-    liarHistory: "公开叫价记录", liarInformation: "你的信息集", liarProbability: "模型认为该叫价为真的概率",
+    liarHistory: "公开叫价记录", liarInformation: "你的信息集", liarProbability: "仅依据骰点的基准概率",
     mastermindEyebrow: "CASE 04 · 候选集合与反馈学习 · 简单", mastermindTitle: "猜数字 · 密码破解",
     mastermindAttempts: "已用尝试", mastermindCandidates: "剩余候选", mastermindGuess: "提交猜测",
     mastermindSuggested: "AI 建议", mastermindExact: "位置正确", mastermindPartial: "数字正确但位置不同",
@@ -111,7 +113,7 @@ const copy = {
     rulesEyebrow: "玩法说明", rulesTitle: "规则与操作", closeRules: "关闭", rulesStart: "明白了，开始游戏",
     guidedModeOn: "新手引导：开", guidedModeOff: "新手引导：关",
     prizePool: "奖金池", round: "回合", decisionPanel: "决策仪表",
-    emptyInsight: "银行家报价后，这里会显示期望值、风险和模型建议。",
+    emptyInsight: "银行家报价后，这里会显示期望值和风险。",
     gameHistory: "博弈记录", liveChecks: "实时检查次数", possiblePositions: "仍可能的位置",
     strategyHint: "解法帮助", guaranteedSequence: "保证抓捕答案", showHint: "显示提示", showAnswer: "查看答案",
     wormAnswerLocked: "答案默认隐藏，先独立尝试；需要时再主动揭示。",
@@ -161,7 +163,7 @@ const copy = {
     opponentDice: "Opponent hidden dice", yourDice: "Your dice", aiHiddenDice: "AI hidden dice",
     currentBid: "Current public bid", quantity: "Quantity", face: "Face", raiseBid: "Raise", challengeBid: "Challenge",
     liarInstruction: "You see only your own dice. Ones are wild; decide whether the public claim is worth believing.",
-    liarHistory: "Public bid history", liarInformation: "Your information set", liarProbability: "Model probability the bid is true",
+    liarHistory: "Public bid history", liarInformation: "Your information set", liarProbability: "Dice-only baseline probability",
     mastermindEyebrow: "CASE 04 · CANDIDATE SETS & FEEDBACK · EASY", mastermindTitle: "Bulls & Cows Lab",
     mastermindAttempts: "Attempts", mastermindCandidates: "Candidates left", mastermindGuess: "Submit guess",
     mastermindSuggested: "AI suggestion", mastermindExact: "Exact position", mastermindPartial: "Right digit, wrong position",
@@ -188,7 +190,7 @@ const copy = {
     rulesEyebrow: "HOW TO PLAY", rulesTitle: "Rules & controls", closeRules: "Close", rulesStart: "Got it — start playing",
     guidedModeOn: "Guidance: on", guidedModeOff: "Guidance: off",
     prizePool: "Prize board", round: "Round", decisionPanel: "Decision dashboard",
-    emptyInsight: "Expected value, risk, and model guidance appear after the banker's offer.",
+    emptyInsight: "Expected value and risk appear after the banker's offer.",
     gameHistory: "Game history", liveChecks: "Live check count", possiblePositions: "Possible positions",
     strategyHint: "Solution help", guaranteedSequence: "Guaranteed-capture answer", showHint: "Show hint", showAnswer: "Reveal answer",
     wormAnswerLocked: "The answer is hidden by default. Try independently, then reveal it only if needed.",
@@ -253,17 +255,17 @@ const rulesCopy = {
   zh: {
     cases: ["目标：在 26 个箱子中尽可能拿到高奖金。", "先点击任意一个箱子作为你的保留箱；之后不要再打开它。", "按页面提示点击指定数量的其他箱子；刚打开的金额会保留在报价窗口中，方便判断奖池变好还是变差。", "银行家报价始终低于剩余金额的算术期望。你可以接受、拒绝，或在整局中使用一次议价；议价被拒后会自动继续开箱。", "若所有报价都拒绝，坚持到最后会自动打开保留箱，并明确显示最终所得金额。"],
     worm: ["目标：在最坏情况下也抓到不断移动的虫子。五个洞按 1–5 排成一行。", "每回合点击一个洞检查；若未抓到，虫子必须立刻移动到相邻洞。", "观察“仍可能的位置”和奇偶节奏，自行设计检查顺序。", "具体提示和完整答案默认隐藏；卡住时再点击“显示提示”或“查看答案”。"],
-    pirates: ["目标：让你的提案获得足够票数，并让海盗 A 活下来。", "在每个海盗的金币输入框中填整数，所有分配之和必须正好等于 100。", "点击“提交提案并投票”。每名海盗会比较你的报价与否决后按逆向归纳得到的金币/生存结果。", "达到页面显示的赞成票数就通过；否则 A 被处决，系统展示实际结果和理论最优方案。"],
+    pirates: ["目标：让你的提案获得足够票数，并让海盗 A 活下来。", "在每个海盗的金币输入框中填整数，所有分配之和必须正好等于本局金币总数。", "点击“提交提案并投票”。每名海盗会比较你的报价与否决后按逆向归纳得到的金币/生存结果。", "达到页面显示的赞成票数就通过；否则 A 被处决，系统展示实际结果和理论最优方案。"],
     "kuhn-poker": ["目标：你固定担任后手，在连续牌局中取得正的净筹码。你和 AI 从 J、Q、K 中各拿一张私牌，并各投入 1 枚底注。", "AI 先选择过牌或下注。AI 过牌后，你可过牌直接比牌，或额外投入 1 枚下注；面对 AI 下注时，你只能跟注或弃牌。", "跟注再投入 1 枚并亮牌；弃牌立即损失底注。牌力为 K > Q > J。下注既可能是 K 的价值下注，也可能是 J 的诈唬。", "基础模式保留合理混合策略，但在一次 Q 跟注频率上存在可利用偏差；高级模式使用穷举最佳回应验证、可利用度为零的精确 GTO。", "后手在双方都采用 GTO 时长期期望为每局 +1/18 枚筹码。它是大量牌局的平均值，不代表每局或短期比赛必胜。切换模式会重新开始并清空比分。"],
-    "e-card": ["目标：利用特殊牌的循环克制关系赢得高分。你和 AI 各有 1 张特殊牌与 4 张市民牌。", "AI 会在你本轮第一次出牌前秘密承诺特殊牌位置，不会看见你的选择后临时换牌。", "皇帝击败市民，市民击败奴隶，奴隶击败皇帝；奴隶获胜通常得到更高收益。", "观察位置概率与过去回合：AI 会追逐或避开你常用的特殊牌时机，你也可以改变习惯反向利用它。"],
+    "e-card": ["目标：利用特殊牌的循环克制关系赢得高分。你和 AI 各有 1 张特殊牌与 4 张市民牌。", "AI 会在你本轮第一次出牌前秘密承诺特殊牌位置，不会看见你的选择后临时换牌。", "皇帝击败市民，市民击败奴隶，奴隶击败皇帝；奴隶获胜通常得到更高收益。", "观察过去回合，也可点击“查看本步提示”查看位置概率。AI 会追逐或避开你常用的特殊牌时机，你也可以改变习惯。"],
     "restricted-rps": ["目标：在有限库存耗尽前赢得更多回合。你和 AI 各有相同数量的石头、剪刀、布。", "点击一张仍有库存的手势牌；双方同时出牌，使用过的牌永久减少。", "石头胜剪刀，剪刀胜布，布胜石头；相同手势为平局。双方库存和历史都会公开。", "库存全部用完后比赛结束。AI 在每个公开库存状态按逆向归纳求出的 GTO 分布出牌；赛后复盘比较你的选择与同一均衡。"],
     blackjack: ["目标：让自己的点数尽量接近 21，但超过 21 就爆牌并立即输。", "A 可算 1 或 11；J/Q/K 算 10。开始时你会看到两张手牌和庄家的一张明牌。", "普通模式不会提前揭示建议；练习模式会在每次操作后判断是否符合基础策略并告诉你正确动作。", "当前可点击要牌、停牌，以及仅首个决定可用的加倍。庄家按软 17 停牌；分牌、投降和保险尚未开放。"],
     "liars-dice": ["目标：判断公开叫价是真实还是虚张声势，并在质疑中赢下本轮。", "五骰基础模式允许通常的更高叫价，使用透明概率启发式 AI；一骰 ε-GTO 模式是独立的有限规则集。", "一骰模式中开局只能叫 1×点数，之后只能沿 1×1 至 2×6 的阶梯前进一步，或质疑；1 点对 2–6 点是万能牌。", "质疑会揭示全部骰子并结算。模式切换会重开比赛，两个规则集的成绩不会混在一起。"],
-    mastermind: ["目标：在 10 次尝试内破解 AI 隐藏的四位密码。密码从 0–9 中选择四个不同数字，共有 5,040 种可能。", "输入恰好四个不同数字，例如 0123；首位可以是 0。点击“提交猜测”后才能得到反馈。", "“位置正确”表示数字和位置都对；“数字正确但位置不同”表示数字存在但放错位置。反馈只给数量，不指出具体是哪一位。", "观察每轮排除的候选数并继续推理。你可以完全自己猜，也可以点击“采用 AI 建议”复制 minimax 建议，再提交。", "得到 4 个位置正确即获胜。连续完成多局后，页面会计算你的成功局平均步数与最佳成绩。"],
-    "guess-who": ["目标：在 8 回合内找出 AI 从 24 张公开角色卡中秘密选中的人。", "先查看角色特征，再点击一个仍能切分候选集的是非问题；按钮会预告回答“是”和“否”各剩多少人。", "AI 只回答“是”或“否”。不符合答案的角色会变暗，信息集和最优建议会立即更新。", "要猜身份时，先点击一张仍亮起的角色卡，再点击“确认猜测”。猜错会消耗一回合并排除该角色，猜对即获胜。", "“执行 AI 建议”会采用固定角色表与问题库下经过动态规划证明的最小期望策略；候选唯一时，它会执行最终猜测。"],
+    mastermind: ["目标：在 10 次尝试内破解 AI 隐藏的四位密码。密码从 0–9 中选择四个不同数字，共有 5,040 种可能。", "输入恰好四个不同数字，例如 0123；首位可以是 0。点击“提交猜测”后才能得到反馈。", "“位置正确”表示数字和位置都对；“数字正确但位置不同”表示数字存在但放错位置。反馈只给数量，不指出具体是哪一位。", "观察每轮排除的候选数并继续推理。你可以独立猜测，或打开“查看本步提示”后复制 minimax 建议，再提交。", "得到 4 个位置正确即获胜。连续完成多局后，页面会计算你的成功局平均步数与最佳成绩。"],
+    "guess-who": ["目标：在 8 回合内找出 AI 从 24 张公开角色卡中秘密选中的人。", "先查看角色特征，再点击一个仍能切分候选集的是非问题；按钮会预告回答“是”和“否”各剩多少人。", "AI 只回答“是”或“否”。不符合答案的角色会变暗，候选集随即更新。", "要猜身份时，先点击一张仍亮起的角色卡，再点击“确认猜测”。猜错会消耗一回合并排除该角色，猜对即获胜。", "打开“查看本步提示”可执行固定角色表与问题库下的最小期望步数策略；候选唯一时，它会执行最终猜测。"],
     "hidden-pursuit": ["目标：在第 12 回合结束前，让任一侦探移动到隐藏目标当前所在的节点。", "地图上蓝色 A、青色 B 是你的两名侦探。每回合先移动 A，再移动 B；只能点击当前侦探通过线路直接相连的节点。", "两名侦探都行动后，目标会沿黄色出租车线或紫色公交线移动一次，并公开所用交通方式，但通常不公开终点。", "带问号的节点是仍符合全部公开信息的位置。你移动到其中一个节点却没有抓到人，也会排除该位置。", "目标会在第 3、6、9 回合移动后强制现身；利用现身位置、之后的交通信号和两名侦探的封锁完成包围。", "抓到目标即获胜；撑过 12 回合则目标逃脱。AI 根据距离、出口和移动后的候选数量规避，但不是已证明的全局最优逃跑策略。"],
-    battleship: ["目标：在概率 AI 击沉你的全部舰船之前，先找到并击沉它的舰队。", "布阵阶段先选择 10×10、12×12 或 15×15 海域；地图越大，双方舰船也越多。", "不同颜色表示不同舰船。点击舰船卡可旋转 90°，也可点击“重新随机布阵”；直线舰船翻转 180°占据的格子不变。", "满意后点击“确认布阵，开始战斗”。战斗阶段点击敌方未知格；淡点表示落空，红色表示命中，深红色表示击沉。", "10×10 与 12×12 中双方每次各开一炮；15×15 使用对称双炮齐射，你连续打完两炮后 AI 才还击两炮。已经射击过的格子不能重复选择。", "候选部署表示目前仍符合反馈的舰船位置数量；概率建议给出高密度目标，AI 面板还会公开搜索/追击模式与覆盖强度。"],
-    "love-letter": ["目标：比 AI 更早获得 4 枚胜利标记。每轮只有 16 张牌，你必须从公开弃牌推测 AI 留在手里的角色。", "开局双方各持一张牌；轮到你时再摸一张，然后点击两张手牌中的一张打出。牌面效果会立即执行。", "卫兵需要在右侧选择一个 2–8 的角色进行猜测；王子需要选择让 AI 或自己弃掉手牌。其他牌的目标由规则自动决定。", "侍女会保护你直到下次行动；男爵比较双方手牌；国王交换手牌；若同时持有伯爵夫人与国王或王子，必须打出伯爵夫人。", "打出公主或因卫兵、男爵、王子效果被淘汰会立刻输掉本轮；牌堆用完则比较手牌点数。点击“执行 AI 建议”可查看并采用信念策略。"],
+    battleship: ["目标：在概率 AI 击沉你的全部舰船之前，先找到并击沉它的舰队。", "布阵阶段先选择 10×10、12×12 或 15×15 海域；地图越大，双方舰船也越多。", "不同颜色表示不同舰船。点击舰船卡可旋转 90°，也可点击“重新随机布阵”；直线舰船翻转 180°占据的格子不变。", "满意后点击“确认布阵，开始战斗”。战斗阶段点击敌方未知格；淡点表示落空，红色表示命中，深红色表示击沉。", "10×10 与 12×12 中双方每次各开一炮；15×15 使用对称双炮齐射，你连续打完两炮后 AI 才还击两炮。已经射击过的格子不能重复选择。", "候选部署表示目前仍符合反馈的舰船位置数量；可打开“查看本步提示”查看高密度目标；AI 面板会公开搜索/追击模式与覆盖强度。"],
+    "love-letter": ["目标：比 AI 更早获得 4 枚胜利标记。每轮只有 16 张牌，你必须从公开弃牌推测 AI 留在手里的角色。", "开局双方各持一张牌；轮到你时再摸一张，然后点击两张手牌中的一张打出。牌面效果会立即执行。", "卫兵需要在右侧选择一个 2–8 的角色进行猜测；王子需要选择让 AI 或自己弃掉手牌。其他牌的目标由规则自动决定。", "侍女会保护你直到下次行动；男爵比较双方手牌；国王交换手牌；若同时持有伯爵夫人与国王或王子，必须打出伯爵夫人。", "打出公主或因卫兵、男爵、王子效果被淘汰会立刻输掉本轮；牌堆用完则比较手牌点数。打开“查看本步提示”可查看并采用信念策略。"],
     investment: ["目标：用 1,000 单位虚拟资金完成 12 轮并最终排名第一；第 4、7、10 轮资金最低者会被淘汰。", "每轮比较三张机会卡。1:1 表示投入 100、成功净赚 100；3:1 表示成功净赚 300，失败都损失投入的 100。", "成功率×净赔率−失败率得到期望回报。正值只表示大量重复后的平均优势，不保证本轮获利。", "选择机会，再选 0%、10%、25%、50% 或 75% 仓位。0% 能保本，但可能被增长型对手超过。", "Kelly 最大化长期对数增长，不保证淘汰赛夺冠；AI 分别使用全 Kelly、半 Kelly、追赶、长赔率和保本技能。所有金额均为虚拟数值。"],
     goofspiel: ["目标：13 轮结束后赢得比 AI 更多的奖分。", "双方各有 A 到 K 共 13 张竞价牌。A 最小，J、Q、K 分别为 11、12、13。奖牌洗混后每轮翻开一张。", "点击一张剩余牌提交竞价，双方本轮出牌一起揭晓。两张竞价牌都会消耗。", "出价较高者拿走当前奖池。同价时，整个奖池滚入下一轮；最后一轮同价则剩余奖分无人获得。", "基础与进阶 AI 都会随机竞价。更换难度会开始新比赛。"],
   },
@@ -272,15 +274,15 @@ const rulesCopy = {
     worm: ["Goal: catch the moving worm even under worst-case play. Five holes are arranged from 1 to 5.", "Check one hole per turn. After a miss, the worm must immediately move to a neighbor.", "Watch the possible-position set and reason about alternating parity as you build a search rhythm.", "The specific hint and full answer are hidden by default; reveal either only when you want help."],
     pirates: ["Goal: pass your proposal and keep pirate A alive.", "Enter integer gold allocations totaling exactly 100, then submit the proposal.", "Each pirate compares your offer with the continuation payoff after A's execution.", "If enough votes support the proposal it passes; otherwise A is executed and the benchmark is shown."],
     "kuhn-poker": ["Goal: play every hand from the second seat and build positive net chips over repeated hands. You and the AI receive different private cards from J, Q, and K, then ante 1 each.", "The AI acts first with Check or Bet. After a check, choose Check for showdown or Bet for 1 more. Facing an opening bet, choose Call or Fold.", "Calling adds 1 and reveals both cards; folding loses the ante. K > Q > J. A bet may be value with K or a bluff with J.", "Basic mode keeps a coherent mixed strategy but under-calls with Q in one information set, creating a measurable weakness. Advanced uses exact GTO with zero exploitability under exhaustive pure best-response checks.", "Against GTO, the second seat is worth +1/18 chip per hand in long-run expectation. This is an average over many hands, never a promise to win one hand or a short match. Switching modes resets the score."],
-    "e-card": ["Goal: exploit the asymmetric special-card cycle. Each side holds one special card and four citizens.", "Before your first play, the AI secretly commits its special card to one duel; it cannot react after seeing your card.", "Emperor beats Citizen, Citizen beats Slave, and Slave beats Emperor. Slave wins pay more.", "Read the timing forecast and prior rounds: the AI chases or avoids your habits, and you can change patterns to counter it."],
+    "e-card": ["Goal: exploit the asymmetric special-card cycle. Each side holds one special card and four citizens.", "Before your first play, the AI secretly commits its special card to one duel; it cannot react after seeing your card.", "Emperor beats Citizen, Citizen beats Slave, and Slave beats Emperor. Slave wins pay more.", "Read prior rounds or open the decision hint for a timing forecast. The AI tracks your past patterns, and you can change them."],
     "restricted-rps": ["Goal: win more rounds before your finite inventory runs out.", "Click an available Rock, Paper, or Scissors card; both choices are simultaneous and the card is consumed.", "Rock beats Scissors, Scissors beats Paper, and Paper beats Rock. Equal moves draw.", "At every public inventory state the AI samples the GTO distribution found by backward induction. The review compares your choices with that same equilibrium."],
     blackjack: ["Goal: approach 21 without going over.", "A counts as 1 or 11; face cards count as 10. You see your hand and the dealer upcard.", "Normal mode keeps advice out of the way. Practice mode grades every decision and reveals the basic-strategy action afterward.", "Choose Hit, Stand, or Double on the first decision. The dealer stands on soft 17; Split, Surrender, and Insurance are not yet available."],
     "liars-dice": ["Goal: identify a bluff and win the round.", "Five-die Basic allows ordinary higher bids with a transparent probability heuristic; one-die ε-GTO is a separate finite ruleset.", "In one-die mode, open at 1×face, then either challenge or advance one step along the 1×1 through 2×6 ladder. Ones are wild for faces 2–6.", "A challenge reveals both hands. Switching modes starts a fresh match, so results from the two rulesets are never mixed."],
-    mastermind: ["Goal: crack a four-digit hidden code in ten attempts. It uses four distinct digits from 0–9, creating 5,040 possible worlds.", "Enter exactly four different digits, such as 0123. A leading zero is valid, then submit.", "Exact means right digit and position; misplaced means a right digit in the wrong position. Counts never identify the individual digits.", "Reason independently or copy the bounded-minimax AI suggestion. Each history row shows how many candidates that experiment removed.", "Four exact positions win. Across solved rounds, the page tracks your average and best attempt count."],
-    "guess-who": ["Goal: identify the AI's secret person from 24 public character cards within eight turns.", "Inspect the traits, then ask a yes/no question that still splits the candidate set. Each button previews how many people remain after Yes and No.", "The AI answers truthfully. Inconsistent cards dim immediately, and both the information set and exact recommendation update.", "To name the person, select a bright card and press Confirm guess. A wrong guess costs one turn and eliminates that card; a correct guess wins.", "Take AI advice uses a dynamic-programming policy proven to minimize expected turns for this fixed roster and question bank. When one candidate remains, it makes the final guess."],
+    mastermind: ["Goal: crack a four-digit hidden code in ten attempts. It uses four distinct digits from 0–9, creating 5,040 possible worlds.", "Enter exactly four different digits, such as 0123. A leading zero is valid, then submit.", "Exact means right digit and position; misplaced means a right digit in the wrong position. Counts never identify the individual digits.", "Reason independently or open the decision hint to copy the bounded-minimax suggestion. Each history row shows how many candidates that experiment removed.", "Four exact positions win. Across solved rounds, the page tracks your average and best attempt count."],
+    "guess-who": ["Goal: identify the AI's secret person from 24 public character cards within eight turns.", "Inspect the traits, then ask a yes/no question that still splits the candidate set. Each button previews how many people remain after Yes and No.", "The AI answers truthfully. Inconsistent cards dim immediately and the candidate set updates.", "To name the person, select a bright card and press Confirm guess. A wrong guess costs one turn and eliminates that card; a correct guess wins.", "Open the decision hint to use the dynamic-programming policy that minimizes expected turns for this fixed roster and question bank. When one candidate remains, it makes the final guess."],
     "hidden-pursuit": ["Goal: move either detective onto the hidden fugitive before round 12 ends.", "Blue A and cyan B are your detectives. Move A, then B each round by clicking a directly connected node.", "After both moves, the fugitive takes one yellow Taxi or purple Bus edge. The transport is public; the destination usually remains hidden.", "Question-mark nodes form the current information set. Visiting one without a capture also eliminates it.", "The fugitive must reveal after moves 3, 6, and 9. Combine that sighting with later transport signals and two-token blocking.", "Capture wins; surviving round 12 lets the fugitive escape. The AI is a distance-and-ambiguity heuristic, not a proven globally optimal evader."],
-    battleship: ["Goal: sink the enemy fleet before the probability AI sinks yours.", "Choose a 10×10, 12×12, or 15×15 sea during deployment; larger boards add ships to preserve action density.", "Each ship has its own color. Click a ship card to rotate it 90°, or randomize the fleet. A 180° flip of a straight ship occupies the same cells.", "Lock the layout, then click unknown enemy cells. A pale dot is a miss, red is a hit, and dark red is a sunk ship.", "The 10×10 and 12×12 boards alternate one shot each. On 15×15, you fire a two-shot salvo before the AI returns two shots. Fired cells cannot be selected again.", "Candidate placements count positions consistent with observations; the hint marks a dense target, while the AI panel reports hunt/target mode and coverage strength."],
-    "love-letter": ["Goal: earn four tokens before the AI. Only 16 cards exist, so public discards let you infer the hidden opposing hand.", "Each side begins with one card. On your turn you draw a second card, then click one of the two cards to play it and resolve its effect.", "A Guard needs a 2–8 character guess; a Prince needs a target. Choose those controls before clicking the card. Other targets are automatic.", "Handmaid protects until your next turn; Baron compares hands; King trades hands. Countess must be played while held with King or Prince.", "Discarding Princess or losing to Guard, Baron, or Prince ends the round. An empty deck triggers a high-card showdown. Take AI advice uses public-card beliefs, not the hidden hand."],
+    battleship: ["Goal: sink the enemy fleet before the probability AI sinks yours.", "Choose a 10×10, 12×12, or 15×15 sea during deployment; larger boards add ships to preserve action density.", "Each ship has its own color. Click a ship card to rotate it 90°, or randomize the fleet. A 180° flip of a straight ship occupies the same cells.", "Lock the layout, then click unknown enemy cells. A pale dot is a miss, red is a hit, and dark red is a sunk ship.", "The 10×10 and 12×12 boards alternate one shot each. On 15×15, you fire a two-shot salvo before the AI returns two shots. Fired cells cannot be selected again.", "Candidate placements count positions consistent with observations; the optional decision hint marks a dense target, while the AI panel reports hunt/target mode and coverage strength."],
+    "love-letter": ["Goal: earn four tokens before the AI. Only 16 cards exist, so public discards let you infer the hidden opposing hand.", "Each side begins with one card. On your turn you draw a second card, then click one of the two cards to play it and resolve its effect.", "A Guard needs a 2–8 character guess; a Prince needs a target. Choose those controls before clicking the card. Other targets are automatic.", "Handmaid protects until your next turn; Baron compares hands; King trades hands. Countess must be played while held with King or Prince.", "Discarding Princess or losing to Guard, Baron, or Prince ends the round. An empty deck triggers a high-card showdown. Open the decision hint for advice based on legally observed cards."],
     investment: ["Goal: finish first after 12 rounds with 1,000 units of virtual capital. The lowest bankroll leaves after rounds 4, 7, and 10.", "Compare three opportunities. Net odds 1:1 mean a 100 stake wins 100 profit; 3:1 wins 300, while failure loses the 100 stake.", "Expected return is probability × odds − failure probability. A positive value is a long-run average edge, never a guarantee this round.", "Choose an opportunity and a 0%, 10%, 25%, 50%, or 75% stake. Cash preserves capital but may lose relative rank.", "Kelly maximizes asymptotic log growth, not tournament title probability. Rivals use full-Kelly, half-Kelly, chasing, longshot, and capital-preserving skills. All capital is virtual."],
     goofspiel: ["Finish 13 rounds with more prize points than the AI.", "Each player starts with A through K. Ace is low and J, Q and K rank 11, 12 and 13. Prizes are shuffled and revealed one per round.", "Click one remaining card to submit a secret bid. Both bids are revealed together and both cards are spent.", "The higher bid takes the pot. Tied bids carry the whole pot into the next round. A final tie leaves those points unclaimed.", "Both AI modes randomize their bids. Changing difficulty starts a new match."],
   },
@@ -576,6 +578,7 @@ async function startGame(gameId = "cases", options = {}) {
     sessionId = result.sessionId;
     currentState = result.state;
     currentGameId = gameId;
+    decisionHintVisible = false;
     if (gameId === "kuhn-poker") {
       pokerMode = currentState.mode;
       writePreference("aip-kuhn-poker-mode", pokerMode);
@@ -591,7 +594,7 @@ async function startGame(gameId = "cases", options = {}) {
     if (gameId === "pirates") pirateDraft = currentState.pirates.map(() => 0);
     if (gameId === "worm") wormDisclosure = 0;
     if (gameId === "guess-who") guessWhoSelected = null;
-    if (gameId === "investment") { investmentOffer = currentState.suggestion?.offerId || "A"; investmentFraction = 0.25; }
+    if (gameId === "investment") { investmentOffer = null; investmentFraction = null; }
     showGameView(gameId);
     const rulesSeenKey = `aip-rules-seen-${gameId}`;
     if (!readPreference(rulesSeenKey)) {
@@ -621,6 +624,8 @@ async function act(action, payload = {}) {
     });
     if (controller.signal.aborted) return;
     currentState = result.state;
+    decisionHintVisible = false;
+    if (currentState.gameId === "investment") { investmentOffer = null; investmentFraction = null; }
     if (currentState.gameId === "guess-who" && ["ask_question", "guess_character", "new_game"].includes(action)) {
       guessWhoSelected = null;
     }
@@ -697,19 +702,21 @@ function render() {
     return;
   }
   const state = currentState;
+  const remaining = state.prizeBoard.filter((prize) => prize.remaining).length;
+  const finalOpening = remaining - state.opensRemaining === 1;
   $("#roundNumber").textContent = state.phase === "choose" ? "—" : state.round;
-  $("#remainingCount").textContent = state.prizeBoard.filter((prize) => prize.remaining).length;
+  $("#remainingCount").textContent = remaining;
   const finalPayout = Number.isFinite(state.payout) ? formatMoney(state.payout) : (language === "zh" ? "金额待确认" : "Payout unavailable");
   const acceptedDeal = ["deal", "counter_deal"].includes(state.result?.kind);
   const instructions = language === "zh" ? {
     choose: "第一步：点击一个箱子作为你的保留箱",
-    opening: `本轮请再打开 ${state.opensRemaining} 个箱子，完成后银行家会报价`,
-    offer: state.isFinalOffer ? "最终阶段：只剩你的保留箱，请决定接受最终报价还是直接揭晓" : "银行家正在等待：接受报价，或拒绝并继续开箱",
+    opening: finalOpening ? "打开最后一个箱子，随后领取保留箱奖金" : `本轮请再打开 ${state.opensRemaining} 个箱子，完成后银行家会报价`,
+    offer: "银行家正在等待：接受报价，或拒绝并继续开箱",
     finished: acceptedDeal ? `本局结束 · 你最终获得 ${finalPayout}` : `最终揭晓 · 你的保留箱奖金为 ${finalPayout}`,
   } : {
     choose: "First: click one case to keep",
-    opening: `Open ${state.opensRemaining} more case(s); the banker will then make an offer`,
-    offer: state.isFinalOffer ? "Final stage: only your kept case remains. Take the final offer or reveal it" : "The banker is waiting: take the offer or reject it and keep opening",
+    opening: finalOpening ? "Open the last case, then collect your kept case payout" : `Open ${state.opensRemaining} more case(s); the banker will then make an offer`,
+    offer: "The banker is waiting: take the offer or reject it and keep opening",
     finished: acceptedDeal ? `Game over · You receive ${finalPayout}` : `Final reveal · Your kept case pays ${finalPayout}`,
   };
   $("#instruction").textContent = instructions[state.phase];
@@ -737,23 +744,35 @@ function render() {
   renderMetrics(state.metrics);
   renderHistory(state.history);
   $("#offerModal").classList.toggle("hidden", state.phase !== "offer");
+  const counterInput = $("#counterOfferInput");
+  const showHint = decisionHint("casesHintToggle", state.phase === "offer");
+  $("#casesAdvice").classList.toggle("hidden", !showHint);
+  if (!showHint) $("#casesAdvice").textContent = "";
   if (state.phase === "offer") {
     $("#offerValue").textContent = formatMoney(state.offer);
-    const remaining = state.prizeBoard.filter((prize) => prize.remaining).length;
     const recentReveals = state.history.filter((item) => item.kind === "reveal").slice(-state.openedThisRound);
     const revealText = recentReveals.map((item) => formatMoney(item.value)).join(" · ");
-    $("#offerContext").textContent = state.isFinalOffer
-      ? (language === "zh" ? `这是最终报价。接受可立即获得 ${formatMoney(state.offer)}；拒绝后会直接打开 ${state.chosenCase} 号保留箱并领取其中金额。` : `This is the final offer. Take ${formatMoney(state.offer)} now, or reject it to reveal and receive kept case No. ${state.chosenCase}.`)
-      : (language === "zh" ? `本轮刚打开：${revealText || "—"}。还有 ${remaining} 个可能金额；接受即结束，拒绝则继续开箱。` : `Just revealed: ${revealText || "—"}. ${remaining} values remain; Deal ends the game and No Deal continues.`);
+    $("#offerContext").textContent = (language === "zh" ? `本轮刚打开：${revealText || "—"}。还有 ${remaining} 个可能金额；接受即结束，拒绝则继续开箱。` : `Just revealed: ${revealText || "—"}. ${remaining} values remain; Deal ends the game and No Deal continues.`);
     $("#offerComparison").innerHTML = `<div><span>${language === "zh" ? "银行家报价" : "Bank offer"}</span><strong>${formatMoney(state.offer)}</strong></div><div><span>${language === "zh" ? "剩余箱子价值期望" : "Expected remaining value"}</span><strong>${formatMoney(state.metrics.expectedValue)}</strong></div><div><span>${language === "zh" ? "报价仅为期望的" : "Offer as % of expectation"}</span><strong>${(state.metrics.offerRatio * 100).toFixed(1)}%</strong></div>`;
     $("#offerRemainingValues").innerHTML = state.prizeBoard.filter((prize) => prize.remaining).map((prize) => `<span>${formatMoney(prize.value)}</span>`).join("");
     $("#counterOfferPanel").classList.toggle("hidden", !state.counterOfferAvailable);
     if (state.counterOfferAvailable) {
-      $("#counterOfferInput").value = state.suggestedCounterOffer;
-      $("#counterOfferInput").min = (state.offer + 0.01).toFixed(2);
+      counterInput.min = (state.offer + 0.01).toFixed(2);
     }
-    $("#dealButton").textContent = state.isFinalOffer ? (language === "zh" ? "接受最终报价" : "Take final offer") : tr("acceptOffer");
-    $("#noDealButton").textContent = state.isFinalOffer ? (language === "zh" ? "拒绝并揭晓保留箱" : "Reject and reveal my case") : tr("rejectOffer");
+    if (showHint) {
+      const take = state.metrics.reservationRecommendation === "deal";
+      const guidance = language === "zh"
+        ? `风险模型建议${take ? "接受报价" : "继续开箱"}。`
+        : `The risk model suggests ${take ? "taking the deal" : "opening more cases"}.`;
+      const counter = state.suggestedCounterOffer > state.offer
+        ? (language === "zh" ? ` 议价参考金额为 ${formatMoney(state.suggestedCounterOffer)}。` : ` Example counter-offer: ${formatMoney(state.suggestedCounterOffer)}.`)
+        : "";
+      $("#casesAdvice").textContent = guidance + counter;
+    }
+    $("#dealButton").textContent = tr("acceptOffer");
+    $("#noDealButton").textContent = tr("rejectOffer");
+  } else {
+    counterInput.value = "";
   }
   syncModalState();
 }
@@ -786,12 +805,12 @@ function renderFirstTurnGuide() {
     "kuhn-poker": ["第一手怎么判断", ["你固定是后手：先看自己的 J、Q 或 K，再阅读 AI 已经公开的过牌或下注。", "AI 过牌后，你可过牌摊牌或下注；AI 下注后，你只能跟注或弃牌。", "只根据自己的牌与公开行动更新判断。基础模式可寻找稳定偏差，高级模式则无法获得超过后手均衡价值的长期优势。"]],
     "e-card": ["第一轮怎么出牌", ["先看双方身份：皇帝胜市民、市民胜奴隶、奴隶胜皇帝；奴隶爆冷可得 5 分。", "点击手中的一张牌，AI 会同时揭示隐藏出牌；市民对市民只弃牌并继续本轮。", "观察公开记录和双方剩余牌数，判断对手会在何时使用唯一的特殊牌。"]],
     "restricted-rps": ["第一轮怎么出拳", ["双方各有有限数量的石头、剪刀、布，目标是在库存用尽前取得更高总分。", "点击一种仍有库存的手势；双方同时揭示，胜者加 1 分，用过的手势各消耗一张。", "每轮后查看剩余库存和 AI 分析；均衡建议是概率分布，不代表每次都点同一个手势。"]],
-    "liars-dice": ["第一轮怎么叫价", ["先数自己手中的目标点数；除叫 1 点外，1 都是万能点。", "输入一个数量和点数后加注，AI 会选择继续抬价或质疑。", "轮到你面对公开叫价时，可看真实概率再决定加注或质疑。"]],
+    "liars-dice": ["第一轮怎么叫价", ["先数自己手中的目标点数；除叫 1 点外，1 都是万能点。", "输入一个数量和点数后加注，AI 会选择继续抬价或质疑。", "轮到你时，从自己的骰点和公开叫价判断是否加注或质疑。"]],
     blackjack: ["第一手怎么决策", ["目标是在不超过 21 点的前提下比庄家更接近 21；先看自己的总点数和庄家唯一公开的明牌。", "选择要牌、停牌，或仅在最初两张牌时选择加倍；庄家暗牌要到你结束操作后才揭示。", "普通模式自行判断；练习模式会在你操作后评价这一步，不会提前泄露答案。"]],
     mastermind: ["第一次猜测怎么填", ["AI 已藏好一个可由 0 开头、四个数字互不重复的密码；目标是在 10 次内找出它。", "在输入框填四个不同数字并提交，例如 0123。", "位置正确表示数字和位置都对；数字正确但位置不同表示数字存在但放错位置，据此缩小候选集合。"]],
     "guess-who": ["第一个问题怎么问", ["AI 暗选一名角色；目标是用尽量少的是/否问题找出他。", "选择一个尚未问过的问题，回答后不符合条件的角色会被排除；精确建议会优先把候选分得接近一半。", "当你有把握时点击候选角色并确认猜测；猜错会消耗一回合，但游戏不会立刻结束。"]],
     "hidden-pursuit": ["第一轮怎么追踪", ["逃犯位置隐藏，你控制两名侦探，目标是在回合上限前让任一侦探与逃犯处于同一节点。", "按高亮线路移动当前侦探；逃犯随后秘密移动，但会公开交通类型，并在指定回合公开位置。", "根据交通信号和现身记录观察可能位置集合，让两名侦探从不同方向压缩范围。"]],
-    "love-letter": ["第一回合怎么出牌", ["你每回合抽到两张牌，必须打出其中一张。", "若打卫兵，先选择要猜的牌；若打王子，先选择目标。", "右侧信念概率只依据公开信息，建议是启发式而非已证明的全局最优。"]],
+    "love-letter": ["第一回合怎么出牌", ["你每回合抽到两张牌，必须打出其中一张。", "若打卫兵，先选择要猜的牌；若打王子，先选择目标。", "信息面板显示按可见牌估计的对手分布。"]],
     investment: ["第一轮怎么投资", ["先比较每个方案的成功率、赔率和期望回报。", "再选择投入比例；0% 可以保本，Kelly 比例偏向长期增长。", "每到淘汰轮资金最低者出局，所以生存压力可能改变最优仓位。"]],
     battleship: ["第一次布阵和开火", ["先选择棋盘规模；重新随机布阵或点击舰船旋转，确认后才进入交战。不同颜色区分你的舰船。", "开战后点击敌方未知格开火：红色是命中，暗色标记是落空；击中一艘船的全部格子才算击沉。", state.boardSize === 15 ? "15×15 使用双炮齐射：连续打两炮后 AI 才还击，界面会显示本轮剩余炮数。" : "10×10 与 12×12 每轮各打一炮；命中后可沿相邻方向继续搜索。"]],
   } : {
@@ -801,12 +820,12 @@ function renderFirstTurnGuide() {
     "kuhn-poker": ["Your first hand", ["You always act second: read your J, Q, or K, then the AI's public Check or Bet.", "After a check, choose showdown or bet; after a bet, choose Call or Fold.", "Use only your card and public actions. Seek a stable leak in Basic mode; Advanced cannot yield more than the second-seat equilibrium value in the long run."]],
     "e-card": ["Playing your first duel", ["Read the roles: Emperor beats Citizen, Citizen beats Slave, and Slave beats Emperor for a 5-point upset.", "Click one card; the AI reveals its hidden choice simultaneously. Citizen versus Citizen only discards both and continues the duel.", "Use the public log and cards remaining to infer when the opponent may spend its unique special card."]],
     "restricted-rps": ["Playing round one", ["Both sides have limited Rock, Paper, and Scissors cards. Finish with the higher score after inventories run out.", "Click an available gesture; choices reveal together, the winner gains one point, and both spent cards disappear.", "Afterward read inventories and AI analysis. Equilibrium advice is a probability mix, not a command to repeat one gesture."]],
-    "liars-dice": ["Your opening bid", ["Count matching dice in your hand; ones are wild unless the bid itself is ones.", "Enter a quantity and face, then raise; the AI may raise again or challenge.", "When a bid returns to you, use its probability before raising or challenging."]],
+    "liars-dice": ["Your opening bid", ["Count matching dice in your hand; ones are wild unless the bid itself is ones.", "Enter a quantity and face, then raise; the AI may raise again or challenge.", "When a bid returns to you, decide whether to raise or challenge."]],
     blackjack: ["Your first blackjack decision", ["Beat the dealer by getting closer to 21 without going over. Start with your total and the dealer's single visible card.", "Choose Hit, Stand, or Double only on the first two cards. The dealer's hole card stays hidden until your turn ends.", "Normal mode leaves the decision to you; Practice mode grades the move only after you act, without revealing the answer first."]],
     mastermind: ["Entering your first code", ["The AI hides four distinct digits, including a possible leading zero. Find the code within 10 attempts.", "Enter four different digits such as 0123, then submit.", "Exact means right digit and position; misplaced means the digit exists elsewhere. Use both counts to shrink the candidate set."]],
     "guess-who": ["Asking your first question", ["The AI secretly selects one character. Identify them with as few yes/no questions as possible.", "Ask an unused question; incompatible cards are eliminated. Exact advice favors a near-even split of remaining candidates.", "When confident, select a character and confirm. A wrong guess costs one turn but does not instantly end the game."]],
     "hidden-pursuit": ["Tracking the first move", ["The fugitive is hidden; you control two detectives and must share a node with the fugitive before the round limit.", "Move the highlighted detective along a legal route. The fugitive then moves secretly but reveals transport type and appears on scheduled rounds.", "Use transport and reveal history to watch the possible-node set, then close in from different directions."]],
-    "love-letter": ["Your first turn", ["You hold two cards each turn and must play one.", "Choose a guess before Guard or a target before Prince.", "Belief probabilities use public information only; the advice is heuristic, not globally proven optimal."]],
+    "love-letter": ["Your first turn", ["You hold two cards each turn and must play one.", "Choose a guess before Guard or a target before Prince.", "The information panel estimates the opponent hand from visible cards."]],
     investment: ["Your first investment", ["Compare success probability, odds, and expected return.", "Then choose a stake; 0% preserves capital while Kelly targets long-run growth.", "The lowest bankroll is eliminated at checkpoints, so survival pressure can change the best stake."]],
     battleship: ["Placing ships and firing", ["Choose a board size, then randomize or click ships to rotate them. Lock the fleet before battle; colors distinguish your ships.", "Click an unknown enemy cell to fire. Red means hit, the dark marker means miss, and every segment must be hit to sink a ship.", state.boardSize === 15 ? "The 15×15 board uses two-shot salvos: fire twice before the AI replies; the UI shows shots remaining." : "The 10×10 and 12×12 boards use one shot per side; after a hit, search adjacent cells."]],
   };
@@ -838,6 +857,17 @@ function renderModeContract(selector, details) {
   container.replaceChildren(...rows);
 }
 
+function decisionHint(id, available) {
+  const button = $(`#${id}`);
+  const visible = available && decisionHintVisible;
+  button.classList.toggle("hidden", !available);
+  button.setAttribute("aria-pressed", String(visible));
+  button.textContent = language === "zh"
+    ? (visible ? "收起提示" : "查看本步提示")
+    : (visible ? "Hide hint" : "Show hint for this decision");
+  return visible;
+}
+
 function renderBlackjack() {
   const state = currentState;
   const actionNames = language === "zh"
@@ -867,7 +897,7 @@ function renderBlackjack() {
       score: blackjackPracticeMode ? "Bankroll and existing practice results stay; only future human Practice decisions are scored." : "Bankroll and existing practice results stay; Normal decisions do not enter Practice accuracy.",
     });
   $("#blackjackAccuracy").textContent = blackjackPracticeMode && state.practiceAccuracy != null ? `${(state.practiceAccuracy * 100).toFixed(0)}%` : "—";
-  $("#blackjackActions").innerHTML = state.legalActions.map((action) => `<button data-blackjack-action="${action}">${actionNames[action]}</button>`).join("");
+  $("#blackjackActions").innerHTML = state.legalActions.filter((action) => action !== "ai_play").map((action) => `<button data-blackjack-action="${action}">${actionNames[action]}</button>`).join("");
   document.querySelectorAll("[data-blackjack-action]").forEach((button) => button.addEventListener("click", () => act(button.dataset.blackjackAction, { practice: blackjackPracticeMode })));
   const latestDecision = state.history.slice().reverse().find((item) => item.practiceAssessed);
   $("#blackjackRecommendation").textContent = blackjackPracticeMode
@@ -945,7 +975,8 @@ function renderRestrictedRps() {
   $("#rpsSubline").textContent = state.phase === "finished"
     ? (language === "zh" ? "所有库存均已耗尽，可以重新开始观察另一条策略轨迹。" : "All cards are exhausted. Restart to explore another strategy path.")
     : (language === "zh" ? "AI 同时隐藏出牌；使用过的卡不能再使用。" : "The AI chooses simultaneously; spent cards cannot be reused.");
-  $("#rpsRecommendation").innerHTML = probabilityBars(state.equilibriumRecommendation, moveNames);
+  const showHint = decisionHint("rpsHintToggle", state.phase === "playing");
+  $("#rpsRecommendation").innerHTML = showHint ? probabilityBars(state.equilibriumRecommendation, moveNames) : "";
   if (state.lastAnalysis) {
     const analysis = state.lastAnalysis;
     $("#rpsAnalysis").innerHTML = `<p>${language === "zh" ? `AI 本轮实际按逐状态极小极大策略随机出牌；当前 AI 价值为 ${Number(analysis.minimaxValue).toFixed(2)}，针对性偏移为 0%。` : `The AI actually sampled the state-by-state minimax policy this round. Its current value was ${Number(analysis.minimaxValue).toFixed(2)}, with 0% exploitative deviation.`}</p>${probabilityBars(analysis.finalDistribution, moveNames)}`;
@@ -1011,35 +1042,35 @@ function renderLiarDice() {
     ? revealedAiDice.map((face) => `<span class="liar-die revealed-die">${face}</span>`).join("")
     : Array.from({ length: state.opponentDiceCount }, () => '<span class="liar-die hidden-die">?</span>').join("");
   $("#liarCurrentBid").textContent = state.currentBid ? `${state.currentBid[0]} × ${state.currentBid[1]}` : "—";
-  $("#liarProbability").textContent = state.claimProbability == null ? "" : `${tr("liarProbability")}: ${(state.claimProbability * 100).toFixed(1)}%`;
   const playerTurn = state.phase === "bidding" && state.turn === "player";
+  const showHint = decisionHint("liarHintToggle", playerTurn && state.claimProbability != null);
+  $("#liarProbability").textContent = showHint ? `${tr("liarProbability")}: ${(state.claimProbability * 100).toFixed(1)}%` : "";
   $("#liarActions").classList.toggle("hidden", !playerTurn);
   $("#liarChallenge").disabled = !state.currentBid;
-  $("#liarRaise").disabled = !state.legalActions.includes("raise_bid");
-  $("#liarQuantity").max = String(state.dicePerPlayer * 2);
-  if (state.minimumBid) {
-    const minimumQuantity = state.minimumBid.quantity;
-    $("#liarQuantity").min = minimumQuantity;
-    $("#liarQuantity").value = String(Math.max(minimumQuantity, Number($("#liarQuantity").value) || minimumQuantity));
-    $("#liarFace").value = String(Math.min(6, state.minimumBid.face));
-  } else {
-    $("#liarQuantity").min = "1";
-    $("#liarQuantity").value = "1";
-    $("#liarFace").value = "1";
+  const canRaise = state.legalActions.includes("raise_bid");
+  $("#liarRaise").disabled = !canRaise;
+  $("#liarQuantity").disabled = !canRaise || gto;
+  $("#liarFace").disabled = !canRaise || (gto && !!state.currentBid);
+  $("#liarQuantity").max = gto ? String(state.minimumBid?.quantity ?? 1) : String(state.dicePerPlayer * 2);
+  if (lastLiarBiddingState !== state) {
+    lastLiarBiddingState = state;
+    $("#liarQuantity").min = String(state.minimumBid?.quantity ?? 1);
+    $("#liarQuantity").value = String(state.minimumBid?.quantity ?? 1);
+    $("#liarFace").value = String(state.minimumBid?.face ?? 1);
   }
   $("#liarInstruction").textContent = state.phase === "finished"
     ? (language === "zh" ? `本轮结束：实际符合叫价的骰子数量为 ${state.result.actualCount}。` : `Round over: ${state.result.actualCount} dice matched the claim.`)
     : state.turn === "ai"
       ? (language === "zh" ? "AI 正在根据公开叫价与自己的骰子判断。" : "The AI is evaluating the public bid against its private dice.")
-      : tr("liarInstruction");
+      : canRaise ? tr("liarInstruction") : (language === "zh" ? "已达到最高叫价，本轮只能质疑。" : "This is the maximum bid. You can only challenge.");
   $("#liarHistory").innerHTML = state.history.length ? state.history.map((item) => {
     const actor = item.actor === "player" ? (language === "zh" ? "你" : "You") : "AI";
     const action = item.action === "challenge" ? (language === "zh" ? "质疑" : "challenged") : (language === "zh" ? `加注 ${item.quantity} × ${item.face}` : `raised to ${item.quantity} × ${item.face}`);
     return `<div><b>${actor}</b><span>${action}</span></div>`;
   }).join("") : `<p>${language === "zh" ? "还没有公开叫价。" : "No public bids yet."}</p>`;
-  const info = state.claimProbability == null
-    ? (language === "zh" ? "第一轮由你先叫价。把自己骰子的分布作为先验，再观察 AI 是否愿意继续加注。" : "You open the round. Use your own dice as a prior, then observe whether the AI is willing to raise.")
-    : (language === "zh" ? `在把 1 点视为万能牌后，模型估计当前叫价为真的概率是 ${(state.claimProbability * 100).toFixed(1)}%。概率低不等于必假，但它决定质疑的风险边界。` : `Treating ones as wild, the model estimates a ${(state.claimProbability * 100).toFixed(1)}% chance the current bid is true. Low probability is not certainty, but it sets a useful challenge threshold.`);
+  const info = showHint
+    ? (language === "zh" ? "基准只使用你的骰点，并把未知骰子视为独立均匀。它没有根据对手的叫价调整概率。" : "This baseline uses your dice and treats unknown dice as independent and uniform. It does not update on your opponent's bids.")
+    : (language === "zh" ? "参考你的骰点和公开叫价记录，决定是否加注或质疑。" : "Use your dice and the public bid history to decide whether to raise or challenge.");
   $("#liarInformation").textContent = info;
   $("#liarResult").classList.toggle("hidden", state.phase !== "finished");
   if (roundFinished) {
@@ -1157,8 +1188,7 @@ function renderHiddenPursuit() {
   }
 }
 
-function renderBattleGrid(selector, cells, isEnemy, state) {
-  const suggested = state.suggestedShot?.join(",");
+function renderBattleGrid(selector, cells, isEnemy, state, suggested = null) {
   $(selector).classList.remove("board-size-10", "board-size-12", "board-size-15");
   $(selector).classList.add(`board-size-${state.boardSize}`);
   $(selector).innerHTML = cells.map((cell) => {
@@ -1192,7 +1222,8 @@ function renderBattleship() {
     : state.turn;
   $("#battlePlayerShips").textContent = `${playerShips} / ${state.shipLengths.length}`;
   $("#battleCandidates").textContent = state.candidatePlacementCount;
-  $("#battleSuggestion").textContent = battleCoordinate(state.suggestedShot);
+  const showHint = decisionHint("battleHintToggle", state.phase === "player_turn" && !!state.suggestedShot);
+  $("#battleSuggestion").textContent = showHint ? battleCoordinate(state.suggestedShot) : "";
   $("#battleOwnShips").textContent = `${playerShips} ${language === "zh" ? "艘" : "SHIPS"}`;
   $("#battleEnemyShips").textContent = `${enemyShips} ${language === "zh" ? "艘" : "SHIPS"}`;
   $("#battleDeployment").classList.toggle("hidden", state.phase !== "placement");
@@ -1203,7 +1234,7 @@ function renderBattleship() {
   $("#battleDeploymentCopy").textContent = language === "zh"
     ? `选择海域规模；每种颜色是一艘舰船。点击下方舰船卡旋转 90°，也可以整体随机布阵。${state.boardSize === 15 ? "15×15 将启用双方各两炮的齐射制。" : ""}`
     : `Choose a sea size; every color is one ship. Rotate individual ship cards 90°, or randomize the full fleet.${state.boardSize === 15 ? " The 15×15 board uses symmetric two-shot salvos." : ""}`;
-  renderBattleGrid("#battleEnemyBoard", state.enemyBoard, true, state);
+  renderBattleGrid("#battleEnemyBoard", state.enemyBoard, true, state, showHint ? state.suggestedShot.join(",") : null);
   renderBattleGrid("#battlePlayerBoard", state.playerBoard, false, state);
   $("#battleFleetControls").innerHTML = state.fleet.map((ship) => `
     <button class="battle-ship-control ship-${ship.id}" data-rotate-ship="${ship.id}">
@@ -1257,20 +1288,21 @@ function renderBattleship() {
 function renderMastermind() {
   const state = currentState;
   const stats = state.sessionStats;
-  const analysis = state.suggestionAnalysis;
+  const showHint = decisionHint("mastermindHintToggle", state.phase === "playing" && !!state.suggestedGuess);
+  const analysis = showHint ? state.suggestionAnalysis : null;
   $("#mastermindAttempts").textContent = `${state.attemptsUsed} / ${state.maxAttempts}`;
   $("#mastermindCandidates").textContent = money.format(state.candidateCount);
-  $("#mastermindSuggestion").textContent = state.suggestedGuess ? state.suggestedGuess.join(" · ") : "—";
+  $("#mastermindSuggestion").textContent = showHint ? state.suggestedGuess.join(" · ") : "";
   $("#mastermindAverage").textContent = stats.averageSolvedAttempts === null
     ? "—"
     : `${stats.averageSolvedAttempts.toFixed(2)} ${language === "zh" ? "步" : "guesses"}`;
   $("#mastermindSubmit").disabled = state.phase !== "playing";
-  $("#mastermindUseSuggestion").disabled = state.phase !== "playing" || !state.suggestedGuess;
+  $("#mastermindUseSuggestion").classList.toggle("hidden", !showHint);
   $("#mastermindInput").disabled = state.phase !== "playing";
   $("#mastermindInstruction").textContent = state.phase === "finished"
     ? (state.result.won ? (language === "zh" ? `破解成功！用了 ${state.result.attempts} 次。` : `Cracked in ${state.result.attempts} attempts.`) : (language === "zh" ? `本轮结束，密码是 ${state.result.secret.join(" · ")}。` : `Out of attempts. The code was ${state.result.secret.join(" · ")}.`))
     : tr("mastermindInstruction");
-  $("#mastermindHistory").innerHTML = state.attempts.length ? state.attempts.map((item, index) => `<div class="mastermind-attempt"><span class="attempt-number">${index + 1}</span><b>${item.guess.join(" · ")}</b><span class="feedback-chip exact">${item.exact} ${tr("mastermindExact")}</span><span class="feedback-chip partial">${item.partial} ${tr("mastermindPartial")}</span><small>${language === "zh" ? `排除 ${money.format(item.eliminated)} 个，剩余 ${money.format(item.afterCandidates)}` : `Eliminated ${money.format(item.eliminated)}; ${money.format(item.afterCandidates)} remain`}</small></div>`).join("") : `<p>${language === "zh" ? "还没有提交猜测。先输入四位不同数字；若不知从哪里开始，可以采用 AI 建议 0123。" : "No guesses yet. Enter four distinct digits, or use the AI's 0123 opening."}</p>`;
+  $("#mastermindHistory").innerHTML = state.attempts.length ? state.attempts.map((item, index) => `<div class="mastermind-attempt"><span class="attempt-number">${index + 1}</span><b>${item.guess.join(" · ")}</b><span class="feedback-chip exact">${item.exact} ${tr("mastermindExact")}</span><span class="feedback-chip partial">${item.partial} ${tr("mastermindPartial")}</span><small>${language === "zh" ? `排除 ${money.format(item.eliminated)} 个，剩余 ${money.format(item.afterCandidates)}` : `Eliminated ${money.format(item.eliminated)}; ${money.format(item.afterCandidates)} remain`}</small></div>`).join("") : `<p>${language === "zh" ? "还没有提交猜测。先输入四位不同数字。" : "No guesses yet. Enter four distinct digits."}</p>`;
   const eliminatedShare = 1 - state.candidateCount / state.initialCandidateCount;
   $("#mastermindInformation").textContent = language === "zh"
     ? `公开反馈已排除 ${(eliminatedShare * 100).toFixed(1)}% 的初始密码；仍有 ${money.format(state.candidateCount)} 个隐藏世界与你看到的记录完全一致。`
@@ -1326,8 +1358,10 @@ function renderLoveLetter() {
   }).join("");
   document.querySelectorAll("[data-love-card]").forEach((button) => button.addEventListener("click", () => playLoveCard(Number(button.dataset.loveCard))));
 
-  const suggestion = state.suggestedPlay;
-  $("#loveUseSuggestion").disabled = active ? !suggestion : !finished;
+  const showHint = decisionHint("loveHintToggle", active && !!state.suggestedPlay);
+  const suggestion = showHint ? state.suggestedPlay : null;
+  $("#loveUseSuggestion").classList.toggle("hidden", !finished && !showHint);
+  $("#loveUseSuggestion").disabled = !finished && !showHint;
   $("#loveUseSuggestion").textContent = finished
     ? (state.phase === "match_finished" ? (language === "zh" ? "开始新比赛" : "New match") : (language === "zh" ? "进入下一轮" : "Next round"))
     : tr("loveUseSuggestion");
@@ -1343,8 +1377,8 @@ function renderLoveLetter() {
     : (language === "zh" ? "以下概率只使用你的手牌、公开移除牌和双方弃牌计算，不读取 AI 的隐藏手牌。" : "These probabilities use your hand, face-up removals, and public discards only; they do not read the AI's hidden card.");
   $("#loveBeliefs").innerHTML = state.informationSet.possibleCards.map((item) => `<div><span>${item.value} · ${names[item.value]}</span><strong>${(item.probability * 100).toFixed(1)}%</strong><progress max="1" value="${item.probability}" aria-label="${names[item.value]} ${(item.probability * 100).toFixed(1)}%"></progress></div>`).join("");
   $("#loveSuggestion").textContent = suggestion
-    ? (language === "zh" ? `信念策略建议：打出 ${suggestion.card} · ${names[suggestion.card]}${suggestion.guess ? `，卫兵猜 ${suggestion.guess} · ${names[suggestion.guess]}` : ""}${suggestion.card === 5 ? `，目标为${suggestion.target === "player" ? "自己" : "AI"}` : ""}。这是公开信息上的启发式策略，并非完整博弈树最优证明。` : `Belief advice: play ${suggestion.card} · ${names[suggestion.card]}${suggestion.guess ? ` and guess ${suggestion.guess} · ${names[suggestion.guess]}` : ""}${suggestion.card === 5 ? ` targeting ${suggestion.target === "player" ? "yourself" : "the AI"}` : ""}. This is a public-information heuristic, not a full-game optimality proof.`)
-    : (language === "zh" ? "本轮已经结束；双方手牌均已公开，可以结合弃牌记录复盘。" : "The round is over. Both hands are now available for review with the discard log.");
+    ? (language === "zh" ? `信念策略建议：打出 ${suggestion.card} · ${names[suggestion.card]}${suggestion.guess ? `，卫兵猜 ${suggestion.guess} · ${names[suggestion.guess]}` : ""}${suggestion.card === 5 ? `，目标为${suggestion.target === "player" ? "自己" : "AI"}` : ""}。这是基于合法观察的启发式策略。` : `Belief advice: play ${suggestion.card} · ${names[suggestion.card]}${suggestion.guess ? ` and guess ${suggestion.guess} · ${names[suggestion.guess]}` : ""}${suggestion.card === 5 ? ` targeting ${suggestion.target === "player" ? "yourself" : "the AI"}` : ""}. This heuristic uses legally observed information.`)
+    : "";
 
   const effectLabels = language === "zh"
     ? {none:"无额外效果",guard_hit:"卫兵猜中并淘汰对手",guard_miss:"卫兵猜错",priest_seen:"查看了手牌",baron_loss:"男爵比较后淘汰较低手牌",baron_tie:"男爵比较平手",protected:"获得侍女保护",prince_discard:"王子强制弃牌",traded:"交换手牌"}
@@ -1366,20 +1400,21 @@ function renderInvestment() {
   const playerAlive = state.rankings.find((item) => item.id === "player").alive;
   $("#investmentRank").textContent = playerAlive ? `${state.playerRank} / ${state.rankings.length}` : (language === "zh" ? "已淘汰" : "Eliminated");
   $("#investmentNextCut").textContent = !active ? "—" : nextCut ? (language === "zh" ? `第 ${nextCut} 轮` : `Round ${nextCut}`) : (language === "zh" ? "最终结算" : "Final ranking");
-  if (active && !state.offers.some((offer) => offer.id === investmentOffer)) investmentOffer = state.suggestion.offerId;
+  const ready = active && state.offers.some((offer) => offer.id === investmentOffer) && investmentFraction !== null;
   $("#investmentOffers").innerHTML = active ? state.offers.map((offer) => `<button class="investment-offer ${offer.id === investmentOffer ? "selected" : ""}" data-investment-offer="${offer.id}"><span>${language === "zh" ? "方案" : "Offer"} ${offer.id}</span><strong>${offer.netOdds}:1</strong><small>${language === "zh" ? "成功率" : "Success"} ${(offer.probability * 100).toFixed(1)}%</small><small class="${offer.expectedReturn >= 0 ? "positive" : "negative"}">${language === "zh" ? "期望回报" : "Expected return"} ${(offer.expectedReturn * 100).toFixed(1)}%</small><em>Kelly ${(offer.kellyFraction * 100).toFixed(1)}%</em></button>`).join("") : "";
   document.querySelectorAll("[data-investment-offer]").forEach((button) => button.addEventListener("click", () => { investmentOffer = button.dataset.investmentOffer; renderInvestment(); }));
   const fractions = [0, .1, .25, .5, .75];
   $("#investmentFractions").innerHTML = fractions.map((fraction) => `<button class="fraction-button ${fraction === investmentFraction ? "selected" : ""}" data-investment-fraction="${fraction}">${fraction * 100}%</button>`).join("");
   document.querySelectorAll("[data-investment-fraction]").forEach((button) => button.addEventListener("click", () => { investmentFraction = Number(button.dataset.investmentFraction); renderInvestment(); }));
-  $("#investmentSubmit").disabled = !active;
+  $("#investmentSubmit").disabled = !ready;
   $("#investmentInstruction").textContent = active
     ? (language === "zh" ? "选择一个赔率方案，再决定投入多少虚拟资金；对手选择在结算后公开。" : "Choose an odds profile and stake; rival decisions appear only after settlement.")
     : (state.winner === "player" ? (language === "zh" ? "你以最高资金赢得锦标赛" : "You finished with the highest bankroll") : (language === "zh" ? "比赛结束：复盘增长与存活之间的取舍" : "Tournament over: review the growth-survival tradeoff"));
   const skillNames = language === "zh" ? {odds_analyst:"赔率分析师",full_kelly:"全 Kelly",half_kelly:"半 Kelly",rank_chaser:"落后追赶",longshot:"长赔率偏好",capital_preserver:"保本优先"} : {odds_analyst:"Odds analyst",full_kelly:"Full Kelly",half_kelly:"Half Kelly",rank_chaser:"Rank chaser",longshot:"Longshot",capital_preserver:"Capital preserver"};
   $("#investmentRanking").innerHTML = state.rankings.map((item, index) => `<div class="${!item.alive ? "eliminated" : ""}"><b>${index + 1}</b><span><strong>${item.id === "player" ? tr("you") : item.name}</strong><small>${skillNames[item.skill]}</small></span><em>${money.format(item.bankroll)}</em>${!item.alive ? `<i>${language === "zh" ? "已淘汰" : "Eliminated"}</i>` : ""}</div>`).join("");
-  const suggestion = state.suggestion;
-  $("#investmentAdvice").textContent = suggestion ? (language === "zh" ? `算术优势最高的是方案 ${suggestion.offerId}，Kelly 仓位 ${(suggestion.kellyFraction * 100).toFixed(1)}%。Kelly 只优化长期对数增长；临近淘汰时，你可能为了排名选择更低或更高仓位。` : `Offer ${suggestion.offerId} has the strongest arithmetic edge; Kelly is ${(suggestion.kellyFraction * 100).toFixed(1)}%. Kelly optimizes long-run log growth only; elimination pressure can justify less or more risk.`) : state.strategyScope;
+  const showHint = decisionHint("investmentHintToggle", active && !!state.suggestion);
+  const suggestion = showHint ? state.suggestion : null;
+  $("#investmentAdvice").textContent = suggestion ? (language === "zh" ? `算术优势最高的是方案 ${suggestion.offerId}，Kelly 仓位 ${(suggestion.kellyFraction * 100).toFixed(1)}%。Kelly 只优化长期对数增长；临近淘汰时，你可能为了排名选择更低或更高仓位。` : `Offer ${suggestion.offerId} has the strongest arithmetic edge; Kelly is ${(suggestion.kellyFraction * 100).toFixed(1)}%. Kelly optimizes long-run log growth only; elimination pressure can justify less or more risk.`) : "";
   const last = state.lastRound;
   $("#investmentHistory").innerHTML = last ? last.results.map((result) => `<div><strong>${result.id === "player" ? tr("you") : state.rankings.find((item) => item.id === result.id)?.name}</strong><span>${result.offer} · ${(result.fraction * 100).toFixed(0)}%</span><em class="${result.won ? "positive" : "negative"}">${result.won ? "+" : ""}${money.format(result.after - result.before)}</em></div>`).join("") : `<p>${language === "zh" ? "首轮尚未结算。" : "Round one has not settled."}</p>`;
   $("#investmentResult").classList.toggle("hidden", active);
@@ -1453,8 +1488,9 @@ function renderGuessWho() {
   const state = currentState;
   const info = state.informationSet;
   const stats = state.sessionStats;
-  const suggestion = state.suggestion;
   const finished = state.phase === "finished";
+  const showHint = decisionHint("guessWhoHintToggle", !finished && !!state.suggestion);
+  const suggestion = showHint ? state.suggestion : null;
   const questionLabels = language === "zh" ? {
     hair_black: "这个人是黑发吗？", hair_brown: "这个人是棕发吗？",
     hair_blond: "这个人是金发吗？", hair_red: "这个人是红发吗？",
@@ -1515,6 +1551,7 @@ function renderGuessWho() {
     button.addEventListener("click", () => act("ask_question", { questionId: button.dataset.guessQuestion }));
   });
 
+  $("#guessWhoHintBody").classList.toggle("hidden", !showHint);
   if (!suggestion) {
     $("#guessWhoSuggestion").textContent = language === "zh" ? "本局已经结束" : "Round complete";
     $("#guessWhoSuggestionDetail").textContent = language === "zh" ? "重新开始即可生成新的秘密身份。" : "Start again for a new secret identity.";
@@ -1531,7 +1568,7 @@ function renderGuessWho() {
   }
   $("#guessWhoUseSuggestion").disabled = finished || !suggestion;
   $("#guessWhoUseSuggestion").onclick = () => {
-    if (!currentState?.suggestion || currentState.phase !== "playing") return;
+    if (!decisionHintVisible || !currentState?.suggestion || currentState.phase !== "playing") return;
     const advice = currentState.suggestion;
     if (advice.type === "guess") act("guess_character", { name: advice.character });
     else act("ask_question", { questionId: advice.questionId });
@@ -1613,6 +1650,7 @@ function renderECard() {
     ? state.history.map((item) => `<div><span>${item.duel}</span><b>${cardNames[item.playerCard]}</b><em>VS</em><b>${cardNames[item.aiCard]}</b><small>${item.outcome === "draw" ? (language === "zh" ? "平局" : "Draw") : item.outcome === "player" ? (language === "zh" ? "你胜" : "You win") : (language === "zh" ? "AI 胜" : "AI wins")}</small></div>`).join("")
     : `<p>${language === "zh" ? "尚无公开出牌。" : "No public plays yet."}</p>`;
   const possible = state.informationSet.possibleOpponentCards.map((card) => cardNames[card]).join(language === "zh" ? "或" : " or ");
+  const showHint = decisionHint("ecardHintToggle", state.phase === "playing");
   const currentForecast = state.aiTimingForecast.find((item) => item.duel === state.duelNumber)?.probability ?? 0;
   const modeLabel = language === "zh"
     ? { uniform: "尚无习惯数据：均匀策略", chase_player_timing: "追逐你常用的位置", avoid_player_timing: "避开你常用的位置" }[state.aiPolicyMode]
@@ -1622,9 +1660,9 @@ function renderECard() {
       ? `AI 本轮在你出牌前已承诺第 ${state.aiCommittedDuel} 次对决使用${cardNames[state.aiRole]}；结算前这个位置始终隐藏。`
       : `Before you played, the AI committed its ${cardNames[state.aiRole]} to duel ${state.aiCommittedDuel}; that position stayed hidden until settlement.`)
     : (language === "zh"
-      ? `AI 还剩 ${state.informationSet.opponentCardsLeft} 张牌，可能出${possible}。它已提前承诺整轮顺序；根据公开策略，本次出现${cardNames[state.aiRole]}的条件概率为 ${(currentForecast * 100).toFixed(1)}%。`
-      : `The AI has ${state.informationSet.opponentCardsLeft} cards and may play ${possible}. Its order is already committed; under the public policy, the conditional chance of ${cardNames[state.aiRole]} now is ${(currentForecast * 100).toFixed(1)}%.`);
-  $("#ecardTimingForecast").innerHTML = `<strong>${language === "zh" ? `AI 时机模型 · ${modeLabel}` : `AI timing model · ${modeLabel}`}</strong>${state.aiTimingForecast.map((item) => `<div class="ecard-timing-row ${item.duel === state.duelNumber && state.phase === "playing" ? "current" : ""}"><span>${language === "zh" ? `第 ${item.duel} 次` : `Duel ${item.duel}`}</span><progress max="1" value="${item.probability}" aria-label="${language === "zh" ? `第 ${item.duel} 次概率` : `Duel ${item.duel} probability`}"></progress><b>${(item.probability * 100).toFixed(0)}%</b></div>`).join("")}`;
+      ? `AI 还剩 ${state.informationSet.opponentCardsLeft} 张牌，可能出${possible}。它已提前承诺整轮顺序。${showHint ? `本次出现${cardNames[state.aiRole]}的条件概率为 ${(currentForecast * 100).toFixed(1)}%。` : ""}`
+      : `The AI has ${state.informationSet.opponentCardsLeft} cards and may play ${possible}. Its order is already committed.${showHint ? ` The conditional chance of ${cardNames[state.aiRole]} now is ${(currentForecast * 100).toFixed(1)}%.` : ""}`);
+  $("#ecardTimingForecast").innerHTML = showHint ? `<strong>${language === "zh" ? `AI 时机模型 · ${modeLabel}` : `AI timing model · ${modeLabel}`}</strong>${state.aiTimingForecast.map((item) => `<div class="ecard-timing-row ${item.duel === state.duelNumber && state.phase === "playing" ? "current" : ""}"><span>${language === "zh" ? `第 ${item.duel} 次` : `Duel ${item.duel}`}</span><progress max="1" value="${item.probability}" aria-label="${language === "zh" ? `第 ${item.duel} 次概率` : `Duel ${item.duel} probability`}"></progress><b>${(item.probability * 100).toFixed(0)}%</b></div>`).join("")}` : "";
   const recentRounds = state.roundHistory.slice(-4).map((item) => language === "zh"
     ? `R${item.round}：AI 特殊牌第 ${item.aiCommittedDuel} 次${item.playerSpecialDuel == null ? "；你未出特殊牌" : `；你在第 ${item.playerSpecialDuel} 次出特殊牌`}`
     : `R${item.round}: AI special on ${item.aiCommittedDuel}${item.playerSpecialDuel == null ? "; yours was not played" : `; yours on ${item.playerSpecialDuel}`}`);
@@ -1773,13 +1811,19 @@ function renderPirates() {
       <p>${pirateVoteReason(vote)}</p>
     </div>
   `).join("");
+  if (!state.optimalAllocation) {
+    $("#pirateOptimal").textContent = language === "zh"
+      ? "按当前规则和金币总数，没有提案能获得足够票数。"
+      : "With these rules and this amount of gold, no proposal can secure enough votes.";
+    return;
+  }
   const optimal = state.pirates.map((pirate, index) => `${pirate.name}: ${state.optimalAllocation[index]}`).join(language === "zh" ? "，" : ", ");
   $("#pirateOptimal").textContent = language === "zh"
     ? (state.matchesOptimal
-      ? `你找到了选定规则下的均衡提案：${optimal}。`
+      ? `你的提案获准，且 A 保留的金币已达最大值。一种同样最优的分配是 ${optimal}。`
       : `理论最优提案为 ${optimal}。它用最低成本购买足够票数，并让 A 保留最多金币。`)
     : (state.matchesOptimal
-      ? `You found the equilibrium proposal under these rules: ${optimal}.`
+      ? `Your proposal passed and kept the maximum possible gold for A. One optimal allocation is ${optimal}.`
       : `The theoretical optimum is ${optimal}. It buys the required votes at minimum cost and maximizes A's gold.`);
 }
 
@@ -1886,12 +1930,10 @@ function renderMetrics(metrics) {
   if (!metrics) return;
   const labels = language === "zh" ? {
     ev: "剩余箱子价值期望", ce: "风险调整参考值", ratio: "报价 / 价值期望",
-    beat: "箱内金额超过报价", volatility: "剩余波动", recommendation: "模型建议：",
-    deal: "接受报价", noDeal: "继续开箱",
+    beat: "箱内金额超过报价", volatility: "剩余波动",
   } : {
     ev: "Expected remaining value", ce: "Risk-adjusted reference", ratio: "Offer / expected value",
-    beat: "Chance case beats offer", volatility: "Remaining volatility", recommendation: "Model guidance: ",
-    deal: "Take the deal", noDeal: "Keep opening",
+    beat: "Chance case beats offer", volatility: "Remaining volatility",
   };
   $("#metrics").innerHTML = `
     <div class="metric"><span>${labels.ev}</span><strong>${formatMoney(metrics.expectedValue)}</strong></div>
@@ -1899,7 +1941,6 @@ function renderMetrics(metrics) {
     <div class="metric"><span>${labels.ratio}</span><strong>${(metrics.offerRatio * 100).toFixed(1)}%</strong></div>
     <div class="metric"><span>${labels.beat}</span><strong>${(metrics.chanceToBeatOffer * 100).toFixed(1)}%</strong></div>
     <div class="metric"><span>${labels.volatility}</span><strong>${formatMoney(metrics.standardDeviation)}</strong></div>
-    <div class="recommendation">${labels.recommendation}${metrics.reservationRecommendation === "deal" ? labels.deal : labels.noDeal}</div>
   `;
 }
 
@@ -2004,7 +2045,7 @@ $("#guessWhoConfirm").addEventListener("click", () => {
 });
 $("#newPursuitMatch").addEventListener("click", () => startGame("hidden-pursuit"));
 $("#newBattleshipMatch").addEventListener("click", () => startGame("battleship"));
-$("#loveNewMatch").addEventListener("click", () => act("new_match"));
+$("#loveNewMatch").addEventListener("click", () => startGame("love-letter"));
 $("#investmentNew").addEventListener("click", () => startGame("investment"));
 $("#goofspielNew").addEventListener("click", () => startGame("goofspiel", { mode: goofspielMode }));
 $("#goofBasicMode").addEventListener("click", () => {
@@ -2015,18 +2056,32 @@ $("#goofAdvancedMode").addEventListener("click", () => {
   if (goofspielMode === "advanced") return;
   startGame("goofspiel", { mode: "advanced" });
 });
-$("#investmentSubmit").addEventListener("click", () => act("invest", { offerId: investmentOffer, fraction: investmentFraction }));
+$("#investmentSubmit").addEventListener("click", () => {
+  if (investmentOffer !== null && investmentFraction !== null) {
+    act("invest", { offerId: investmentOffer, fraction: investmentFraction });
+  }
+});
+document.querySelectorAll("[data-decision-hint]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (actionPending || !currentState) return;
+    decisionHintVisible = !decisionHintVisible;
+    render();
+  });
+});
 $("#loveUseSuggestion").addEventListener("click", () => {
   if (currentState.phase === "round_finished") { act("next_round"); return; }
   if (currentState.phase === "match_finished") { act("new_match"); return; }
-  const play = currentState.suggestedPlay;
+  const play = decisionHintVisible ? currentState.suggestedPlay : null;
   if (play) act("play_card", play);
 });
 $("#battleRandomize").addEventListener("click", () => act("randomize_fleet"));
 $("#battleStart").addEventListener("click", () => act("start_battle"));
 $("#battleBoardSize").addEventListener("change", (event) => act("set_board_size", { boardSize: Number(event.target.value) }));
 $("#blackjackAiPlay").addEventListener("click", () => act("ai_play"));
-$("#counterOfferButton").addEventListener("click", () => act("counter_offer", { amount: Number($("#counterOfferInput").value) }));
+$("#counterOfferButton").addEventListener("click", () => {
+  const input = $("#counterOfferInput");
+  if (input.reportValidity()) act("counter_offer", { amount: input.valueAsNumber });
+});
 $("#liarRaise").addEventListener("click", () => act("raise_bid", {
   quantity: Number($("#liarQuantity").value),
   face: Number($("#liarFace").value),
@@ -2043,7 +2098,7 @@ function submitMastermindGuess() {
 }
 $("#mastermindSubmit").addEventListener("click", submitMastermindGuess);
 $("#mastermindUseSuggestion").addEventListener("click", () => {
-  if (!currentState?.suggestedGuess) return;
+  if (!decisionHintVisible || !currentState?.suggestedGuess) return;
   $("#mastermindInput").value = currentState.suggestedGuess.join("");
   $("#mastermindInput").focus();
 });
