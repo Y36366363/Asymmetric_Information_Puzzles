@@ -13,4 +13,5 @@ research/local_checkpoints/
 
 # Personal academic planning and update notes stay local.
 /research/academic_*.md
+!/research/academic_workshop_manuscript_2026-12-08.md
 /research/*roadmap*.md

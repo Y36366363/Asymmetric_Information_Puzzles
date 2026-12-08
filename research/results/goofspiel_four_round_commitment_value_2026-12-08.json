@@ -1,0 +1,190 @@
+{
+  "absolute_evaluation_tolerance": 1e-10,
+  "arms": {
+    "hidden": {
+      "independent_evaluation": {
+        "action_value_information_sets": 34952,
+        "best_response_player_0": 4.7415775010032725e-17,
+        "best_response_player_1": 2.891205793294679e-17,
+        "evaluator_id": "goofspiel_full_tree_hidden_v1",
+        "evaluator_method": "independent_game_tree_best_response",
+        "expected_value_to_player_0": -2.8900419903334267e-18,
+        "exploitability": 3.8163916471489756e-17,
+        "failures": [],
+        "maximum_unilateral_deviation_gain": 5.030581700036615e-17,
+        "nash_conv": 7.632783294297951e-17,
+        "passed": true,
+        "player_0_deviation_gain": 5.030581700036615e-17,
+        "player_1_deviation_gain": 2.6022015942613362e-17,
+        "profile_fingerprint": "959b5fa930e35510e1f887005c376b1c454836276045975fc27c66413bdc4d6e"
+      },
+      "information_sets_by_player": [
+        17476,
+        17476
+      ],
+      "observation": {
+        "cases": 4056,
+        "counterexamples": [],
+        "passed": true,
+        "violations": 0,
+        "violations_by_component": {}
+      },
+      "opening_prize_values_player_0_exact": {
+        "1": "0",
+        "2": "0",
+        "3": "0",
+        "4": "0"
+      },
+      "structure": {
+        "chance_histories": 15617,
+        "decision_histories": 38804,
+        "failures": [],
+        "histories": 68245,
+        "information_sets": 34952,
+        "maximum_depth": 12,
+        "passed": true,
+        "perfect_recall": true,
+        "terminal_histories": 13824
+      },
+      "value_player_0_exact": "0"
+    },
+    "leaked": {
+      "independent_evaluation": {
+        "action_value_information_sets": 38804,
+        "best_response_player_0": -2.0,
+        "best_response_player_1": 2.0,
+        "evaluator_id": "goofspiel_full_tree_leaked_v1",
+        "evaluator_method": "independent_game_tree_best_response",
+        "expected_value_to_player_0": -2.0,
+        "exploitability": 0.0,
+        "failures": [],
+        "maximum_unilateral_deviation_gain": 0.0,
+        "nash_conv": 0.0,
+        "passed": true,
+        "player_0_deviation_gain": 0.0,
+        "player_1_deviation_gain": 0.0,
+        "profile_fingerprint": "4bbcbc4152c12374847bb73b543f17237b22768979e638e8eb2440e025163af5"
+      },
+      "information_sets_by_player": [
+        17476,
+        21328
+      ],
+      "observation": {
+        "cases": 4056,
+        "counterexamples": [
+          {
+            "case_id": "four_round_four_card_goofspiel_hidden_commitment_v1:p1:pair000000",
+            "changed_observables": [
+              "information_set"
+            ],
+            "left_state": "FullGoofspielCommitmentState(history=(), player_0_cards=(1, 2, 3, 4), player_1_cards=(1, 2, 3, 4), remaining_prizes=(1, 2, 3, 4), current_prize=1, pending_player_0_card=1)",
+            "player": 1,
+            "right_state": "FullGoofspielCommitmentState(history=(), player_0_cards=(1, 2, 3, 4), player_1_cards=(1, 2, 3, 4), remaining_prizes=(1, 2, 3, 4), current_prize=1, pending_player_0_card=2)"
+          },
+          {
+            "case_id": "four_round_four_card_goofspiel_hidden_commitment_v1:p1:pair000001",
+            "changed_observables": [
+              "information_set"
+            ],
+            "left_state": "FullGoofspielCommitmentState(history=(), player_0_cards=(1, 2, 3, 4), player_1_cards=(1, 2, 3, 4), remaining_prizes=(1, 2, 3, 4), current_prize=1, pending_player_0_card=1)",
+            "player": 1,
+            "right_state": "FullGoofspielCommitmentState(history=(), player_0_cards=(1, 2, 3, 4), player_1_cards=(1, 2, 3, 4), remaining_prizes=(1, 2, 3, 4), current_prize=1, pending_player_0_card=3)"
+          },
+          {
+            "case_id": "four_round_four_card_goofspiel_hidden_commitment_v1:p1:pair000002",
+            "changed_observables": [
+              "information_set"
+            ],
+            "left_state": "FullGoofspielCommitmentState(history=(), player_0_cards=(1, 2, 3, 4), player_1_cards=(1, 2, 3, 4), remaining_prizes=(1, 2, 3, 4), current_prize=1, pending_player_0_card=1)",
+            "player": 1,
+            "right_state": "FullGoofspielCommitmentState(history=(), player_0_cards=(1, 2, 3, 4), player_1_cards=(1, 2, 3, 4), remaining_prizes=(1, 2, 3, 4), current_prize=1, pending_player_0_card=4)"
+          },
+          {
+            "case_id": "four_round_four_card_goofspiel_hidden_commitment_v1:p1:pair000003",
+            "changed_observables": [
+              "information_set"
+            ],
+            "left_state": "FullGoofspielCommitmentState(history=(), player_0_cards=(1, 2, 3, 4), player_1_cards=(1, 2, 3, 4), remaining_prizes=(1, 2, 3, 4), current_prize=1, pending_player_0_card=2)",
+            "player": 1,
+            "right_state": "FullGoofspielCommitmentState(history=(), player_0_cards=(1, 2, 3, 4), player_1_cards=(1, 2, 3, 4), remaining_prizes=(1, 2, 3, 4), current_prize=1, pending_player_0_card=3)"
+          },
+          {
+            "case_id": "four_round_four_card_goofspiel_hidden_commitment_v1:p1:pair000004",
+            "changed_observables": [
+              "information_set"
+            ],
+            "left_state": "FullGoofspielCommitmentState(history=(), player_0_cards=(1, 2, 3, 4), player_1_cards=(1, 2, 3, 4), remaining_prizes=(1, 2, 3, 4), current_prize=1, pending_player_0_card=2)",
+            "player": 1,
+            "right_state": "FullGoofspielCommitmentState(history=(), player_0_cards=(1, 2, 3, 4), player_1_cards=(1, 2, 3, 4), remaining_prizes=(1, 2, 3, 4), current_prize=1, pending_player_0_card=4)"
+          }
+        ],
+        "passed": false,
+        "violations": 4056,
+        "violations_by_component": {
+          "information_set": 4056
+        }
+      },
+      "opening_prize_values_player_0_exact": {
+        "1": "-2",
+        "2": "-2",
+        "3": "-2",
+        "4": "-2"
+      },
+      "structure": {
+        "chance_histories": 15617,
+        "decision_histories": 38804,
+        "failures": [],
+        "histories": 68245,
+        "information_sets": 38804,
+        "maximum_depth": 12,
+        "passed": true,
+        "perfect_recall": true,
+        "terminal_histories": 13824
+      },
+      "value_player_0_exact": "-2"
+    }
+  },
+  "experiment_id": "goofspiel_four_round_commitment_value_2026-12-08",
+  "gates": {
+    "hidden_initial_value_zero": true,
+    "hidden_observation_invariant": true,
+    "hidden_perfect_recall": true,
+    "hidden_profile_matches_value_and_best_responses": true,
+    "identical_game_dynamics": true,
+    "leak_violates_only_information_sets_for_all_pairs": true,
+    "leaked_perfect_recall": true,
+    "leaked_profile_matches_value_and_best_responses": true,
+    "matching_negative_control": true,
+    "player_0_value_does_not_increase_under_leak": true
+  },
+  "implementation_sha256": {
+    "scripts/audit_goofspiel_full_commitment.py": "e11d40ace95217d79b1d68a2ac11907966384b0132e55accb4e25eb799ad8a12",
+    "src/aip/core/evaluation.py": "3d24a3163d1f474d0a7209282a3991f72da10a5fe3d65129b8a3da3ae5546f9b",
+    "src/aip/core/game_spec.py": "52018c1bbb4d85e5e49caa5a0cce0aec93bc8163d696eda82a96f2ff69b1d554",
+    "src/aip/core/semantic_audit.py": "564ea32a86acfa64b112991d198f350b993c18a75a6e8ecf8eedd0bb959c6aa2",
+    "src/aip/core/tree_evaluation.py": "90f13cbd75c9575f012067288000f44a49fa3957947808aaf16bfc12d4cdd8c9",
+    "src/aip/puzzles/goofspiel/commitment_solver.py": "ca63e2a76fb04fc96be2e60f0369b6ddad194c62b4e39551c4f82d6a972b7d06",
+    "src/aip/puzzles/goofspiel/full_commitment.py": "8d6e9a1389d0f3936ece7c2b4248b58db0ce554ead6861c1f59beb42617c1c71",
+    "src/aip/puzzles/goofspiel/solver.py": "14febe89bc878f4328ab26f3c335bdf7a9a137821ae82b58d94744250e81fd24"
+  },
+  "leaked_minus_hidden_player_0_exact": "-2",
+  "negative_control": {
+    "best_response_player_0": 2.0,
+    "expected_value_to_player_0": 0.0,
+    "player_0_deviation_gain": 2.0,
+    "policy": "match_prize_both_players"
+  },
+  "observation_contract": {
+    "cases": 4056,
+    "observation_groups": 17476,
+    "records": 21328,
+    "spec_id": "four_round_four_card_goofspiel_hidden_commitment_v1"
+  },
+  "paid_model_calls": 0,
+  "passed": true,
+  "preregistration": "configs/goofspiel_four_round_commitment_preregistration_2026-12-08.json",
+  "preregistration_commit": "4243547",
+  "preregistration_sha256": "89e5558a628afb319ffc832fb305b0ca720fcebba238881cf0c915739e12d605",
+  "runtime_policy_changed": false,
+  "schema_version": "aip-goofspiel-full-commitment-v1"
+}

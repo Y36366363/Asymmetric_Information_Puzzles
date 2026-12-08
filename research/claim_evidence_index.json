@@ -1122,6 +1122,35 @@
       ]
     },
     {
+      "id": "goofspiel_full_round_commitment_value",
+      "status": "supported_in_scope",
+      "statement": "四轮 Goofspiel 只向玩家 1 泄露玩家 0 的待提交牌，玩家 0 的精确均衡分差由 0 降至 -2。双方策略分别通过模型内的独立最佳回应核对。",
+      "scope": "四张竞价牌和奖牌，平局丢弃奖牌，两版完整有序历史。两版规则和终局支付通过逐节点一致性核对。",
+      "limitations": "人为注入的单向泄露；小型研究规则的结果不适用于十三牌运营版，也不能用于估计 LLM 规则翻译的真实泄露频率。",
+      "next_question": "在新规则实例中，冻结观察参考后能否发现自然生成的类似泄露？",
+      "evidence": [
+        {
+          "path": "configs/goofspiel_four_round_commitment_preregistration_2026-12-08.json",
+          "sha256": "89e5558a628afb319ffc832fb305b0ca720fcebba238881cf0c915739e12d605",
+          "kind": "source_reference"
+        },
+        {
+          "path": "research/results/goofspiel_four_round_commitment_value_2026-12-08.json",
+          "sha256": "bff1006178ee939a304b5b2eab61f66ed3e577be6d2cf7ee45de37525045a1c9",
+          "kind": "artifact_assertion",
+          "assertions": [
+            {"pointer": "/passed", "equals": true},
+            {"pointer": "/arms/hidden/value_player_0_exact", "equals": "0"},
+            {"pointer": "/arms/leaked/value_player_0_exact", "equals": "-2"},
+            {"pointer": "/arms/hidden/observation/violations", "equals": 0},
+            {"pointer": "/arms/leaked/observation/violations", "equals": 4056},
+            {"pointer": "/gates/hidden_profile_matches_value_and_best_responses", "equals": true},
+            {"pointer": "/gates/leaked_profile_matches_value_and_best_responses", "equals": true}
+          ]
+        }
+      ]
+    },
+    {
       "id": "general_llm_solver",
       "status": "not_established",
       "statement": "当前证据尚未确立 LLM 可可靠建模并求解未见结构的一般不完全信息博弈。",
