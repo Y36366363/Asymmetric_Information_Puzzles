@@ -1,0 +1,85 @@
+{
+  "experiment_id": "goofspiel_four_round_commitment_value_2026-12-08",
+  "date": "2026-12-08",
+  "status": "frozen_before_implementation",
+  "question": "What change in player 0's minimax expected score difference follows from showing only player 1 the current pending commitment in every round of the four-card research game?",
+  "baseline_commit": "a5d1868",
+  "rules": {
+    "rounds": 4,
+    "initial_bid_cards_by_player": [
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "prize_cards": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "chance": "At the start of each round, reveal one remaining prize uniformly without replacement.",
+    "order": "Player 0 locks a bid, then player 1 locks a bid. Each spends one remaining card. Reveal both bids together and update the public ordered history.",
+    "scoring": "The larger bid awards the current prize's face value; equal bids discard it and no points carry over.",
+    "utility": "Player 0's final score minus player 1's final score. Player 1's utility is its negation.",
+    "fixed_across_arms": [
+      "initial_state",
+      "chance",
+      "actor_order",
+      "legal_actions",
+      "transitions",
+      "public_reveals",
+      "terminal_payoffs"
+    ]
+  },
+  "arms": {
+    "hidden": "Player 1 has the ordered public history and current prize, but sees neither player 0's pending bid nor a change in player 0's visible inventory.",
+    "leaked": "At player 1's decision only, add the current pending player 0 bid to the observation. Future public reveals and both players' other observations are identical."
+  },
+  "endpoints": {
+    "primary": "Report exact player-0 root values for hidden and leaked and exact signed difference leaked minus hidden, in prize points.",
+    "secondary": [
+      "Report each arm's player-0 value after every possible opening prize.",
+      "Report complete-tree history and information-set counts, perfect recall, and violations of the reference observation invariant.",
+      "Report independent profile value, both utilities under best response, both deviation gains, NashConv, and exploitability (NashConv / 2)."
+    ]
+  },
+  "exact_solver": {
+    "arithmetic": "Rational fractions, including chance averaging and matrix equilibrium weights.",
+    "state": "Remaining bid inventories before either card is spent, remaining prizes, and the current prize when already revealed. Accumulated public scores add the same offset to every candidate in this score-difference objective.",
+    "hidden_backup": "Solve the simultaneous zero-sum matrix of immediate score differential plus exact hidden continuation with the existing fraction-based Goofspiel solver.",
+    "leaked_backup": "Use the same payoff decomposition with leaked continuation, choose one minimizing player-1 response for each pending player-0 bid, then choose the maximizing player-0 bid. Break ties by smallest available card in the leaked arm.",
+    "exported_profile": "Expand the resulting strategies to every audited information set, including histories of zero equilibrium reach."
+  },
+  "independent_evaluator": {
+    "method": "Existing AIP FullTreeBestResponseEvaluator over the full extensive-form adapter keyed by complete ordered public history and current prize; condition player 1 on the pending bid only in the leaked arm.",
+    "independence": "Use the rational DP only as the source of behavioral strategies. The evaluator traverses chance, legal actions, and terminal scores independently; it chooses a deviation once per evaluator information set across its counterfactual histories. It must not call the compressed value recurrence or matrix optimizer.",
+    "maximum_absolute_error": 1e-10,
+    "negative_control": "Evaluate the frozen match-the-prize strategy profile in the hidden arm, choosing the closest remaining rank with lower-rank tie break. Independently check player 0 can attain the known +2 points against this opponent, and that the profile's own value is zero."
+  },
+  "acceptance": [
+    "Both full trees pass structural and perfect-recall audits. Comparing the same histories gives identical chance, legal actions, transitions, and terminal payoffs.",
+    "Generate player-1 observation obligations by grouping histories using the declared public projection, without reading the candidate information-set keys. The hidden arm satisfies every obligation. The leaked arm violates every nontrivial pair only in its information-set key.",
+    "For each arm, the independent profile value and both players' signed best-response utilities agree with the exact root solution within the frozen absolute tolerance. Deviations and exploitability are zero within that tolerance.",
+    "The known matching-strategy negative control is detected by independent best response.",
+    "The hidden root value is exactly zero by player symmetry. The leaked value to player 0 cannot exceed it. Equality is a valid outcome; no positive effect size or amount is required."
+  ],
+  "run_policy": {
+    "maximum_histories_per_arm": 100000,
+    "maximum_observation_pairs": 100000,
+    "randomness": null,
+    "paid_model_calls": 0,
+    "stop_rule": "On a structural, reference, or numerical disagreement, preserve a counterexample or the raw failed result and report the discrepancy. Do not silently replace existing output or relax the acceptance criteria.",
+    "artifact": "research/results/goofspiel_four_round_commitment_value_2026-12-08.json",
+    "old_evidence": "Preserve the 2026-10-17 commitment-slice contract, code, and result as a distinct, unchanged source."
+  },
+  "scope": "Fixed research game and a manually controlled one-way observation mutation. Computational independence does not establish external rule adjudication. No runtime policy, public thirteen-card version, or LLM experiment is changed."
+}
