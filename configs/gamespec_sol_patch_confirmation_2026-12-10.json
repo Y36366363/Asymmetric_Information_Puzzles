@@ -1,0 +1,97 @@
+{
+  "schema_version": "aip-gamespec-sol-patch-confirmation-v1",
+  "experiment_id": "gamespec_sol_patch_confirmation_2026-12-10",
+  "date": "2026-12-10",
+  "status": "preregistered_before_request_freeze_and_dispatch",
+  "scope": "One confirmatory same-task run within the prior two-rule development diagnostic. Descriptive model/configuration comparison with historical Luna.",
+  "trigger": {
+    "artifact": "research/results/gamespec_patch_diagnostic_v12_2026-11-06/comparison.json",
+    "eligible": true,
+    "triggered": true,
+    "luna_completed": 72,
+    "luna_patch_repairs": 0,
+    "luna_patch_wrong_assigned": 18,
+    "luna_patch_failures_with_reference_correct_proposals": 18
+  },
+  "sources_sha256": {
+    "configs/gamespec_patch_execution_lock_2026-11-06.json": "a7b75c69bbced3332cd614cab4ba1064fe8974eea13286a1528af2860083968a",
+    "research/results/gamespec_patch_diagnostic_v12_2026-11-06/luna6.json": "0971964926d962ce64a1d46406a07d166c863ba1a7bd1fa04990ad3b6e1356e6",
+    "research/results/gamespec_patch_diagnostic_v12_2026-11-06/comparison.json": "67b86fe66c6cf6b54e11f2ab61de71af91a5b73e3ab2bac6784009509510d94a",
+    "research/results/gamespec_patch_diagnostic_v12_2026-11-06/measurement_notes.json": "14581b294d4567164fa9c573f27595f88b161f675c0ea0aa5b152e5c82442380",
+    "configs/gamespec_feedback_repair_v11_lock_2026-11-03.json": "94dd2a82662707d6400c99e73e011dc1ac74d95f4a96b64010dee18e786f8fe9"
+  },
+  "assignments": {
+    "count": 72,
+    "wrong_inputs": 36,
+    "correct_controls": 36,
+    "technical_repeats": 3,
+    "known_rules": 2,
+    "seed_patterns": 3,
+    "formats": [
+      "patch",
+      "rewrite"
+    ],
+    "feedback": [
+      "none",
+      "local"
+    ],
+    "order": "Identical to the committed historical Luna request sequence, including the assignment identifiers."
+  },
+  "model": {
+    "model_id": "gpt-6.1-sol",
+    "reasoning_effort": "low",
+    "provider": "openai",
+    "endpoint": "chat_completions",
+    "base_url": "https://api.openai.com/v1",
+    "omit_temperature": true,
+    "maximum_input_tokens": 10000,
+    "maximum_output_tokens": 2500,
+    "timeout_seconds": 60,
+    "automatic_retries": 0,
+    "concurrency": 1,
+    "substitution_allowed": false
+  },
+  "request_lock": {
+    "allowed_provider_parameter_changes": [
+      "model",
+      "reasoning_effort",
+      "temperature_omitted"
+    ],
+    "comparison": "Every assignment and exact role/content message string, schema, output cap, store and service tier must match Luna after excluding the specified transport parameters. Freeze resolved requests, launcher, scorer sources and current installed runtime hashes in a new committed lock.",
+    "generation_calls_before_freeze": 0
+  },
+  "endpoints": {
+    "primary": "For each model and feedback condition, report repair on wrong inputs by assigned patch versus rewrite, and the patch-minus-rewrite difference. Compare model configurations using matched trial IDs, reporting both directions of discordance and each historical model separately.",
+    "companion": "Report joint table+proposal correctness, proposal-only agreement, and correct-input preservation. For correct inputs, distinguish preserved table, valid but wrong result table, and invalid/missing result table. Keep failures, unexecuted assignments and all denominators.",
+    "scoring": "Reuse the exact historical v12 evaluator and both frozen semantic scoring paths. Preserve raw attempts and independently replay them, including stop/transport metadata. Preserve original invalid edits and case-level failure records. A reference-correct proposal cannot confer table or joint credit.",
+    "analysis_unit": "Three seed patterns on two known developer-authored rules. Repeats and duplicate correct controls are dependent. Descriptive diagnostic. No formal hypothesis test, pass line, default-model switch, or deployment consequence. The historical Luna trigger is an eligibility check only and is not evaluated as a new re-entry trigger for Sol."
+  },
+  "run_policy": {
+    "run_only_once": true,
+    "maximum_attempts": 72,
+    "do_not_top_up": true,
+    "no_automatic_resume": true,
+    "stop_on": [
+      "transport_error",
+      "timeout",
+      "provider_refusal",
+      "missing_usage",
+      "provider_model_or_budget_mismatch",
+      "oracle_disagreement"
+    ],
+    "retain_and_score": [
+      "truncated_output",
+      "invalid_json",
+      "invalid_patch",
+      "table_and_proposal_failures"
+    ],
+    "cost_protection": {
+      "estimated_input_usd_per_million": 2,
+      "estimated_output_usd_per_million": 10,
+      "maximum_call_usd": 0.1,
+      "maximum_total_usd": 10,
+      "source": "Historical frozen Sol accounting assumptions. Separate measured token counts and estimated costs from efficacy and from the provider invoice."
+    },
+    "artifacts": "Separate Sol directory with a durable attempt journal, immutable offline replay and comparison. Never overwrite Luna's evidence. A partial or failed execution remains a result with all 72 assigned opportunities."
+  }
+}
