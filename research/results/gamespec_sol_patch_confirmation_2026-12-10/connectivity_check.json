@@ -1,0 +1,25 @@
+{
+  "schema_version": "aip-sol-read-only-connectivity-check-v1",
+  "date": "2026-12-10",
+  "checked_after_preregistered_stop": true,
+  "host": "api.openai.com",
+  "generation_calls_in_check": 0,
+  "dns": {
+    "resolved": true,
+    "address_families": ["AF_INET"]
+  },
+  "direct_https_connectivity": {
+    "tls_session_established": false,
+    "exception": "ConnectionResetError",
+    "errno": 54
+  },
+  "authenticated_read_only_model_metadata": {
+    "method": "GET",
+    "model_requested": "gpt-6.1-sol",
+    "http_status": null,
+    "exception": "APIConnectionError",
+    "transport_cause": "ProxyError"
+  },
+  "interpretation": "Both probes failed before an HTTP response. They did not determine the credential's validity, provider-side model access, or the cause of the network interruption.",
+  "patched_execution_restarted": false
+}

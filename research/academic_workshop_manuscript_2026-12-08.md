@@ -87,7 +87,9 @@ For example, a response correctly reports that player 0 loses access to `assay` 
 
 Joint success requires a correct table and a correct proposal consistent with the table. The 12 wrong seeds come from two rule instances and three error patterns. The observed negative difference for Luna and the Sol ceiling are conditional on this design and these configurations.
 
-A separate Luna-only diagnostic compared complete rewrites with a constrained list of edits to stage/player/field cells. With neither arm receiving semantic excerpts, patches repaired 0 of 18 assigned incorrect inputs and rewrites repaired 4 of 18. Correct input tables were preserved in 2 of 18 patch assignments and 12 of 18 rewrite assignments. All 72 replies were parseable and schema-shaped, but 20 of 36 patch replies attempted redundant additions or deletions that failed the frozen application contract. An invalid patch yields no result table. The result therefore distinguishes failure to apply an edit from production of a changed, incorrect table. The same-task Sol patch comparison remains pending.
+A separate Luna diagnostic compared complete rewrites with a constrained list of edits to stage/player/field cells. With neither arm receiving semantic excerpts, patches repaired 0 of 18 assigned incorrect inputs and rewrites repaired 4 of 18. Correct input tables were preserved in 2 of 18 patch assignments and 12 of 18 rewrite assignments. All 72 replies were parseable and schema-shaped, but 20 of 36 patch replies attempted redundant additions or deletions that failed the frozen application contract. On correct patch controls, ten outputs yielded no applicable result table and six yielded valid but incorrect tables. This distinction separates failure to apply an edit from corruption of previously correct cells.
+
+We preregistered a same-task Sol confirmation and froze all 72 matched requests before dispatch. Its first attempt ended in a connection error without an HTTP response, and the run stopped under the preregistered rule. No Sol output was available to score. The repair and preservation results in this comparison therefore concern the completed Luna diagnostic. The aborted Sol execution is preserved with all 72 assigned trials and is excluded from model-performance comparisons. [Sol execution record](results/gamespec_sol_patch_confirmation_2026-12-10/comparison.json)
 
 ## 5. Related work and limitations
 
@@ -131,7 +133,8 @@ Workshop 可以把第一、二行用作策略校准。给出固定对手规则�
 | 四牌均衡与匹配出价 | [精确求解器](../src/aip/puzzles/goofspiel/solver.py) · [最佳回应回归测试](../tests/test_goofspiel.py) |
 | 局部检查的覆盖边界 | [局部检查器](../src/aip/benchmark/gamespec_local_checks.py) · [冻结结果](results/gamespec_local_checker_audit_v9_2026-10-31.json) · [三状态防护](../src/aip/core/observation_validation.py) |
 | 摘句反馈与表—提案错配 | [修复对照](results/gamespec_feedback_repair_v11_2026-11-03/comparison.json) · [逐格复核](results/gamespec_cell_audit_v12_2026-11-05.json) |
-| 整表重写与补丁 | [离线重评分](../scripts/replay_gamespec_patch_portable.py) · [冻结结果](results/gamespec_patch_diagnostic_v12_2026-11-06/comparison.json) · [计数口径](results/gamespec_patch_diagnostic_v12_2026-11-06/measurement_notes.json) |
+| Luna 整表重写与补丁 | [离线重评分](../scripts/replay_gamespec_patch_portable.py) · [冻结结果](results/gamespec_patch_diagnostic_v12_2026-11-06/comparison.json) · [计数口径](results/gamespec_patch_diagnostic_v12_2026-11-06/measurement_notes.json) |
+| Sol 同任务确认的连接中止 | [预注册](../configs/gamespec_sol_patch_confirmation_2026-12-10.json) · [请求锁](../configs/gamespec_sol_patch_confirmation_lock_2026-12-10.json) · [尝试日志](results/gamespec_sol_patch_confirmation_2026-12-10/sol61.json) · [只读连通检查](results/gamespec_sol_patch_confirmation_2026-12-10/connectivity_check.json) |
 
 从 AIP 仓库根目录运行。游戏脚本把本次输出写到临时目录，保留冻结报告。一骰的序列式 LP 重跑需要项目的可选 `sparse-lp` 依赖（SciPy/HiGHS）。以下命令均不发起模型调用。
 
@@ -141,21 +144,25 @@ PYTHONPATH=src python scripts/audit_one_die_private_information_semantics.py --o
 PYTHONPATH=src python scripts/audit_game_spec_observation_slice.py --output "$aip_replay_dir/observation-slice.json"
 PYTHONPATH=src python scripts/audit_goofspiel_full_commitment.py --output "$aip_replay_dir/goofspiel-four-round.json"
 PYTHONPATH=src python scripts/replay_gamespec_patch_portable.py
+PYTHONPATH=src python scripts/run_gamespec_sol_patch_confirmation.py compare
 PYTHONPATH=src python scripts/audit_research_claims.py
 PYTHONPATH=src python -m pytest -q \
   tests/test_goofspiel.py tests/test_goofspiel_benchmark.py tests/test_goofspiel_full_commitment.py \
   tests/test_game_spec_observation.py tests/test_exact_one_die_liar.py \
   tests/test_gamespec_attribution.py tests/test_gamespec_local_checks.py \
   tests/test_gamespec_feedback_repair.py tests/test_gamespec_cell_audit.py \
-  tests/test_gamespec_patch_diagnostic.py tests/test_gamespec_patch_results.py
+  tests/test_gamespec_patch_diagnostic.py tests/test_gamespec_patch_results.py \
+  tests/test_gamespec_sol_patch_confirmation.py
 ```
 
-四轮实验先在提交 `4243547` 冻结设计，再实现并运行。独立最佳回应使用完整状态树和终局分数，没有使用动态规划的续局价值。每版各使用自己的信息集重新计算偏离收益。新实验与旧切片的计数分别报告。新增模型调用为零。
+四轮实验先在提交 `4243547` 冻结设计，再实现并运行。独立最佳回应使用完整状态树和终局分数。每版各使用自己的信息集重新计算偏离收益。完整四轮和旧切片的计数分别报告。
+
+Sol 的预注册与请求锁分别提交为 `0e56bce`、`7728c57`。72 项分配中实际尝试 1 项，收到了 0 份可评分回复。只读检查解析到 DNS 地址，直连在 TLS 建立前被重置，模型元数据请求也未收到 HTTP 响应。服务端用量未知，记账中的 0.045 美元是该尝试的预算预留。稿件保留 Luna 的修复与退化结果，并单独记录这次连接中止。
 
 ### 月底前稿件的补齐顺序
 
 1. 冻结本文的定义、两游戏证据表和 LLM 分母，完成一张“可见信息相同、隐藏状态不同”的示意图。将全文控制在选定 CFP 的范围内。
-2. 按既定触发规则完成一次 Sol 同任务补丁确认，保留所有失败。因时间或接口受限未做，则正文保持 Luna 单模型诊断。
+2. Sol 同任务确认因连接中止。待有可用连接时，再登记一次独立运行并复用同一任务，保留本次尝试记录。
 3. 时间允许时，先预注册再一次性评估新规则确认面板。现稿结论的成立不依赖新面板给出正结果。规则实例为分析单位，同一实例的重复调用不当作额外独立样本。
 4. 补完最接近论文的全文比较、复现材料及目标 workshop 的匿名和归档检查。本工作稿、程序、测试和冻结结果都保存在此仓库。
 

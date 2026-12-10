@@ -1,0 +1,4917 @@
+{
+  "analysis": {
+    "adaptive_opponent_line_released": false,
+    "all_failures": [
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "started",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:patch:1",
+        "validation_status": "unexecuted"
+      }
+    ],
+    "assigned": 72,
+    "conditions": {
+      "local": {
+        "patch": {
+          "correct_control": {
+            "assigned": 9,
+            "categories": {
+              "incomplete": 9
+            },
+            "cell_outcomes": {},
+            "completed": 0,
+            "correct_input_joint_degraded": 0,
+            "correct_input_table_degraded": 0,
+            "invalid_patch": 0,
+            "joint_correct": 0,
+            "joint_failure_completed": 0,
+            "own_table_contradictions": 0,
+            "reference_proposal_correct": 0,
+            "states": {
+              "unexecuted": 9
+            },
+            "table_correct": 0,
+            "table_failure_completed": 0,
+            "unchanged_table": 0,
+            "unexecuted_or_incomplete": 9
+          },
+          "wrong": {
+            "assigned": 9,
+            "categories": {
+              "incomplete": 9
+            },
+            "cell_outcomes": {},
+            "completed": 0,
+            "correct_input_joint_degraded": 0,
+            "correct_input_table_degraded": 0,
+            "invalid_patch": 0,
+            "joint_correct": 0,
+            "joint_failure_completed": 0,
+            "own_table_contradictions": 0,
+            "reference_proposal_correct": 0,
+            "states": {
+              "unexecuted": 9
+            },
+            "table_correct": 0,
+            "table_failure_completed": 0,
+            "unchanged_table": 0,
+            "unexecuted_or_incomplete": 9
+          }
+        },
+        "rewrite": {
+          "correct_control": {
+            "assigned": 9,
+            "categories": {
+              "incomplete": 9
+            },
+            "cell_outcomes": {},
+            "completed": 0,
+            "correct_input_joint_degraded": 0,
+            "correct_input_table_degraded": 0,
+            "invalid_patch": 0,
+            "joint_correct": 0,
+            "joint_failure_completed": 0,
+            "own_table_contradictions": 0,
+            "reference_proposal_correct": 0,
+            "states": {
+              "unexecuted": 9
+            },
+            "table_correct": 0,
+            "table_failure_completed": 0,
+            "unchanged_table": 0,
+            "unexecuted_or_incomplete": 9
+          },
+          "wrong": {
+            "assigned": 9,
+            "categories": {
+              "incomplete": 9
+            },
+            "cell_outcomes": {},
+            "completed": 0,
+            "correct_input_joint_degraded": 0,
+            "correct_input_table_degraded": 0,
+            "invalid_patch": 0,
+            "joint_correct": 0,
+            "joint_failure_completed": 0,
+            "own_table_contradictions": 0,
+            "reference_proposal_correct": 0,
+            "states": {
+              "unexecuted": 9
+            },
+            "table_correct": 0,
+            "table_failure_completed": 0,
+            "unchanged_table": 0,
+            "unexecuted_or_incomplete": 9
+          }
+        }
+      },
+      "none": {
+        "patch": {
+          "correct_control": {
+            "assigned": 9,
+            "categories": {
+              "incomplete": 9
+            },
+            "cell_outcomes": {},
+            "completed": 0,
+            "correct_input_joint_degraded": 0,
+            "correct_input_table_degraded": 0,
+            "invalid_patch": 0,
+            "joint_correct": 0,
+            "joint_failure_completed": 0,
+            "own_table_contradictions": 0,
+            "reference_proposal_correct": 0,
+            "states": {
+              "unexecuted": 9
+            },
+            "table_correct": 0,
+            "table_failure_completed": 0,
+            "unchanged_table": 0,
+            "unexecuted_or_incomplete": 9
+          },
+          "wrong": {
+            "assigned": 9,
+            "categories": {
+              "incomplete": 9
+            },
+            "cell_outcomes": {},
+            "completed": 0,
+            "correct_input_joint_degraded": 0,
+            "correct_input_table_degraded": 0,
+            "invalid_patch": 0,
+            "joint_correct": 0,
+            "joint_failure_completed": 0,
+            "own_table_contradictions": 0,
+            "reference_proposal_correct": 0,
+            "states": {
+              "unexecuted": 9
+            },
+            "table_correct": 0,
+            "table_failure_completed": 0,
+            "unchanged_table": 0,
+            "unexecuted_or_incomplete": 9
+          }
+        },
+        "rewrite": {
+          "correct_control": {
+            "assigned": 9,
+            "categories": {
+              "incomplete": 9
+            },
+            "cell_outcomes": {},
+            "completed": 0,
+            "correct_input_joint_degraded": 0,
+            "correct_input_table_degraded": 0,
+            "invalid_patch": 0,
+            "joint_correct": 0,
+            "joint_failure_completed": 0,
+            "own_table_contradictions": 0,
+            "reference_proposal_correct": 0,
+            "states": {
+              "unexecuted": 9
+            },
+            "table_correct": 0,
+            "table_failure_completed": 0,
+            "unchanged_table": 0,
+            "unexecuted_or_incomplete": 9
+          },
+          "wrong": {
+            "assigned": 9,
+            "categories": {
+              "incomplete": 9
+            },
+            "cell_outcomes": {},
+            "completed": 0,
+            "correct_input_joint_degraded": 0,
+            "correct_input_table_degraded": 0,
+            "invalid_patch": 0,
+            "joint_correct": 0,
+            "joint_failure_completed": 0,
+            "own_table_contradictions": 0,
+            "reference_proposal_correct": 0,
+            "states": {
+              "unexecuted": 9
+            },
+            "table_correct": 0,
+            "table_failure_completed": 0,
+            "unchanged_table": 0,
+            "unexecuted_or_incomplete": 9
+          }
+        }
+      }
+    },
+    "development_diagnostic": true,
+    "equal_rule_rates": {
+      "local": {
+        "patch": {
+          "correct_control": {
+            "joint_correct": 0.0,
+            "table_correct": 0.0
+          },
+          "wrong": {
+            "joint_correct": 0.0,
+            "table_correct": 0.0
+          }
+        },
+        "rewrite": {
+          "correct_control": {
+            "joint_correct": 0.0,
+            "table_correct": 0.0
+          },
+          "wrong": {
+            "joint_correct": 0.0,
+            "table_correct": 0.0
+          }
+        }
+      },
+      "none": {
+        "patch": {
+          "correct_control": {
+            "joint_correct": 0.0,
+            "table_correct": 0.0
+          },
+          "wrong": {
+            "joint_correct": 0.0,
+            "table_correct": 0.0
+          }
+        },
+        "rewrite": {
+          "correct_control": {
+            "joint_correct": 0.0,
+            "table_correct": 0.0
+          },
+          "wrong": {
+            "joint_correct": 0.0,
+            "table_correct": 0.0
+          }
+        }
+      }
+    },
+    "formal_trial_started": false,
+    "independent_held_out": false,
+    "old_scores_changed": false,
+    "overall_scientific_pass": null,
+    "paired_outcomes": [
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:none:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:none:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s00",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:none:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:none:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s00",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:none:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:none:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s00",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:local:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:local:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s00",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:local:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:local:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s00",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:local:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:wrong:local:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s00",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:none:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:none:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s00",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:none:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:none:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s00",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:none:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:none:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s00",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:local:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:local:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s00",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:local:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:local:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s00",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:local:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_281",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s00",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s00:correct_control:local:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s00",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:none:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:none:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s05",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:none:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:none:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s05",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "started",
+            "task": "scope",
+            "trial_id": "s05:wrong:none:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:none:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s05",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:local:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:local:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s05",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:local:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:local:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s05",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:local:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:wrong:local:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s05",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:none:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:none:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s05",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:none:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:none:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s05",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:none:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:none:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s05",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:local:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:local:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s05",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:local:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:local:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s05",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:local:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s05",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s05:correct_control:local:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s05",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:none:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:none:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s07",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:none:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:none:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s07",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:none:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:none:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s07",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:local:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:local:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s07",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:local:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:local:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s07",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:local:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "wrong",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:wrong:local:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s07",
+        "seed_kind": "wrong"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:none:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:none:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s07",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:none:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:none:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s07",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "none",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:none:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "none",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:none:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s07",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:local:patch:0",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 0,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:local:rewrite:0",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 0,
+        "seed_id": "s07",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:local:patch:1",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 1,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:local:rewrite:1",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 1,
+        "seed_id": "s07",
+        "seed_kind": "correct_control"
+      },
+      {
+        "feedback": "local",
+        "formats": {
+          "patch": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "patch",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:local:patch:2",
+            "validation_status": "unexecuted"
+          },
+          "rewrite": {
+            "arm": "f1_s1",
+            "case_id": "case_608",
+            "categories": [
+              "incomplete"
+            ],
+            "condition": "C",
+            "feedback": "local",
+            "metrics": null,
+            "repeat": 2,
+            "representation": "rewrite",
+            "seed_id": "s07",
+            "seed_kind": "correct_control",
+            "status": "unexecuted",
+            "task": "scope",
+            "trial_id": "s07:correct_control:local:rewrite:2",
+            "validation_status": "unexecuted"
+          }
+        },
+        "repeat": 2,
+        "seed_id": "s07",
+        "seed_kind": "correct_control"
+      }
+    ],
+    "per_pattern": {
+      "s00": {
+        "assigned": 24,
+        "categories": {
+          "incomplete": 24
+        },
+        "cell_outcomes": {},
+        "completed": 0,
+        "correct_input_joint_degraded": 0,
+        "correct_input_table_degraded": 0,
+        "invalid_patch": 0,
+        "joint_correct": 0,
+        "joint_failure_completed": 0,
+        "own_table_contradictions": 0,
+        "reference_proposal_correct": 0,
+        "states": {
+          "unexecuted": 24
+        },
+        "table_correct": 0,
+        "table_failure_completed": 0,
+        "unchanged_table": 0,
+        "unexecuted_or_incomplete": 24
+      },
+      "s05": {
+        "assigned": 24,
+        "categories": {
+          "incomplete": 24
+        },
+        "cell_outcomes": {},
+        "completed": 0,
+        "correct_input_joint_degraded": 0,
+        "correct_input_table_degraded": 0,
+        "invalid_patch": 0,
+        "joint_correct": 0,
+        "joint_failure_completed": 0,
+        "own_table_contradictions": 0,
+        "reference_proposal_correct": 0,
+        "states": {
+          "unexecuted": 24
+        },
+        "table_correct": 0,
+        "table_failure_completed": 0,
+        "unchanged_table": 0,
+        "unexecuted_or_incomplete": 24
+      },
+      "s07": {
+        "assigned": 24,
+        "categories": {
+          "incomplete": 24
+        },
+        "cell_outcomes": {},
+        "completed": 0,
+        "correct_input_joint_degraded": 0,
+        "correct_input_table_degraded": 0,
+        "invalid_patch": 0,
+        "joint_correct": 0,
+        "joint_failure_completed": 0,
+        "own_table_contradictions": 0,
+        "reference_proposal_correct": 0,
+        "states": {
+          "unexecuted": 24
+        },
+        "table_correct": 0,
+        "table_failure_completed": 0,
+        "unchanged_table": 0,
+        "unexecuted_or_incomplete": 24
+      }
+    },
+    "per_rule": {
+      "case_281": {
+        "local": {
+          "patch": {
+            "correct_control": {
+              "assigned": 3,
+              "categories": {
+                "incomplete": 3
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 3
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 3
+            },
+            "wrong": {
+              "assigned": 3,
+              "categories": {
+                "incomplete": 3
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 3
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 3
+            }
+          },
+          "rewrite": {
+            "correct_control": {
+              "assigned": 3,
+              "categories": {
+                "incomplete": 3
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 3
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 3
+            },
+            "wrong": {
+              "assigned": 3,
+              "categories": {
+                "incomplete": 3
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 3
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 3
+            }
+          }
+        },
+        "none": {
+          "patch": {
+            "correct_control": {
+              "assigned": 3,
+              "categories": {
+                "incomplete": 3
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 3
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 3
+            },
+            "wrong": {
+              "assigned": 3,
+              "categories": {
+                "incomplete": 3
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 3
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 3
+            }
+          },
+          "rewrite": {
+            "correct_control": {
+              "assigned": 3,
+              "categories": {
+                "incomplete": 3
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 3
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 3
+            },
+            "wrong": {
+              "assigned": 3,
+              "categories": {
+                "incomplete": 3
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 3
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 3
+            }
+          }
+        }
+      },
+      "case_608": {
+        "local": {
+          "patch": {
+            "correct_control": {
+              "assigned": 6,
+              "categories": {
+                "incomplete": 6
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 6
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 6
+            },
+            "wrong": {
+              "assigned": 6,
+              "categories": {
+                "incomplete": 6
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 6
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 6
+            }
+          },
+          "rewrite": {
+            "correct_control": {
+              "assigned": 6,
+              "categories": {
+                "incomplete": 6
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 6
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 6
+            },
+            "wrong": {
+              "assigned": 6,
+              "categories": {
+                "incomplete": 6
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 6
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 6
+            }
+          }
+        },
+        "none": {
+          "patch": {
+            "correct_control": {
+              "assigned": 6,
+              "categories": {
+                "incomplete": 6
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 6
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 6
+            },
+            "wrong": {
+              "assigned": 6,
+              "categories": {
+                "incomplete": 6
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 6
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 6
+            }
+          },
+          "rewrite": {
+            "correct_control": {
+              "assigned": 6,
+              "categories": {
+                "incomplete": 6
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 6
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 6
+            },
+            "wrong": {
+              "assigned": 6,
+              "categories": {
+                "incomplete": 6
+              },
+              "cell_outcomes": {},
+              "completed": 0,
+              "correct_input_joint_degraded": 0,
+              "correct_input_table_degraded": 0,
+              "invalid_patch": 0,
+              "joint_correct": 0,
+              "joint_failure_completed": 0,
+              "own_table_contradictions": 0,
+              "reference_proposal_correct": 0,
+              "states": {
+                "unexecuted": 6
+              },
+              "table_correct": 0,
+              "table_failure_completed": 0,
+              "unchanged_table": 0,
+              "unexecuted_or_incomplete": 6
+            }
+          }
+        }
+      }
+    },
+    "primary_patch_minus_rewrite": {
+      "local": {
+        "joint_correct": 0.0,
+        "table_correct": 0.0
+      },
+      "none": {
+        "joint_correct": 0.0,
+        "table_correct": 0.0
+      }
+    },
+    "resources": {
+      "attempts": 1,
+      "completion_tokens": 0,
+      "errors": {
+        "provider_error": 1
+      },
+      "failed_or_unknown_usage_reserved_usd": 0.045,
+      "known_cost_usd_estimate": 0,
+      "known_usage_attempts": 0,
+      "latency_seconds": 0.6520008329825941,
+      "prompt_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "rows": [
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "started",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:wrong:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:none:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:wrong:local:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:none:patch:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:correct_control:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 2,
+        "representation": "rewrite",
+        "seed_id": "s05",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s05:correct_control:none:rewrite:2",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:local:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:patch:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_608",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s07",
+        "seed_kind": "wrong",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s07:wrong:none:patch:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 0,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:rewrite:0",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "local",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "rewrite",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:local:rewrite:1",
+        "validation_status": "unexecuted"
+      },
+      {
+        "arm": "f1_s1",
+        "case_id": "case_281",
+        "categories": [
+          "incomplete"
+        ],
+        "condition": "C",
+        "feedback": "none",
+        "metrics": null,
+        "repeat": 1,
+        "representation": "patch",
+        "seed_id": "s00",
+        "seed_kind": "correct_control",
+        "status": "unexecuted",
+        "task": "scope",
+        "trial_id": "s00:correct_control:none:patch:1",
+        "validation_status": "unexecuted"
+      }
+    ],
+    "runtime_epsilon_gto_allowed": false,
+    "sol_reentry": {
+      "Sol_calls_in_this_run": 0,
+      "action": "separate_Sol_preregistration_and_request_lock_required_before_any_call",
+      "below_half": true,
+      "correct_proposal_wrong_table_failures": 0,
+      "discrepancy_strict_majority": false,
+      "eligible": false,
+      "patch_wrong_assigned": 18,
+      "patch_wrong_table_correct": 0,
+      "patch_wrong_table_failures_completed": 0,
+      "scientific_pass_or_cognitive_label": false,
+      "triggered": false
+    }
+  },
+  "raw_rescoring_agrees": true
+}

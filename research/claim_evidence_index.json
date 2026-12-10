@@ -1151,6 +1151,37 @@
       ]
     },
     {
+      "id": "sol_patch_confirmation_transport_stop",
+      "status": "not_established",
+      "statement": "Sol 的同任务补丁确认已冻结 72 条配对请求，首次尝试在收到 HTTP 响应前中止，修复与正确表保持的跨模型对照尚无可评分的 Sol 回复。",
+      "scope": "复用 Luna 的两条开发规则、三个种子模式和 72 项分配。结果记录一次传输尝试及全部分配。",
+      "limitations": "只读检查也在 HTTP 响应前失败。服务端用量及故障来源未知。此结果无法估计 Sol 的修复率或退化率。",
+      "next_question": "恢复 API 可达后，按同一任务取得可评分的 Sol 回复。",
+      "evidence": [
+        {
+          "path": "research/results/gamespec_sol_patch_confirmation_2026-12-10/comparison.json",
+          "sha256": "2e1193e61b5582240dfcb70fbf10a714e9716890c5a55157d5962ad69eeab175",
+          "kind": "artifact_assertion",
+          "assertions": [
+            {"pointer": "/status", "equals": "stopped"},
+            {"pointer": "/assigned", "equals": 72},
+            {"pointer": "/actual_sol_attempts", "equals": 1},
+            {"pointer": "/completed_sol_assignments", "equals": 0},
+            {"pointer": "/matched_requests_verified", "equals": 72}
+          ]
+        },
+        {
+          "path": "research/results/gamespec_sol_patch_confirmation_2026-12-10/connectivity_check.json",
+          "sha256": "1e4de9d93593253c5dee885338a631d2d52fb009c7ad2fc9ac85baa94044b9bc",
+          "kind": "artifact_assertion",
+          "assertions": [
+            {"pointer": "/authenticated_read_only_model_metadata/http_status", "equals": null},
+            {"pointer": "/generation_calls_in_check", "equals": 0}
+          ]
+        }
+      ]
+    },
+    {
       "id": "general_llm_solver",
       "status": "not_established",
       "statement": "当前证据尚未确立 LLM 可可靠建模并求解未见结构的一般不完全信息博弈。",
