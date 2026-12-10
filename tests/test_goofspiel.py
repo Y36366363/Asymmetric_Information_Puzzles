@@ -1,5 +1,6 @@
 import unittest
 from fractions import Fraction
+from itertools import permutations
 
 from aip.puzzles.goofspiel import GoofspielSolver
 from aip.puzzles.goofspiel.solver import solve_zero_sum_matrix
@@ -45,6 +46,25 @@ class GoofspielTests(unittest.TestCase):
             ),
             Fraction(2),
         )
+
+    def test_fixed_prize_to_bid_assignments_can_outperform_each_other_cyclically(self) -> None:
+        prizes = (1, 2, 3, 4)
+        matching = prizes
+        first_shift = (2, 3, 4, 1)
+        second_shift = (3, 4, 1, 2)
+        assignments = tuple(permutations(prizes))
+
+        def margin(own_bids: tuple[int, ...], opponent_bids: tuple[int, ...]) -> int:
+            return sum(
+                prize * ((own > other) - (own < other))
+                for prize, own, other in zip(prizes, own_bids, opponent_bids, strict=True)
+            )
+
+        self.assertEqual(margin(first_shift, matching), 2)
+        self.assertEqual(margin(second_shift, first_shift), 4)
+        self.assertEqual(margin(matching, second_shift), 4)
+        self.assertEqual(max(margin(bids, matching) for bids in assignments), 2)
+        self.assertEqual(max(margin(bids, first_shift) for bids in assignments), 4)
 
 
 if __name__ == "__main__":

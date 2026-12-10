@@ -50,7 +50,7 @@ The preregistered dynamic program uses rational arithmetic. At each public inven
 
 The hidden and leaked games return exact player-0 values of **0 and −2**, respectively, for each of the four possible opening prizes and before the opening prize is drawn. Both structures pass perfect recall on 68,245 histories each, including 13,824 terminal histories. Player 0 has 17,476 information sets in both versions. Player 1’s information-set count rises from 17,476 to 21,328. Evaluated within each model, the profiles’ independent exploitabilities are \(3.82\times10^{-17}\) for the hidden game and zero for the leaked game. The reference groups produce 4,056 observation obligations over the full ordered histories. The hidden version satisfies all of them, and the leaked version violates all of them through its information-set key. An earlier one-round slice with inventory-based positions is archived separately and gives 0 versus 1,032 violations.
 
-The strategy negative control is a separate result. Against an opponent who always bids the prize value, bidding 2, 3, 4, and 1 for prizes 1, 2, 3, and 4 respectively wins 6 to 4 in every prize order. The independent evaluator confirms a +2 best-response gain from a prize-matching profile. The newly computed −2 value instead uses equilibrium strategies in the game with early disclosure.
+Like Tian Ji’s horse-racing strategy, the strategy negative control concedes one contest to assign stronger resources elsewhere. Against fixed prize matching, spending bids `(2, 3, 4, 1)` on prizes `(1, 2, 3, 4)` wins 6 to 4 in every draw order. The independent evaluator confirms the two-point best-response gain. A second allocation, `(3, 4, 1, 2)`, then beats that first shift 7 to 3, while prize matching beats the second shift 7 to 3. Enumerating the 24 prize-to-bid assignments confirms the respective best-response margins of +2 against matching and +4 against the first shift. Even an adaptive response against either fixed mapping induces one such assignment on every realized path, so it cannot exceed the corresponding bound. These controls assume knowledge of a fixed opponent rule. The disclosure experiment changes observation of the opponent’s selected bid, including a bid sampled from a mixed policy. [Leng and Parlar, game-theoretic analysis of Tian Ji’s horse race](https://commons.ln.edu.hk/sw_master/1616/)
 
 | Game and mutation | Structural audit, intended / injected | Observation violations, intended / injected | Model-internal solver result |
 |---|---|---|---|
@@ -109,7 +109,17 @@ An observation model can pass local or structural checks while representing the 
 
 ### 为什么先保留四牌版
 
-四牌容易解释，且能把同一公开局面下“对方待提交牌不同”的状态逐一对照。玩家 1 在泄露版可以先看玩家 0 出了什么，再选择该赢下当前奖牌还是省下大牌。四轮精确值及独立最佳回应显示，玩家 0 因此从期望分差 0 降为 −2。公开十三牌版采用同价奖池滚存和启发式对手，本文的数值只适用于四牌弃置平局奖牌规则。
+四牌保留了田忌赛马式的取舍。每张竞价牌只用一次，把小牌用在哪一轮，会影响其余奖牌还能用什么去赢。这里争的是奖牌总分，因此要放弃哪一轮也取决于奖牌值。下表每行的出牌顺序按奖牌 1、2、3、4 排列，翻出的先后顺序可变。
+
+| 已知对手的固定出价 | 回应的固定出价 | 回应者得分 |
+|---|---|---:|
+| `(1, 2, 3, 4)` | `(2, 3, 4, 1)` | 6∶4 |
+| `(2, 3, 4, 1)` | `(3, 4, 1, 2)` | 7∶3 |
+| `(3, 4, 1, 2)` | `(1, 2, 3, 4)` | 7∶3 |
+
+如果提前知道对手的任意固定排列，按对手的牌值 1、2、3、4 分别用 2、3、4、1 来回应。设对手的 4 用在价值为 `p` 的奖牌，你丢掉这张、赢下其余三张，分差就是 `10 − 2p ≥ 2`。这个构造给出了至少能赢的分差。
+
+Workshop 可以把第一、二行用作策略校准。给出固定对手规则，检查回应是否每张牌只用一次、终局分差是否达到精确最佳回应。主实验继续检验谁可以在提交前看到当轮实际出价，并用完整树核对价值从 0 到 −2 的变化。四牌的两个任务都能穷举，指标和假设可以各自交代清楚。公开十三牌版采用同价奖池滚存和启发式对手，本文的数值只适用于四牌弃置平局奖牌规则。
 
 ### 证据与代码位置
 
