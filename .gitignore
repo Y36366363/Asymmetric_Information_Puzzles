@@ -10,8 +10,15 @@ build/
 *.egg-info/
 .DS_Store
 research/local_checkpoints/
+/output/
 
 # Personal academic planning and update notes stay local.
 /research/academic_*.md
 !/research/academic_workshop_manuscript_2026-12-08.md
 /research/*roadmap*.md
+
+# Keep the unexecuted GAIW confirmation panel and its evaluator inputs local.
+/configs/gamespec_workshop_confirmation*_2026-12-14.json
+/scripts/check_gamespec_workshop_confirmation.py
+/src/aip/benchmark/gamespec_workshop_confirmation.py
+/tests/test_gamespec_workshop_confirmation.py
