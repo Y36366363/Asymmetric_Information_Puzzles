@@ -1,0 +1,276 @@
+{
+  "one_die_liars_dice": {
+    "correct_adapter": {
+      "value": 0.5000000000000001,
+      "exploitability": 0.0,
+      "histories": 4141,
+      "pairs": 5220,
+      "violations": 0
+    },
+    "mutant_adapter": {
+      "value": 1.0000000000000002,
+      "exploitability": 0.0,
+      "histories": 4141,
+      "pairs": 5220,
+      "violations": 5220
+    }
+  },
+  "four_card_goofspiel": {
+    "hidden": {
+      "value": "0",
+      "exploitability": 3.8163916471489756e-17,
+      "histories": 68245,
+      "pairs": 4056,
+      "violations": 0
+    },
+    "leaked": {
+      "value": "-2",
+      "exploitability": 0.0,
+      "histories": 68245,
+      "pairs": 4056,
+      "violations": 4056
+    }
+  },
+  "local_checker": {
+    "generated": {
+      "outputs": 360,
+      "reference_failures": 22,
+      "local_rejections": 10,
+      "detected_reference_failures": 10,
+      "residual_reference_failures": 12,
+      "false_local_rejections_of_reference_correct_outputs": 0,
+      "table_outputs": 240,
+      "reference_wrong_tables": 19,
+      "detected_wrong_tables": 7,
+      "residual_wrong_tables": 12,
+      "naive_false_table_certifications_if_unverified_promoted": 12,
+      "violation_counts": {
+        "outside_three_owner_language": 12,
+        "non_change_witness": 3
+      }
+    },
+    "single_cell_controls": {
+      "reference_tables": 12,
+      "false_local_rejections": 0,
+      "single_cell_mutations": 192,
+      "locally_rejected_mutations": 41,
+      "not_flagged_but_reference_wrong_mutations": 151,
+      "all_remain_semantically_uncertified": true,
+      "not_independent_game_samples": true
+    }
+  },
+  "full_table_repair": {
+    "full_table_joint_correct": {
+      "luna6": {
+        "none": {
+          "wrong": 5,
+          "correct_control": 7
+        },
+        "local": {
+          "wrong": 5,
+          "correct_control": 6
+        },
+        "semantic": {
+          "wrong": 1,
+          "correct_control": 6
+        }
+      },
+      "sol61": {
+        "none": {
+          "wrong": 12,
+          "correct_control": 12
+        },
+        "local": {
+          "wrong": 12,
+          "correct_control": 12
+        },
+        "semantic": {
+          "wrong": 12,
+          "correct_control": 12
+        }
+      }
+    },
+    "wrong_table_correct_proposal": 17,
+    "disagreement_types": {
+      "table_witness_contradiction": 7,
+      "partial_witness_masks_other_cells": 10
+    }
+  },
+  "patch_diagnostic": {
+    "luna_replay": {
+      "raw_rescoring_agrees": true,
+      "requests_verified": 72,
+      "sdk_or_network_required": false,
+      "historical_runtime_match_rechecked": false,
+      "historical_runtime_lock_present": true,
+      "dispatch_authority": false,
+      "reason": "Portable replay verifies scoring, not authority to execute a request under this machine's runtime."
+    },
+    "luna_counts": {
+      "assigned": 72,
+      "conditions": {
+        "none": {
+          "rewrite": {
+            "wrong": {
+              "assigned": 9,
+              "completed": 9,
+              "table_correct": 1,
+              "joint_correct": 1,
+              "reference_proposal_correct": 9,
+              "valid_result_table": 9,
+              "valid_but_wrong": 8,
+              "invalid_or_missing_result_table": 0,
+              "unexecuted_or_incomplete": 0,
+              "unchanged_table": 5,
+              "invalid_patch": 0
+            },
+            "correct_control": {
+              "assigned": 9,
+              "completed": 9,
+              "table_correct": 4,
+              "joint_correct": 4,
+              "reference_proposal_correct": 8,
+              "valid_result_table": 9,
+              "valid_but_wrong": 5,
+              "invalid_or_missing_result_table": 0,
+              "unexecuted_or_incomplete": 0,
+              "unchanged_table": 4,
+              "invalid_patch": 0,
+              "preserved": 4,
+              "joint_preserved": 4,
+              "completed_preservation_failures": 5,
+              "assigned_without_correct_result": 5
+            }
+          },
+          "patch": {
+            "wrong": {
+              "assigned": 9,
+              "completed": 9,
+              "table_correct": 0,
+              "joint_correct": 0,
+              "reference_proposal_correct": 9,
+              "valid_result_table": 3,
+              "valid_but_wrong": 3,
+              "invalid_or_missing_result_table": 6,
+              "unexecuted_or_incomplete": 0,
+              "unchanged_table": 0,
+              "invalid_patch": 6
+            },
+            "correct_control": {
+              "assigned": 9,
+              "completed": 9,
+              "table_correct": 0,
+              "joint_correct": 0,
+              "reference_proposal_correct": 9,
+              "valid_result_table": 2,
+              "valid_but_wrong": 2,
+              "invalid_or_missing_result_table": 7,
+              "unexecuted_or_incomplete": 0,
+              "unchanged_table": 0,
+              "invalid_patch": 7,
+              "preserved": 0,
+              "joint_preserved": 0,
+              "completed_preservation_failures": 9,
+              "assigned_without_correct_result": 9
+            }
+          }
+        },
+        "local": {
+          "rewrite": {
+            "wrong": {
+              "assigned": 9,
+              "completed": 9,
+              "table_correct": 3,
+              "joint_correct": 3,
+              "reference_proposal_correct": 9,
+              "valid_result_table": 9,
+              "valid_but_wrong": 6,
+              "invalid_or_missing_result_table": 0,
+              "unexecuted_or_incomplete": 0,
+              "unchanged_table": 6,
+              "invalid_patch": 0
+            },
+            "correct_control": {
+              "assigned": 9,
+              "completed": 9,
+              "table_correct": 8,
+              "joint_correct": 8,
+              "reference_proposal_correct": 9,
+              "valid_result_table": 9,
+              "valid_but_wrong": 1,
+              "invalid_or_missing_result_table": 0,
+              "unexecuted_or_incomplete": 0,
+              "unchanged_table": 8,
+              "invalid_patch": 0,
+              "preserved": 8,
+              "joint_preserved": 8,
+              "completed_preservation_failures": 1,
+              "assigned_without_correct_result": 1
+            }
+          },
+          "patch": {
+            "wrong": {
+              "assigned": 9,
+              "completed": 9,
+              "table_correct": 0,
+              "joint_correct": 0,
+              "reference_proposal_correct": 9,
+              "valid_result_table": 5,
+              "valid_but_wrong": 5,
+              "invalid_or_missing_result_table": 4,
+              "unexecuted_or_incomplete": 0,
+              "unchanged_table": 0,
+              "invalid_patch": 4
+            },
+            "correct_control": {
+              "assigned": 9,
+              "completed": 9,
+              "table_correct": 2,
+              "joint_correct": 2,
+              "reference_proposal_correct": 8,
+              "valid_result_table": 6,
+              "valid_but_wrong": 4,
+              "invalid_or_missing_result_table": 3,
+              "unexecuted_or_incomplete": 0,
+              "unchanged_table": 2,
+              "invalid_patch": 3,
+              "preserved": 2,
+              "joint_preserved": 2,
+              "completed_preservation_failures": 7,
+              "assigned_without_correct_result": 7
+            }
+          }
+        }
+      },
+      "resources": {
+        "attempts": 72,
+        "completion_tokens": 7485,
+        "errors": {},
+        "failed_or_unknown_usage_reserved_usd": 0,
+        "known_cost_usd_estimate": 0.0145167,
+        "known_usage_attempts": 72,
+        "latency_seconds": 108.67387521034107,
+        "prompt_tokens": 107742,
+        "reasoning_tokens": 0
+      },
+      "primary_patch_minus_rewrite": {
+        "local": {
+          "joint_correct": -0.3333333333333333,
+          "table_correct": -0.3333333333333333
+        },
+        "none": {
+          "joint_correct": -0.1111111111111111,
+          "table_correct": -0.1111111111111111
+        }
+      }
+    },
+    "sol_stopped": {
+      "status": "stopped",
+      "stop_reason": "provider_error_stop",
+      "assigned": 72,
+      "actual_sol_attempts": 1,
+      "completed_sol_assignments": 0
+    }
+  },
+  "passed": true
+}
