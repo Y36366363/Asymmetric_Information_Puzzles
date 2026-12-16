@@ -32,3 +32,13 @@ Expected output has `"passed": true`. Installing the [pinned dependencies](../..
 Both game experiments check equilibrium independently within each game adapter. The observation audit checks that histories with equal reference observations share one candidate information set. Its guarantee depends on the histories and observations declared in the reference. The language-model data describe the archived development cases, with technical repeats within rule pairs.
 
 When citing these artifacts, use the commit-specific link to this directory for the version used in the paper. See the repository's [license](../../../LICENSE).
+
+## What can a missed permission change?
+
+Run `PYTHONPATH=src python scripts/probe_workshop_visibility.py` to trace all 12 missed development tables to their archived replies. This separate, post-hoc example holds other observations fixed. At the second decision, player 0 guesses a fair bit represented by the single field whose visibility to that player was wrong. A correct guess earns one point. The script enumerates all four deterministic action maps and checks the optimum by grouping indistinguishable worlds.
+
+- Five tables hide a revealed label. A constant guess remains playable and earns 0.5. Using the permitted observation earns 1.
+- Seven tables expose a private handbook. The modeled optimum earns 1 and requires an illegal distinction. The best legal guess earns 0.5.
+- With a fixed target of zero, every version earns 1. The same permission errors can have no effect on value.
+
+The two rules supply the visibility errors. The prior and payoff are illustrative. These repeats do not measure losses in the two full games. Only player 0 acts in this example. Two tables also remove player 1's handbook access, which the script records separately.
