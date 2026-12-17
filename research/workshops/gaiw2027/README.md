@@ -42,3 +42,28 @@ Run `PYTHONPATH=src python scripts/probe_workshop_visibility.py` to trace all 12
 - With a fixed target of zero, every version earns 1. The same permission errors can have no effect on value.
 
 The two rules supply the visibility errors. The prior and payoff are illustrative. These repeats do not measure losses in the two full games. Only player 0 acts in this example. Two tables also remove player 1's handbook access, which the script records separately.
+
+## Bidirectional controls and the value of one repair
+
+This [separate offline extension](../../../configs/observation_partition_2026-12-17.json) leaves the original forward-only replay unchanged.
+
+```sh
+mkdir -p output
+PYTHONPATH=src python scripts/audit_observation_partitions.py --singles output/singles.jsonl > output/partitions.json
+PYTHONPATH=src python -m pytest -q tests/test_observation_partitions.py tests/test_goofspiel_opening_repairs.py
+```
+
+The [reference report](../../results/observation_partition_2026-12-17.json) includes witnesses, the digest of the exact 4,056-row export and full-tree best responses for selected repairs. The tests independently recompute every single repair from terminal scores. A separate normal-form LP checks all 24 single and 60 double opening repairs by enumerating complete reply plans. The full-game controls count unordered pairs of decision histories for the same actor, including histories of zero equilibrium reach. A split separates histories that should be indistinguishable. A merge erases a permitted distinction.
+
+| Control | Dice splits / merges | Four-round splits / merges |
+|---|---:|---:|
+| Original or injectively renamed | 0 / 0 | 0 / 0 |
+| Hide a legal observation | 0 / 31,320 | 0 / 96 |
+| Exchange observations at fixed class count | 5,220 / 5,220 | 24 / 24 |
+| Reveal an independent bit to player 1 | 6,480 / 0 | 29,440 / 0 |
+
+The bit is drawn in both arms of a separate, doubled domain. Lifting the original policies and checking both best responses preserves values 0.5 and 0 within numerical tolerance. Agreement of both relations establishes the same partition on the supplied histories. It cannot establish that the reference rules are correct, that an external domain is exhaustive, or that field names and meanings agree.
+
+In four-round Goofspiel start with every pending bid visible, worth −2 to player 0. Force player 1 to use one distribution for a single pair of bids at one precise public history and prize. Reoptimize both players with all other leaks retained. Of 4,056 such repairs, 97 increase the initial value. In 1,605 of the 3,959 zero-gain cases the conditional value still improves. The largest gain is 3/8 at opening prize 3 for bids 1 and 3. The previously studied opening prize 1, bids 1 and 2, gains 3/16.
+
+The 60 two-edge comparisons cover pairs within one opening prize. Overlapping equalities imply a third equality by transitivity. At prize 1, joining bids 1 and 4 or 2 and 4 individually gains zero, but joining all three gains 3/16. Disjoint equalities can also have subadditive effects because player 0 can select the best block. Single-repair values depend on the starting partition and cannot be summed to recover the full two-point gap.

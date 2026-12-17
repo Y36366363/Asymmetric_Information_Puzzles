@@ -1,0 +1,1709 @@
+{
+  "design_sha256": "226fe2af21dd89318364a2e828bfd2fb2352bb07a9ff8740ad361d680434f093",
+  "four_round": {
+    "base_histories": 68245,
+    "controls": {
+      "baseline": {
+        "candidate_classes": 34952,
+        "decisions": 38804,
+        "equivalent": true,
+        "merge_pairs": 0,
+        "merge_witness": null,
+        "reference_classes": 34952,
+        "reference_distinct_pairs": 380123622,
+        "reference_same_pairs": 4056,
+        "split_pairs": 0,
+        "split_witness": null
+      },
+      "bit_hidden": {
+        "candidate_classes": 34952,
+        "decisions": 77608,
+        "equivalent": true,
+        "independent": {
+          "br_p0": 4.7415775010032725e-17,
+          "br_p1": 2.891205793294679e-17,
+          "expected_value_p0": -2.8900419903334267e-18,
+          "exploitability": 3.8163916471489756e-17,
+          "histories": 136491,
+          "passed": true
+        },
+        "merge_pairs": 0,
+        "merge_witness": null,
+        "reference_classes": 34952,
+        "reference_distinct_pairs": 1520494488,
+        "reference_same_pairs": 55028,
+        "split_pairs": 0,
+        "split_witness": null
+      },
+      "bit_visible": {
+        "candidate_classes": 52428,
+        "decisions": 77608,
+        "equivalent": false,
+        "independent": {
+          "br_p0": 4.7415775010032725e-17,
+          "br_p1": 2.891205793294679e-17,
+          "expected_value_p0": -2.8900419903334267e-18,
+          "exploitability": 3.8163916471489756e-17,
+          "histories": 136491,
+          "passed": true
+        },
+        "merge_pairs": 0,
+        "merge_witness": null,
+        "reference_classes": 34952,
+        "reference_distinct_pairs": 1520494488,
+        "reference_same_pairs": 55028,
+        "split_pairs": 29440,
+        "split_witness": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "equal_count": {
+        "candidate_classes": 34952,
+        "decisions": 38804,
+        "equivalent": false,
+        "merge_pairs": 24,
+        "merge_witness": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reference_classes": 34952,
+        "reference_distinct_pairs": 380123622,
+        "reference_same_pairs": 4056,
+        "split_pairs": 24,
+        "split_witness": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "leak": {
+        "candidate_classes": 38804,
+        "decisions": 38804,
+        "equivalent": false,
+        "merge_pairs": 0,
+        "merge_witness": null,
+        "reference_classes": 34952,
+        "reference_distinct_pairs": 380123622,
+        "reference_same_pairs": 4056,
+        "split_pairs": 4056,
+        "split_witness": [
+          [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3
+          ],
+          [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            4
+          ]
+        ]
+      },
+      "loss": {
+        "candidate_classes": 34949,
+        "decisions": 38804,
+        "equivalent": false,
+        "merge_pairs": 96,
+        "merge_witness": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reference_classes": 34952,
+        "reference_distinct_pairs": 380123622,
+        "reference_same_pairs": 4056,
+        "split_pairs": 0,
+        "split_witness": null
+      },
+      "rename": {
+        "candidate_classes": 34952,
+        "decisions": 38804,
+        "equivalent": true,
+        "merge_pairs": 0,
+        "merge_witness": null,
+        "reference_classes": 34952,
+        "reference_distinct_pairs": 380123622,
+        "reference_same_pairs": 4056,
+        "split_pairs": 0,
+        "split_witness": null
+      }
+    }
+  },
+  "one_die": {
+    "base_histories": 4141,
+    "controls": {
+      "baseline": {
+        "candidate_classes": 348,
+        "decisions": 2088,
+        "equivalent": true,
+        "merge_pairs": 0,
+        "merge_witness": null,
+        "reference_classes": 348,
+        "reference_distinct_pairs": 1084968,
+        "reference_same_pairs": 5220,
+        "split_pairs": 0,
+        "split_witness": null
+      },
+      "bit_hidden": {
+        "candidate_classes": 348,
+        "decisions": 4176,
+        "equivalent": true,
+        "independent": {
+          "br_p0": 0.5,
+          "br_p1": -0.5,
+          "expected_value_p0": 0.5,
+          "exploitability": 0.0,
+          "histories": 8283,
+          "passed": true
+        },
+        "merge_pairs": 0,
+        "merge_witness": null,
+        "reference_classes": 348,
+        "reference_distinct_pairs": 4339872,
+        "reference_same_pairs": 22968,
+        "split_pairs": 0,
+        "split_witness": null
+      },
+      "bit_visible": {
+        "candidate_classes": 528,
+        "decisions": 4176,
+        "equivalent": false,
+        "independent": {
+          "br_p0": 0.5,
+          "br_p1": -0.5,
+          "expected_value_p0": 0.5,
+          "exploitability": 0.0,
+          "histories": 8283,
+          "passed": true
+        },
+        "merge_pairs": 0,
+        "merge_witness": null,
+        "reference_classes": 348,
+        "reference_distinct_pairs": 4339872,
+        "reference_same_pairs": 22968,
+        "split_pairs": 6480,
+        "split_witness": [
+          [
+            0,
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            1,
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "equal_count": {
+        "candidate_classes": 348,
+        "decisions": 2088,
+        "equivalent": false,
+        "merge_pairs": 5220,
+        "merge_witness": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "reference_classes": 348,
+        "reference_distinct_pairs": 1084968,
+        "reference_same_pairs": 5220,
+        "split_pairs": 5220,
+        "split_witness": [
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ]
+          ]
+        ]
+      },
+      "leak": {
+        "candidate_classes": 2088,
+        "decisions": 2088,
+        "equivalent": false,
+        "merge_pairs": 0,
+        "merge_witness": null,
+        "reference_classes": 348,
+        "reference_distinct_pairs": 1084968,
+        "reference_same_pairs": 5220,
+        "split_pairs": 5220,
+        "split_witness": [
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "candidate_classes": 58,
+        "decisions": 2088,
+        "equivalent": false,
+        "merge_pairs": 31320,
+        "merge_witness": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "reference_classes": 348,
+        "reference_distinct_pairs": 1084968,
+        "reference_same_pairs": 5220,
+        "split_pairs": 0,
+        "split_witness": null
+      },
+      "rename": {
+        "candidate_classes": 348,
+        "decisions": 2088,
+        "equivalent": true,
+        "merge_pairs": 0,
+        "merge_witness": null,
+        "reference_classes": 348,
+        "reference_distinct_pairs": 1084968,
+        "reference_same_pairs": 5220,
+        "split_pairs": 0,
+        "split_witness": null
+      }
+    }
+  },
+  "sensitivity": {
+    "br_examples": {
+      "known": {
+        "edge": [
+          1,
+          2
+        ],
+        "history": [],
+        "independent": {
+          "br_p0": -1.8125,
+          "br_p1": 1.8125,
+          "expected_value_p0": -1.8125,
+          "exploitability": 0.0,
+          "histories": 68245,
+          "passed": true
+        },
+        "local_gain": "3/4",
+        "prize": 1,
+        "root_gain": "3/16"
+      },
+      "later_zero": {
+        "edge": [
+          2,
+          3
+        ],
+        "history": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "independent": {
+          "br_p0": -2.0,
+          "br_p1": 2.0,
+          "expected_value_p0": -2.0,
+          "exploitability": 0.0,
+          "histories": 68245,
+          "passed": true
+        },
+        "local_gain": "1/2",
+        "prize": 2,
+        "root_gain": "0"
+      },
+      "maximum": {
+        "edge": [
+          1,
+          3
+        ],
+        "history": [],
+        "independent": {
+          "br_p0": -1.625,
+          "br_p1": 1.625,
+          "expected_value_p0": -1.625,
+          "exploitability": 0.0,
+          "histories": 68245,
+          "passed": true
+        },
+        "local_gain": "3/2",
+        "prize": 3,
+        "root_gain": "3/8"
+      }
+    },
+    "by_round": {
+      "1": {
+        "edges": 24,
+        "positive_local_zero_root": 0,
+        "root_gain": {
+          "0": 8,
+          "1/16": 2,
+          "1/4": 3,
+          "1/40": 1,
+          "1/5": 1,
+          "1/6": 3,
+          "3/10": 1,
+          "3/14": 1,
+          "3/16": 1,
+          "3/25": 1,
+          "3/8": 1,
+          "5/14": 1
+        }
+      },
+      "2": {
+        "edges": 576,
+        "positive_local_zero_root": 177,
+        "root_gain": {
+          "0": 539,
+          "1/10": 6,
+          "1/11": 1,
+          "1/12": 2,
+          "1/14": 9,
+          "1/16": 2,
+          "1/18": 4,
+          "1/22": 1,
+          "1/24": 1,
+          "1/30": 2,
+          "1/36": 1,
+          "1/48": 3,
+          "1/6": 3,
+          "5/42": 2
+        }
+      },
+      "3": {
+        "edges": 3456,
+        "positive_local_zero_root": 1428,
+        "root_gain": {
+          "0": 3412,
+          "1/10": 2,
+          "1/12": 2,
+          "1/16": 4,
+          "1/18": 6,
+          "1/20": 6,
+          "1/28": 8,
+          "1/32": 6,
+          "1/36": 6,
+          "1/60": 4
+        }
+      },
+      "4": {
+        "edges": 0,
+        "positive_local_zero_root": 0,
+        "root_gain": {}
+      }
+    },
+    "full_leak_value": "-2",
+    "interaction_counts": {
+      "disjoint": {
+        "negative": 4,
+        "zero": 8
+      },
+      "overlap": {
+        "negative": 18,
+        "positive": 17,
+        "zero": 13
+      }
+    },
+    "opening_interactions": [
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "interaction": "-3/52",
+        "joint_gain": "5/26",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "3/16",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "-3/52",
+        "joint_gain": "5/26",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "3/16",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "3/16",
+        "overlap": false,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/16",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "7/104",
+        "joint_gain": "5/26",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/16",
+        "overlap": false,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/16",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/16",
+        "overlap": false,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "3/16",
+        "joint_gain": "3/16",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "1/16",
+        "joint_gain": "1/16",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/16",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/16",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "1/16",
+        "joint_gain": "1/16",
+        "overlap": true,
+        "prize": 1
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "interaction": "-7/60",
+        "joint_gain": "1/3",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/5",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "-1/6",
+        "joint_gain": "1/3",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "-3/25",
+        "joint_gain": "1/5",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/5",
+        "overlap": false,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/4",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "-13/60",
+        "joint_gain": "1/3",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "-3/25",
+        "joint_gain": "1/4",
+        "overlap": false,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/4",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "3/10",
+        "overlap": false,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "2/25",
+        "joint_gain": "1/5",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "1/4",
+        "joint_gain": "1/4",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "-3/25",
+        "joint_gain": "3/10",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "3/10",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "9/50",
+        "joint_gain": "3/10",
+        "overlap": true,
+        "prize": 2
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "interaction": "-1/6",
+        "joint_gain": "3/8",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "interaction": "1/12",
+        "joint_gain": "1/4",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "-1/24",
+        "joint_gain": "3/8",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "-1/6",
+        "joint_gain": "1/4",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "-1/6",
+        "joint_gain": "1/6",
+        "overlap": false,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "interaction": "1/72",
+        "joint_gain": "7/18",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "-1/4",
+        "joint_gain": "3/8",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "-1/4",
+        "joint_gain": "3/8",
+        "overlap": false,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "-11/72",
+        "joint_gain": "7/18",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/4",
+        "overlap": false,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/4",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "2/9",
+        "joint_gain": "7/18",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "-1/6",
+        "joint_gain": "1/3",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "-1/12",
+        "joint_gain": "1/3",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "-1/12",
+        "joint_gain": "1/3",
+        "overlap": true,
+        "prize": 3
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "interaction": "1/760",
+        "joint_gain": "1/38",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "interaction": "4/21",
+        "joint_gain": "5/14",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "1/38",
+        "joint_gain": "1/38",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "5/14",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "3/14",
+        "overlap": false,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "interaction": "23/280",
+        "joint_gain": "23/84",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "1/760",
+        "joint_gain": "1/38",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "-1/40",
+        "joint_gain": "5/14",
+        "overlap": false,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "29/840",
+        "joint_gain": "23/84",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "1/6",
+        "overlap": false,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "-1/6",
+        "joint_gain": "5/14",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "-3/28",
+        "joint_gain": "23/84",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interaction": "0",
+        "joint_gain": "5/14",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "1/7",
+        "joint_gain": "5/14",
+        "overlap": true,
+        "prize": 4
+      },
+      {
+        "edges": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "interaction": "-3/14",
+        "joint_gain": "5/14",
+        "overlap": true,
+        "prize": 4
+      }
+    ],
+    "opening_singles": [
+      {
+        "edge": [
+          1,
+          2
+        ],
+        "history": [],
+        "local_gain": "3/4",
+        "prize": 1,
+        "root_gain": "3/16"
+      },
+      {
+        "edge": [
+          1,
+          3
+        ],
+        "history": [],
+        "local_gain": "1/4",
+        "prize": 1,
+        "root_gain": "1/16"
+      },
+      {
+        "edge": [
+          1,
+          4
+        ],
+        "history": [],
+        "local_gain": "0",
+        "prize": 1,
+        "root_gain": "0"
+      },
+      {
+        "edge": [
+          2,
+          3
+        ],
+        "history": [],
+        "local_gain": "1/4",
+        "prize": 1,
+        "root_gain": "1/16"
+      },
+      {
+        "edge": [
+          2,
+          4
+        ],
+        "history": [],
+        "local_gain": "0",
+        "prize": 1,
+        "root_gain": "0"
+      },
+      {
+        "edge": [
+          3,
+          4
+        ],
+        "history": [],
+        "local_gain": "0",
+        "prize": 1,
+        "root_gain": "0"
+      },
+      {
+        "edge": [
+          1,
+          2
+        ],
+        "history": [],
+        "local_gain": "4/5",
+        "prize": 2,
+        "root_gain": "1/5"
+      },
+      {
+        "edge": [
+          1,
+          3
+        ],
+        "history": [],
+        "local_gain": "1",
+        "prize": 2,
+        "root_gain": "1/4"
+      },
+      {
+        "edge": [
+          1,
+          4
+        ],
+        "history": [],
+        "local_gain": "0",
+        "prize": 2,
+        "root_gain": "0"
+      },
+      {
+        "edge": [
+          2,
+          3
+        ],
+        "history": [],
+        "local_gain": "6/5",
+        "prize": 2,
+        "root_gain": "3/10"
+      },
+      {
+        "edge": [
+          2,
+          4
+        ],
+        "history": [],
+        "local_gain": "12/25",
+        "prize": 2,
+        "root_gain": "3/25"
+      },
+      {
+        "edge": [
+          3,
+          4
+        ],
+        "history": [],
+        "local_gain": "0",
+        "prize": 2,
+        "root_gain": "0"
+      },
+      {
+        "edge": [
+          1,
+          2
+        ],
+        "history": [],
+        "local_gain": "2/3",
+        "prize": 3,
+        "root_gain": "1/6"
+      },
+      {
+        "edge": [
+          1,
+          3
+        ],
+        "history": [],
+        "local_gain": "3/2",
+        "prize": 3,
+        "root_gain": "3/8"
+      },
+      {
+        "edge": [
+          1,
+          4
+        ],
+        "history": [],
+        "local_gain": "0",
+        "prize": 3,
+        "root_gain": "0"
+      },
+      {
+        "edge": [
+          2,
+          3
+        ],
+        "history": [],
+        "local_gain": "1",
+        "prize": 3,
+        "root_gain": "1/4"
+      },
+      {
+        "edge": [
+          2,
+          4
+        ],
+        "history": [],
+        "local_gain": "1",
+        "prize": 3,
+        "root_gain": "1/4"
+      },
+      {
+        "edge": [
+          3,
+          4
+        ],
+        "history": [],
+        "local_gain": "2/3",
+        "prize": 3,
+        "root_gain": "1/6"
+      },
+      {
+        "edge": [
+          1,
+          2
+        ],
+        "history": [],
+        "local_gain": "0",
+        "prize": 4,
+        "root_gain": "0"
+      },
+      {
+        "edge": [
+          1,
+          3
+        ],
+        "history": [],
+        "local_gain": "1/10",
+        "prize": 4,
+        "root_gain": "1/40"
+      },
+      {
+        "edge": [
+          1,
+          4
+        ],
+        "history": [],
+        "local_gain": "2/3",
+        "prize": 4,
+        "root_gain": "1/6"
+      },
+      {
+        "edge": [
+          2,
+          3
+        ],
+        "history": [],
+        "local_gain": "0",
+        "prize": 4,
+        "root_gain": "0"
+      },
+      {
+        "edge": [
+          2,
+          4
+        ],
+        "history": [],
+        "local_gain": "10/7",
+        "prize": 4,
+        "root_gain": "5/14"
+      },
+      {
+        "edge": [
+          3,
+          4
+        ],
+        "history": [],
+        "local_gain": "6/7",
+        "prize": 4,
+        "root_gain": "3/14"
+      }
+    ],
+    "positive_local_zero_root": 1605,
+    "positive_root": 97,
+    "singles": 4056,
+    "singles_sha256": "0ba402add4e2cbb7c85ecd87993cd8c462f4fa8c93576c532adaab59ab13a708",
+    "zero_root": 3959
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "design": "aligned_observation_partitions_v1",
+  "scope": "Deterministic exhaustive controls and post-hoc value sensitivity, not a prospective model study. Known anchors include 5220, 4056 and 3/16.",
+  "unit": "Unordered distinct decision histories within actor, including zero-reach histories. Reference = existing GameSpec projection. Compare induced equivalence relations, not class names.",
+  "domain": "Every action path from the common initial state, including chance moves. For the extra-bit control duplicate the complete tree below an independent fair bit in BOTH arms.",
+  "controls": {
+    "baseline": "Original adapter",
+    "leak": "Expose both dice or reveal every pending bid to player 1",
+    "rename": "Injective relabeling",
+    "loss": "Hide own die at every decision or hide prize at player 1's first decision",
+    "equal_count": "Observe opponent die instead of own, or pending bid instead of prize at player 1's first decision",
+    "bit_hidden": "Both players ignore independent bit",
+    "bit_visible": "Player 1 sees the independent bit at every decision. Verify the lifted original equilibrium by both full-tree best responses in each bit arm."
+  },
+  "expected_split_merge": {
+    "baseline": [false, false], "leak": [true, false], "rename": [false, false],
+    "loss": [false, true], "equal_count": [true, true],
+    "bit_hidden": [false, false], "bit_visible": [true, false]
+  },
+  "max_exploitability": 1e-10,
+  "sensitivity": "Start at full Goofspiel leak. Restore one equality at one exact public history and prize, leaving all other decisions leaked. Enumerate every one of the 4056 edges. Report exact ex ante player 0 value changes including zeros by round. Enumerate all pairs of edges within the same opening prize, with transitive closure. Interaction = joint change minus both single changes. Distinguish overlapping and disjoint edges. Cross-check known prize 1 bids 1/2, a maximum and a later zero with full-tree BR. Do not sum marginals to estimate full repair."
+}
