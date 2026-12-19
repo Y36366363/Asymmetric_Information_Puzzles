@@ -1,2 +1,4 @@
 # Preserve exact bytes of hash-addressed v8 CSV experiment artifacts.
 /research/results/gamespec_attribution_v8_2026-10-30/*.csv -text
+# Pair-level necessity IDs and flags are hashed with LF records.
+/research/results/goofspiel_necessity_2026-12-19/pairs4.csv -text

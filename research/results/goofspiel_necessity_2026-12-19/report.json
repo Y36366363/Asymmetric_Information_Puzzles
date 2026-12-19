@@ -1,0 +1,486 @@
+{
+  "budget": [
+    {
+      "greedy": {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "gain": "5/26",
+        "gap": "0",
+        "tie_range": [
+          "5/26",
+          "5/26"
+        ]
+      },
+      "optimal": "5/26",
+      "partitions": 7,
+      "prize": 1,
+      "static": {
+        "edges": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "gain": "5/26",
+        "gap": "0",
+        "tie_range": [
+          "5/26",
+          "5/26"
+        ]
+      }
+    },
+    {
+      "greedy": {
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "gain": "1/3",
+        "gap": "0",
+        "tie_range": [
+          "1/3",
+          "1/3"
+        ]
+      },
+      "optimal": "1/3",
+      "partitions": 7,
+      "prize": 2,
+      "static": {
+        "edges": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "gain": "1/3",
+        "gap": "0",
+        "tie_range": [
+          "1/3",
+          "1/3"
+        ]
+      }
+    },
+    {
+      "greedy": {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "gain": "7/18",
+        "gap": "0",
+        "tie_range": [
+          "7/18",
+          "7/18"
+        ]
+      },
+      "optimal": "7/18",
+      "partitions": 7,
+      "prize": 3,
+      "static": {
+        "edges": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "gain": "3/8",
+        "gap": "1/72",
+        "tie_range": [
+          "3/8",
+          "3/8"
+        ]
+      }
+    },
+    {
+      "greedy": {
+        "edges": [
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "gain": "5/14",
+        "gap": "0",
+        "tie_range": [
+          "5/14",
+          "5/14"
+        ]
+      },
+      "optimal": "5/14",
+      "partitions": 7,
+      "prize": 4,
+      "static": {
+        "edges": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "gain": "5/14",
+        "gap": "0",
+        "tie_range": [
+          "5/14",
+          "5/14"
+        ]
+      }
+    }
+  ],
+  "design_sha256": "d6073625eee1b8c489ebd306cca9bf79d61ed362f12d2bf30060e88eebd675cc",
+  "sizes": [
+    {
+      "by_round": [
+        {
+          "common_three": 4,
+          "largest": 7,
+          "local": 0,
+          "pairs": 9,
+          "root": 0,
+          "smallest": 5,
+          "sparsest": 4,
+          "spe": 4,
+          "uniform": 8
+        },
+        {
+          "common_three": 28,
+          "largest": 30,
+          "local": 20,
+          "pairs": 54,
+          "root": 0,
+          "smallest": 30,
+          "sparsest": 28,
+          "spe": 28,
+          "uniform": 32
+        },
+        {
+          "common_three": 0,
+          "largest": 0,
+          "local": 0,
+          "pairs": 0,
+          "root": 0,
+          "smallest": 0,
+          "sparsest": 0,
+          "spe": 0,
+          "uniform": 0
+        }
+      ],
+      "independent_br": {
+        "conflicting_contexts": 0,
+        "intersection_excluding_sparsest": 32,
+        "minimum_via_partition": 32,
+        "profiles": {
+          "largest": {
+            "br0": 0.0,
+            "br1": 0.0,
+            "distinguished": 37,
+            "exploitability": 0.0,
+            "passed": true,
+            "value": 0.0
+          },
+          "smallest": {
+            "br0": 0.0,
+            "br1": 0.0,
+            "distinguished": 35,
+            "exploitability": 0.0,
+            "passed": true,
+            "value": 0.0
+          },
+          "sparsest": {
+            "br0": 0.0,
+            "br1": 0.0,
+            "distinguished": 32,
+            "exploitability": 0.0,
+            "passed": true,
+            "value": 0.0
+          },
+          "uniform": {
+            "br0": 0.0,
+            "br1": 0.0,
+            "distinguished": 40,
+            "exploitability": 0.0,
+            "passed": true,
+            "value": 0.0
+          }
+        }
+      },
+      "simultaneous_gap": 0,
+      "size": 3,
+      "spe_id_sha256": "671dde07ca1438090f64c6a22bdbdf2cc6feb4b789bcce8ed34bb5000f7f282a",
+      "terminal_oracle": {
+        "conflicting_contexts": 0,
+        "histories": 1066,
+        "matched_pair_ids": 63,
+        "minimum_via_partition": 32,
+        "root_ids": 0,
+        "terminal_histories": 216,
+        "value": "0"
+      },
+      "totals": {
+        "common_three": 32,
+        "largest": 37,
+        "local": 20,
+        "pairs": 63,
+        "root": 0,
+        "smallest": 35,
+        "sparsest": 32,
+        "spe": 32,
+        "uniform": 40
+      }
+    },
+    {
+      "by_round": [
+        {
+          "common_three": 22,
+          "largest": 23,
+          "local": 16,
+          "pairs": 24,
+          "root": 16,
+          "smallest": 22,
+          "sparsest": 22,
+          "spe": 22,
+          "uniform": 23
+        },
+        {
+          "common_three": 381,
+          "largest": 450,
+          "local": 214,
+          "pairs": 576,
+          "root": 37,
+          "smallest": 422,
+          "sparsest": 403,
+          "spe": 380,
+          "uniform": 491
+        },
+        {
+          "common_three": 1984,
+          "largest": 2112,
+          "local": 1472,
+          "pairs": 3456,
+          "root": 44,
+          "smallest": 2112,
+          "sparsest": 1984,
+          "spe": 1984,
+          "uniform": 2240
+        },
+        {
+          "common_three": 0,
+          "largest": 0,
+          "local": 0,
+          "pairs": 0,
+          "root": 0,
+          "smallest": 0,
+          "sparsest": 0,
+          "spe": 0,
+          "uniform": 0
+        }
+      ],
+      "csv_sha256": "a691e2275c26f772519e571ea85cc414e8c90fd7cbaaff630913f1a4a0ff2c09",
+      "independent_br": {
+        "conflicting_contexts": 23,
+        "intersection_excluding_sparsest": 2386,
+        "minimum_via_partition": 2409,
+        "profiles": {
+          "largest": {
+            "br0": -2.0,
+            "br1": 2.0,
+            "distinguished": 2585,
+            "exploitability": 0.0,
+            "passed": true,
+            "value": -2.0
+          },
+          "smallest": {
+            "br0": -2.0,
+            "br1": 2.0,
+            "distinguished": 2556,
+            "exploitability": 0.0,
+            "passed": true,
+            "value": -2.0
+          },
+          "sparsest": {
+            "br0": -2.0,
+            "br1": 2.0,
+            "distinguished": 2409,
+            "exploitability": 0.0,
+            "passed": true,
+            "value": -2.0
+          },
+          "uniform": {
+            "br0": -2.0,
+            "br1": 2.0,
+            "distinguished": 2754,
+            "exploitability": 0.0,
+            "passed": true,
+            "value": -2.0
+          },
+          "witness": {
+            "br0": -2.0,
+            "br1": 2.0,
+            "distinguished": 2556,
+            "exploitability": 0.0,
+            "passed": true,
+            "value": -2.0
+          }
+        }
+      },
+      "old_census_sha256": "0ba402add4e2cbb7c85ecd87993cd8c462f4fa8c93576c532adaab59ab13a708",
+      "optional_pair": [
+        [
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        2,
+        [
+          2,
+          3
+        ]
+      ],
+      "simultaneous_gap": 23,
+      "size": 4,
+      "spe_id_sha256": "bbb06f44c3c2c526a3a455587085b8c68e1bd9ed131106b45ac33c20cc88c5d3",
+      "terminal_oracle": {
+        "conflicting_contexts": 23,
+        "histories": 68245,
+        "matched_pair_ids": 4056,
+        "minimum_via_partition": 2409,
+        "root_ids": 97,
+        "terminal_histories": 13824,
+        "value": "-2"
+      },
+      "totals": {
+        "common_three": 2387,
+        "largest": 2585,
+        "local": 1702,
+        "pairs": 4056,
+        "root": 97,
+        "smallest": 2556,
+        "sparsest": 2409,
+        "spe": 2386,
+        "uniform": 2754
+      }
+    },
+    {
+      "by_round": [
+        {
+          "common_three": 48,
+          "largest": 48,
+          "local": 37,
+          "pairs": 50,
+          "root": 37,
+          "smallest": 48,
+          "sparsest": 48,
+          "spe": 48,
+          "uniform": 48
+        },
+        {
+          "common_three": 2411,
+          "largest": 2560,
+          "local": 1533,
+          "pairs": 3000,
+          "root": 248,
+          "smallest": 2504,
+          "sparsest": 2435,
+          "spe": 2340,
+          "uniform": 2655
+        },
+        {
+          "common_three": 47720,
+          "largest": 52488,
+          "local": 31128,
+          "pairs": 72000,
+          "root": 812,
+          "smallest": 53192,
+          "sparsest": 49824,
+          "spe": 47560,
+          "uniform": 57960
+        },
+        {
+          "common_three": 250560,
+          "largest": 259200,
+          "local": 198720,
+          "pairs": 432000,
+          "root": 1178,
+          "smallest": 259200,
+          "sparsest": 250560,
+          "spe": 250560,
+          "uniform": 267840
+        },
+        {
+          "common_three": 0,
+          "largest": 0,
+          "local": 0,
+          "pairs": 0,
+          "root": 0,
+          "smallest": 0,
+          "sparsest": 0,
+          "spe": 0,
+          "uniform": 0
+        }
+      ],
+      "simultaneous_gap": 2359,
+      "size": 5,
+      "spe_id_sha256": "eabd4f50b27e15f21b6d8a57bb0c039feaa8ce71a2c1d03f852b1fb9a1fb29ec",
+      "terminal_oracle": {
+        "conflicting_contexts": 2330,
+        "histories": 8530656,
+        "matched_pair_ids": 507050,
+        "minimum_via_partition": 302867,
+        "root_ids": 2275,
+        "terminal_histories": 1728000,
+        "value": "-5"
+      },
+      "totals": {
+        "common_three": 300739,
+        "largest": 314296,
+        "local": 231418,
+        "pairs": 507050,
+        "root": 2275,
+        "smallest": 314944,
+        "sparsest": 302867,
+        "spe": 300508,
+        "uniform": 328503
+      }
+    }
+  ]
+}

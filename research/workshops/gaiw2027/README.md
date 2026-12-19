@@ -67,3 +67,7 @@ The bit is drawn in both arms of a separate, doubled domain. Lifting the origina
 In four-round Goofspiel start with every pending bid visible, worth −2 to player 0. Force player 1 to use one distribution for a single pair of bids at one precise public history and prize. Reoptimize both players with all other leaks retained. Of 4,056 such repairs, 97 increase the initial value. In 1,605 of the 3,959 zero-gain cases the conditional value still improves. The largest gain is 3/8 at opening prize 3 for bids 1 and 3. The previously studied opening prize 1, bids 1 and 2, gains 3/16.
 
 The 60 two-edge comparisons cover pairs within one opening prize. Overlapping equalities imply a third equality by transitivity. At prize 1, joining bids 1 and 4 or 2 and 4 individually gains zero, but joining all three gains 3/16. Disjoint equalities can also have subadditive effects because player 0 can select the best block. Single-repair values depend on the starting partition and cannot be summed to recover the full two-point gap.
+
+## Which distinctions are necessary?
+
+The [information necessity replication](information_necessity.md) compares root minimax, current-prize minimax and subgame perfection on three through five rounds. It includes [the 4,056 pair IDs](../../results/goofspiel_necessity_2026-12-19/pairs4.csv), a fourth equilibrium that eliminates a misleading shared distinction, and the minimum number of distinctions achievable by one SPE. In four rounds the latter is 2,409, while only 2,386 specific pairs are distinguished by every SPE.

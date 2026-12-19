@@ -1,0 +1,29 @@
+[
+  {
+    "census_and_terminal_oracle_peak_bytes": 26902528,
+    "census_and_terminal_oracle_seconds": 0.005,
+    "n": 3,
+    "peak_rss_bytes": 33013760,
+    "platform": "darwin",
+    "python": "3.12.1",
+    "wall_seconds": 0.144
+  },
+  {
+    "census_and_terminal_oracle_peak_bytes": 30441472,
+    "census_and_terminal_oracle_seconds": 0.645,
+    "n": 4,
+    "peak_rss_bytes": 311361536,
+    "platform": "darwin",
+    "python": "3.12.1",
+    "wall_seconds": 19.04
+  },
+  {
+    "census_and_terminal_oracle_peak_bytes": 49217536,
+    "census_and_terminal_oracle_seconds": 20.997,
+    "n": 5,
+    "peak_rss_bytes": 49217536,
+    "platform": "darwin",
+    "python": "3.12.1",
+    "wall_seconds": 20.997
+  }
+]

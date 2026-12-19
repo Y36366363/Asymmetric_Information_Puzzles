@@ -1,0 +1,22 @@
+{
+  "id": "full_leak_information_necessity_v1",
+  "status": "Replication of supplied exploratory results plus deterministic extensions. No model calls or efficacy threshold.",
+  "sizes": [3, 4, 5],
+  "rules": "Cards and prizes 1..n, uniform prize permutation, simultaneous-rule reference, player 1 sees the pending bid in the analyzed game. Higher bid wins prize points, ties discard. Payoff is score difference to player 0.",
+  "unit": "One exact ordered public history, current prize, unordered distinct pending bids. Include zero-reach histories. Cache continuation matrices but retain all ordered prefixes.",
+  "criteria": {
+    "root": "Forcing equal player 1 response distributions strictly increases ex ante minimax value.",
+    "local": "The same restriction strictly increases the continuation value just after the current prize is revealed, before the first bid.",
+    "spe": "The two pending bids have disjoint optimal reply sets under backward induction in the original fully leaked game."
+  },
+  "profiles": "Player 0 chooses smallest maximizing bid. Player 1 chooses smallest, largest or uniform on minimizers. At n=4 use smallest except on the unique optional pair distinguished by all three, where both use the smallest common minimizer. Separately minimize total distinguished pairs per context over pure minimizers with lexicographic tie resolution.",
+  "checks": "Verify nesting per pair. Independently derive optimal actions from terminal scores on uncompressed histories. At size four compare both repair indicators to the frozen 2026-12-17 census and each policy to generic full-tree best responses. Report deterministic CSV for size four and separate non-deterministic resource measurements.",
+  "four_anchors": {
+    "pairs": 4056, "root": 97, "local": 1702, "spe": 2386,
+    "smallest": 2556, "largest": 2585, "uniform": 2754, "common_three": 2387
+  },
+  "old_census_sha256": "0ba402add4e2cbb7c85ecd87993cd8c462f4fa8c93576c532adaab59ab13a708",
+  "max_exploitability": 1e-10,
+  "budget": "Only the archived four opening prizes. Merge four classes into exactly two. Compare static ranking, greedy conditional ranking and exhaustive optimum with lexicographic edge ties. Report sensitivity to ties. Deduplicate equivalent closed partitions.",
+  "exclusions": "No extension to six or more cards, no LLM V2 generation, no runtime change. Human adjudication remains separate."
+}
